@@ -1,0 +1,1033 @@
+{
+  "mode": "exam_suite",
+  "meta": {
+    "title": "2026–2027学年第一学期期中数理化 · 学情深度诊断与可视化提分指导",
+    "subtitle": "全卷逐题代码验算 · 知识点热力矩阵 · 错因帕累托画像 · 学科原理图解 · 14天提分路线图",
+    "student_name": "林同学（脱敏示例）",
+    "grade_class": "高一（示例）班",
+    "school": "示范高级中学（示例）",
+    "exam_name": "高一年级素养训练（化学 · 物理 · 数学）",
+    "date": "2026-11-26",
+    "score_note": "所有诊断严格以答题卡考场原始作答为基准（同时参考试卷草稿与批改痕迹）。化学 65/100 为试卷红笔精确分；物理客观题 32/46 与数学客观题/已批大题为精确分，未批主观题按高考采分标准精细估分（物理 48/100，数学 116/150）。全部标准答案均经 Python 符号与数值验算确认。"
+  },
+  "executive_summary": {
+    "headline": "数学基础扎实卡在“动参压轴”，化学“规范+概念边界”失血严重，物理急需打通运动学建模与考场节奏",
+    "overall_comment": "林同学（脱敏示例）三科总分约 <strong>229 / 350 分（综合得分率 65.4%）</strong>，学科结构呈现鲜明的<strong>“数强、化稳中有漏、物短板告急”</strong>格局。最值得肯定的是：你的<strong>理科基础运算与常规题拿分能力非常扎实</strong>（数学单选 40/40 满分、前三大题 43/43 满分；物理基础选择 1–5 题全对；化学客观题 33/42）。本次扣掉的 121 分中，有近半数并非“学不懂”，而是集中在<strong>化学用语规范失血、物理核心模型/矢量概念断层、数学动态含参分类讨论</strong>三大可快速突破的靶点上！",
+    "highlights": [
+      {
+        "type": "strength",
+        "title": "优势基石：数学静态基础与逻辑底子极佳",
+        "detail": "数学集合与基本运算模块 <strong>40/40 满分</strong>，甚至第 19(1) 题能主动优先讨论 <strong>B = ∅</strong> 的空集情形；化学迷宫推理 Q18 逻辑全通，说明你具备冲击高分段的理科思维底子。"
+      },
+      {
+        "type": "quick_win",
+        "title": "最快提分点：化学规范止血 + 物理实验/概念",
+        "detail": "化学仅方程式未配平、漏条件(熔融)、离子未约简/未删旁观离子、漏写“胶头”及胶体/正盐概念纠偏，1 周内即可稳稳抢回 <strong>18–22 分</strong>；物理纠正单位换算、位移定义与逐差法可再立抢 <strong>12–16 分</strong>。"
+      },
+      {
+        "type": "risk",
+        "title": "核心短板预警：物理大题断层与考场节奏失衡",
+        "detail": "物理主观题得分率仅 <strong>29.6% (16/54)</strong>，第 14 题整题空白、15(3) 空白，反映出对 <strong>v-t 图像法、逆向思维法</strong>尚未形成条件反射，且考场前紧后松导致大量步骤分白白流失。"
+      }
+    ],
+    "estimated_quick_gain": "+38 ~ +52 分（2周可收回）"
+  },
+  "subjects": [
+    {
+      "id": "chemistry",
+      "name": "化学",
+      "color": "#0d9488",
+      "score": 65,
+      "full_score": 100,
+      "score_type": "精确批改分",
+      "objective_score": 33,
+      "objective_full": 42,
+      "subjective_score": 32,
+      "subjective_full": 58,
+      "mistake_count": 7,
+      "total_questions": 18,
+      "summary": "客观题基础较好（78.6%），但主观题得分率骤降至 55.2%——“胶体专题”与“化学用语规范”是两大失血口。",
+      "strengths": [
+        "物质交叉分类、电解质常规判断及迷宫反应推理逻辑清晰",
+        "试卷已有课后红笔订正意识，纠错态度积极"
+      ],
+      "weaknesses": [
+        "胶体专题全面告急（掌握率 35%）：混淆胶粒带电与胶体电中性、过滤与渗析",
+        "化学用语规范失血 10 分：未配平、漏条件(熔融)、离子方程式未约简/未删旁观离子"
+      ],
+      "knowledge_points": [
+        {
+          "module": "物质及其变化",
+          "topic": "化学基础与物质分类",
+          "earned": 32,
+          "total": 39,
+          "questions": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "15(1)(4)",
+            "17(1)(2)",
+            "18(1)(2)(3)(4)"
+          ],
+          "status": "consolidate",
+          "note": "常规分类极稳；失分集中在 Q3 化学史、Q15(4) 亚磷酸正盐、Q18(2) 误把纯碱 Na₂CO₃ 当碱"
+        },
+        {
+          "module": "分散系与胶体",
+          "topic": "胶体性质与制备实验",
+          "earned": 7,
+          "total": 20,
+          "questions": [
+            "7",
+            "8",
+            "15(3)",
+            "16(1)(2)(3)(4)(5)"
+          ],
+          "status": "critical",
+          "note": "全卷第一失分重灾区！Q8、15(3)、16(2)(4) 均卡在“粒子尺度 + 半透膜渗析 + 胶体电中性”"
+        },
+        {
+          "module": "离子反应基础",
+          "topic": "电解质电离与导电性",
+          "earned": 16,
+          "total": 20,
+          "questions": [
+            "6",
+            "9",
+            "10",
+            "14",
+            "15(1)(2)(5)"
+          ],
+          "status": "consolidate",
+          "note": "Q6/9/10/14 全对很棒！仅漏判 Na₂O 固体是电解质、熔融 NaHSO₄ 漏写“(熔融)”"
+        },
+        {
+          "module": "化学用语规范",
+          "topic": "离子方程式书写规范",
+          "earned": 3,
+          "total": 7,
+          "questions": [
+            "11",
+            "16(3)",
+            "18(2)"
+          ],
+          "status": "critical",
+          "note": "选择题能判断正误(Q11对)，一到自己手写就漏约简系数(Q16)、漏删 Na⁺/Cl⁻(Q18)"
+        },
+        {
+          "module": "离子反应应用",
+          "topic": "离子共存与检验推断",
+          "earned": 7,
+          "total": 14,
+          "questions": [
+            "12",
+            "13",
+            "17(3)(4)"
+          ],
+          "status": "critical",
+          "note": "Q13 漏判 pH=3 酸性与 SO₃²⁻ 不共存；Q17 漏“无色”排 Cu²⁺ 及由 SO₄²⁻ 必排 Ba²⁺"
+        }
+      ],
+      "dependency_graph_svg": "<svg viewBox=\"0 0 860 175\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif\">\n  <defs>\n    <marker id=\"arr-c\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#94a3b8\"/>\n    </marker>\n  </defs>\n  <!-- Layer labels -->\n  <text x=\"95\" y=\"18\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#64748b\">第一层：基础概念</text>\n  <text x=\"395\" y=\"18\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#64748b\">第二层：核心原理与规范</text>\n  <text x=\"720\" y=\"18\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#64748b\">第三层：综合实验与推断</text>\n\n  <!-- Arrows -->\n  <path d=\"M 180 54 L 282 54\" stroke=\"#94a3b8\" stroke-width=\"1.6\" fill=\"none\" marker-end=\"url(#arr-c)\"/>\n  <path d=\"M 180 105 L 282 105\" stroke=\"#94a3b8\" stroke-width=\"1.6\" fill=\"none\" marker-end=\"url(#arr-c)\"/>\n  <path d=\"M 180 148 L 282 148\" stroke=\"#94a3b8\" stroke-width=\"1.6\" fill=\"none\" marker-end=\"url(#arr-c)\"/>\n  <path d=\"M 180 54 C 230 54, 230 105, 282 105\" stroke=\"#cbd5e1\" stroke-width=\"1.3\" stroke-dasharray=\"4 3\" fill=\"none\" marker-end=\"url(#arr-c)\"/>\n  <path d=\"M 508 54 L 605 54\" stroke=\"#ef4444\" stroke-width=\"1.8\" fill=\"none\" marker-end=\"url(#arr-c)\"/>\n  <path d=\"M 508 105 L 605 105\" stroke=\"#ef4444\" stroke-width=\"1.8\" fill=\"none\" marker-end=\"url(#arr-c)\"/>\n  <path d=\"M 508 148 L 605 148\" stroke=\"#ef4444\" stroke-width=\"1.8\" fill=\"none\" marker-end=\"url(#arr-c)\"/>\n\n  <!-- Col 1 -->\n  <rect x=\"12\" y=\"34\" width=\"168\" height=\"38\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"1.6\"/>\n  <text x=\"96\" y=\"51\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#065f46\">物质分类与氧化还原基础</text>\n  <text x=\"96\" y=\"65\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#047857\">掌握率 82%（较稳）</text>\n\n  <rect x=\"12\" y=\"85\" width=\"168\" height=\"38\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"1.6\"/>\n  <text x=\"96\" y=\"102\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#065f46\">电解质电离与导电</text>\n  <text x=\"96\" y=\"116\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#047857\">掌握率 80%（较稳）</text>\n\n  <rect x=\"12\" y=\"130\" width=\"168\" height=\"36\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <text x=\"96\" y=\"146\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#991b1b\">分散系与胶体微粒尺度</text>\n  <text x=\"96\" y=\"160\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#b91c1c\">掌握率 35%（核心断点）</text>\n\n  <!-- Col 2 -->\n  <rect x=\"288\" y=\"34\" width=\"220\" height=\"38\" rx=\"8\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"1.6\"/>\n  <text x=\"398\" y=\"51\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#92400e\">盐/氧化物细类辨析(正盐/纯碱)</text>\n  <text x=\"398\" y=\"65\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#b45309\">Q15(1)(4)、Q18(2) 概念混淆</text>\n\n  <rect x=\"288\" y=\"85\" width=\"220\" height=\"38\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <text x=\"398\" y=\"102\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#991b1b\">化学/离子方程式书写规范</text>\n  <text x=\"398\" y=\"116\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#b91c1c\">掌握率 43%（配平/约简/删离子）</text>\n\n  <rect x=\"288\" y=\"130\" width=\"220\" height=\"36\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <text x=\"398\" y=\"146\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#991b1b\">半透膜渗析 vs 滤纸过滤</text>\n  <text x=\"398\" y=\"160\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#b91c1c\">Q8、Q15(3)、Q16(2)(4) 连环丢分</text>\n\n  <!-- Col 3 -->\n  <rect x=\"612\" y=\"34\" width=\"234\" height=\"38\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n  <text x=\"729\" y=\"51\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#991b1b\">离子共存与综合检验推断</text>\n  <text x=\"729\" y=\"65\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#b91c1c\">掌握率 50%（漏无色/漏排Ba²⁺）</text>\n\n  <rect x=\"612\" y=\"85\" width=\"234\" height=\"38\" rx=\"8\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"1.6\"/>\n  <text x=\"729\" y=\"102\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#92400e\">酸碱盐反应路径(Q18迷宫)</text>\n  <text x=\"729\" y=\"116\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#b45309\">逻辑通畅，被规范表达拉低</text>\n\n  <rect x=\"612\" y=\"130\" width=\"234\" height=\"36\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <text x=\"729\" y=\"146\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#991b1b\">Fe(OH)₃胶体制备综合实验(Q16)</text>\n  <text x=\"729\" y=\"160\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#b91c1c\">得分 4/14（单题失分最多！）</text>\n</svg>"
+    },
+    {
+      "id": "physics",
+      "name": "物理",
+      "color": "#7c3aed",
+      "score": 48,
+      "full_score": 100,
+      "score_type": "估分（客观精确32+主观采分16）",
+      "objective_score": 32,
+      "objective_full": 46,
+      "subjective_score": 16,
+      "subjective_full": 54,
+      "mistake_count": 8,
+      "total_questions": 15,
+      "summary": "单选前 5 题及简单多选稳健（Q4 甚至避开了刹车 4s 陷阱），但一进入多过程推理、实验处理与追及压轴即大面积失分。",
+      "strengths": [
+        "Q1–Q5、Q8–Q9 基础概念与单过程计算全部满分，Q4 具备刹车先算停下时间意识",
+        "Q11(1) 仪器常识及 Q12(3) 频率误差定性分析完全正确"
+      ],
+      "weaknesses": [
+        "物理大题模型断层严重：Q13 矢量位移当弧长、Q14 空白、Q15 追及漏共速最远点与初始间距",
+        "实验计算规范不足：Q12(1) cm 忘换 m 且未留两位有效数字，Q12(2) 逐差法空白"
+      ],
+      "knowledge_points": [
+        {
+          "module": "运动学基础",
+          "topic": "质点/时刻/位移与加速度",
+          "earned": 18,
+          "total": 24,
+          "questions": [
+            "1",
+            "2",
+            "8",
+            "13"
+          ],
+          "status": "consolidate",
+          "note": "客观题满分，但 Q13 把 3/4 圆周位移误当成 1/4 圆弧长，暴露“矢量弦长”概念盲区"
+        },
+        {
+          "module": "匀变速直线运动",
+          "topic": "多过程规律与逆向思维",
+          "earned": 14,
+          "total": 33,
+          "questions": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "9",
+            "14"
+          ],
+          "status": "critical",
+          "note": "Q6 逆向比例看反、Q7 中间时刻时间间隔算错、Q14 整题空白(-11分)"
+        },
+        {
+          "module": "运动学图像",
+          "topic": "v-t 与 x-t 图像综合",
+          "earned": 4,
+          "total": 10,
+          "questions": [
+            "3",
+            "10"
+          ],
+          "status": "critical",
+          "note": "基础 v-t 面积(Q3)正确，但 x-t 抛物线切线斜率意义(Q10)未掌握，多选错选丢 6 分"
+        },
+        {
+          "module": "力学基础实验",
+          "topic": "打点计时器与纸带处理",
+          "earned": 9,
+          "total": 14,
+          "questions": [
+            "11",
+            "12"
+          ],
+          "status": "consolidate",
+          "note": "Q11 作图连成折线扣规范分；Q12 漏 cm→m 换算、漏有效数字且未用逐差法求 a"
+        },
+        {
+          "module": "综合应用压轴",
+          "topic": "追及相遇与刹车临界",
+          "earned": 3,
+          "total": 19,
+          "questions": [
+            "15"
+          ],
+          "status": "critical",
+          "note": "全卷失分最大单题(-16分)！需彻底掌握“共速最远 + v-t 面积法 + 刹车先判停”"
+        }
+      ],
+      "dependency_graph_svg": "<svg viewBox=\"0 0 860 175\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif\">\n  <defs>\n    <marker id=\"arr-p\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#94a3b8\"/>\n    </marker>\n  </defs>\n  <text x=\"95\" y=\"18\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#64748b\">第一层：运动学概念</text>\n  <text x=\"395\" y=\"18\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#64748b\">第二层：规律工具与图像</text>\n  <text x=\"720\" y=\"18\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#64748b\">第三层：实验与综合大题</text>\n\n  <path d=\"M 180 54 L 282 54\" stroke=\"#94a3b8\" stroke-width=\"1.6\" fill=\"none\" marker-end=\"url(#arr-p)\"/>\n  <path d=\"M 180 105 L 282 105\" stroke=\"#ef4444\" stroke-width=\"1.8\" fill=\"none\" marker-end=\"url(#arr-p)\"/>\n  <path d=\"M 180 148 L 282 148\" stroke=\"#ef4444\" stroke-width=\"1.8\" fill=\"none\" marker-end=\"url(#arr-p)\"/>\n  <path d=\"M 508 54 L 605 54\" stroke=\"#d97706\" stroke-width=\"1.6\" fill=\"none\" marker-end=\"url(#arr-p)\"/>\n  <path d=\"M 508 105 L 605 105\" stroke=\"#ef4444\" stroke-width=\"1.8\" fill=\"none\" marker-end=\"url(#arr-p)\"/>\n  <path d=\"M 508 148 L 605 148\" stroke=\"#ef4444\" stroke-width=\"1.8\" fill=\"none\" marker-end=\"url(#arr-p)\"/>\n  <path d=\"M 508 105 C 555 105, 555 148, 605 148\" stroke=\"#ef4444\" stroke-width=\"1.4\" stroke-dasharray=\"4 3\" fill=\"none\" marker-end=\"url(#arr-p)\"/>\n\n  <rect x=\"12\" y=\"34\" width=\"168\" height=\"38\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"1.6\"/>\n  <text x=\"96\" y=\"51\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#065f46\">质点/时刻/基础公式</text>\n  <text x=\"96\" y=\"65\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#047857\">Q1–Q5、Q8–Q9 全对</text>\n\n  <rect x=\"12\" y=\"85\" width=\"168\" height=\"38\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <text x=\"96\" y=\"102\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#991b1b\">矢量位移 vs 标量路程</text>\n  <text x=\"96\" y=\"116\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#b91c1c\">Q13 把弦长误算为弧长</text>\n\n  <rect x=\"12\" y=\"130\" width=\"168\" height=\"36\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <text x=\"96\" y=\"146\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#991b1b\">x-t 斜率与 v-t 面积法</text>\n  <text x=\"96\" y=\"160\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#b91c1c\">掌握率 40%（Q10/Q15）</text>\n\n  <rect x=\"288\" y=\"34\" width=\"220\" height=\"38\" rx=\"8\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"1.6\"/>\n  <text x=\"398\" y=\"51\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#92400e\">纸带逐差法与单位/有效数字</text>\n  <text x=\"398\" y=\"65\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#b45309\">掌握率 64%（Q12漏换算/空a）</text>\n\n  <rect x=\"288\" y=\"85\" width=\"220\" height=\"38\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <text x=\"398\" y=\"102\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#991b1b\">逆向思维与中间时刻推论</text>\n  <text x=\"398\" y=\"116\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#b91c1c\">Q6、Q7、Q14 连续失分</text>\n\n  <rect x=\"288\" y=\"130\" width=\"220\" height=\"36\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <text x=\"398\" y=\"146\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#991b1b\">追及相遇共速与刹车临界</text>\n  <text x=\"398\" y=\"160\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#b91c1c\">漏判共速最远点与初始间距</text>\n\n  <rect x=\"612\" y=\"34\" width=\"234\" height=\"38\" rx=\"8\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"1.6\"/>\n  <text x=\"729\" y=\"51\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#92400e\">实验大题规范拿分(Q11–12)</text>\n  <text x=\"729\" y=\"65\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#b45309\">估分 9/14（易迅速冲满分）</text>\n\n  <rect x=\"612\" y=\"85\" width=\"234\" height=\"38\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <text x=\"729\" y=\"102\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#991b1b\">多过程减速计算(Q14 空白)</text>\n  <text x=\"729\" y=\"116\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#b91c1c\">得分 0/11（受时间与模型双重拖累）</text>\n\n  <rect x=\"612\" y=\"130\" width=\"234\" height=\"36\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <text x=\"729\" y=\"146\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#991b1b\">AB两车追及刹车压轴(Q15)</text>\n  <text x=\"729\" y=\"160\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#b91c1c\">估分 3/19（最大失分大题！）</text>\n</svg>"
+    },
+    {
+      "id": "math",
+      "name": "数学",
+      "color": "#2563eb",
+      "score": 116,
+      "full_score": 150,
+      "score_type": "估分（客观/Q17精确+余题采分）",
+      "objective_score": 52,
+      "objective_full": 58,
+      "subjective_score": 64,
+      "subjective_full": 92,
+      "mistake_count": 5,
+      "total_questions": 19,
+      "summary": "优势学科！静态基础与常规解答近乎完美（前 14 题仅丢 2 题，前 3 大题全满分），失分 100% 集中在“含参动态问题”。",
+      "strengths": [
+        "单选题 40/40 满分、集合基本运算 40/40 满分、解答题 Q15–Q17 全部满分（43/43）",
+        "Q19(1) 具备严谨的“空集优先分类”意识，冲刺 135+ 极具潜力"
+      ],
+      "weaknesses": [
+        "含参一元二次不等式(Q18)大崩(3/17)：漏 4 种分类讨论，恒成立问题误用端点并集",
+        "动态集合压轴(Q19)与充要含参(Q14)：移项低级算错、整数解临界窗口分析空白"
+      ],
+      "knowledge_points": [
+        {
+          "module": "集合基础",
+          "topic": "集合概念与交并补(含新定义)",
+          "earned": 40,
+          "total": 40,
+          "questions": [
+            "1",
+            "2",
+            "9",
+            "11",
+            "12",
+            "15"
+          ],
+          "status": "mastered",
+          "note": "满贯优势模块！连 Q11 对称差新定义多选也全部做对，保持手感即可"
+        },
+        {
+          "module": "常用逻辑用语",
+          "topic": "量词否定与充分必要条件",
+          "earned": 15,
+          "total": 20,
+          "questions": [
+            "3",
+            "4",
+            "13",
+            "14"
+          ],
+          "status": "consolidate",
+          "note": "定参逻辑全对，Q14 含参必要不充分条件(转化为真子集 Q ⊊ P)出错"
+        },
+        {
+          "module": "不等式基础",
+          "topic": "基本不等式与实际最值",
+          "earned": 25,
+          "total": 31,
+          "questions": [
+            "5",
+            "6",
+            "10",
+            "17"
+          ],
+          "status": "consolidate",
+          "note": "Q17 应用题满分(15/15)很亮眼！Q10 多选因未验算取等条件 a=2b 错选 C 失 6 分"
+        },
+        {
+          "module": "一元二次不等式",
+          "topic": "二次函数与含参不等式",
+          "earned": 28,
+          "total": 42,
+          "questions": [
+            "7",
+            "8",
+            "16",
+            "18"
+          ],
+          "status": "consolidate",
+          "note": "定参题(Q7/8/16)25/25满分，但含参 Q18 骤降至 3/17，是数学提分第一突破口"
+        },
+        {
+          "module": "综合压轴",
+          "topic": "动态区间与整数解计数",
+          "earned": 8,
+          "total": 17,
+          "questions": [
+            "19"
+          ],
+          "status": "critical",
+          "note": "Q19(1) 满分极佳；(2) 移项算错 4−(t−1)=3；(3) 恰含 3 整数空白"
+        }
+      ],
+      "dependency_graph_svg": "<svg viewBox=\"0 0 860 175\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif\">\n  <defs>\n    <marker id=\"arr-m\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#94a3b8\"/>\n    </marker>\n  </defs>\n  <text x=\"95\" y=\"18\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#64748b\">第一层：静态基础（极强）</text>\n  <text x=\"395\" y=\"18\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#64748b\">第二层：技巧与定参应用</text>\n  <text x=\"720\" y=\"18\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#64748b\">第三层：动态含参压轴（瓶颈）</text>\n\n  <path d=\"M 180 54 L 282 54\" stroke=\"#059669\" stroke-width=\"1.6\" fill=\"none\" marker-end=\"url(#arr-m)\"/>\n  <path d=\"M 180 105 L 282 105\" stroke=\"#059669\" stroke-width=\"1.6\" fill=\"none\" marker-end=\"url(#arr-m)\"/>\n  <path d=\"M 180 148 L 282 148\" stroke=\"#059669\" stroke-width=\"1.6\" fill=\"none\" marker-end=\"url(#arr-m)\"/>\n  <path d=\"M 508 54 L 605 54\" stroke=\"#ef4444\" stroke-width=\"1.8\" fill=\"none\" marker-end=\"url(#arr-m)\"/>\n  <path d=\"M 508 105 L 605 105\" stroke=\"#ef4444\" stroke-width=\"1.8\" fill=\"none\" marker-end=\"url(#arr-m)\"/>\n  <path d=\"M 508 148 L 605 148\" stroke=\"#ef4444\" stroke-width=\"1.8\" fill=\"none\" marker-end=\"url(#arr-m)\"/>\n\n  <rect x=\"12\" y=\"34\" width=\"168\" height=\"38\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"1.6\"/>\n  <text x=\"96\" y=\"51\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#065f46\">集合概念与交并补运算</text>\n  <text x=\"96\" y=\"65\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#047857\">掌握率 100%（40/40满分）</text>\n\n  <rect x=\"12\" y=\"85\" width=\"168\" height=\"38\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"1.6\"/>\n  <text x=\"96\" y=\"102\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#065f46\">基本不等式与简单二次</text>\n  <text x=\"96\" y=\"116\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#047857\">Q6–Q8、Q16–Q17 全满分</text>\n\n  <rect x=\"12\" y=\"130\" width=\"168\" height=\"36\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"1.6\"/>\n  <text x=\"96\" y=\"146\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#065f46\">命题否定与基础逻辑</text>\n  <text x=\"96\" y=\"160\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#047857\">Q3、Q4、Q13 全对</text>\n\n  <rect x=\"288\" y=\"34\" width=\"220\" height=\"38\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"1.6\"/>\n  <text x=\"398\" y=\"51\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#065f46\">含空集分类意识(Q19(1)满分)</text>\n  <text x=\"398\" y=\"65\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#047857\">逻辑底子好，具备冲击高分潜质</text>\n\n  <rect x=\"288\" y=\"85\" width=\"220\" height=\"38\" rx=\"8\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"1.6\"/>\n  <text x=\"398\" y=\"102\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#92400e\">基本不等式“1的代换”与取等</text>\n  <text x=\"398\" y=\"116\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#b45309\">Q10 误判取等条件(a=2b≠a=b)</text>\n\n  <rect x=\"288\" y=\"130\" width=\"220\" height=\"36\" rx=\"8\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"1.6\"/>\n  <text x=\"398\" y=\"146\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#92400e\">充分必要条件 ⇔ 集合真包含</text>\n  <text x=\"398\" y=\"160\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#b45309\">Q14 分式不等式与真子集转化卡壳</text>\n\n  <rect x=\"612\" y=\"34\" width=\"234\" height=\"38\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <text x=\"729\" y=\"51\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#991b1b\">动态区间交集长度与整数解(Q19)</text>\n  <text x=\"729\" y=\"65\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#b91c1c\">Q19(2)移项算错，(3)空白</text>\n\n  <rect x=\"612\" y=\"85\" width=\"234\" height=\"38\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <text x=\"729\" y=\"102\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#991b1b\">含参二次不等式 5 分类与恒成立</text>\n  <text x=\"729\" y=\"116\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#b91c1c\">Q18 估分 3/17（最大冲高点！）</text>\n\n  <rect x=\"612\" y=\"130\" width=\"234\" height=\"36\" rx=\"8\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"1.6\"/>\n  <text x=\"729\" y=\"146\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#92400e\">目标：稳定突破 135+ 分</text>\n  <text x=\"729\" y=\"160\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#b45309\">打通“动参分类树+参变分离”即可</text>\n</svg>"
+    }
+  ],
+  "error_taxonomy": [
+    {
+      "code": "model",
+      "name": "核心模型缺失",
+      "lost_points": 32,
+      "count": 5,
+      "color": "#dc2626",
+      "typical_examples": [
+        "物理Q15(1)(3)追及共速与临界刹车(-12)",
+        "数学Q18(2)区间恒成立误判(-8)",
+        "物理Q10 x-t切线斜率(-6)",
+        "物理Q6逆向比(-4)",
+        "物理Q12(2)逐差法(-2)"
+      ],
+      "remedy": "把高频难题沉淀为“3步固定套路卡”（v-t面积法、逐差法、参变分离），每套路连练3道同源变式"
+    },
+    {
+      "code": "concept",
+      "name": "概念混淆/边界不清",
+      "lost_points": 24,
+      "count": 9,
+      "color": "#ea580c",
+      "typical_examples": [
+        "化学Q8胶体电中性、Q15(3)/16(2)(4)渗析与滤纸(-9)",
+        "物理Q13位移当1/4弧长(-6)",
+        "化学Q15(1)Na₂O、Q15(4)正盐、Q18(2)纯碱、Q13酸性共存(-9)"
+      ],
+      "remedy": "熟背本报告「易错正误对照卡」，做概念选择题强制找出每个错误选项的“反例锚点”"
+    },
+    {
+      "code": "case_split",
+      "name": "分类讨论不全/漏边界",
+      "lost_points": 23,
+      "count": 4,
+      "color": "#7c3aed",
+      "typical_examples": [
+        "数学Q18(1)仅写m=2漏4类(-6)",
+        "数学Q19(3)动态区间整数解空白(-6)",
+        "数学Q10基本不等式取等与消元(-6)",
+        "数学Q14真子集端点a=2(-5)"
+      ],
+      "remedy": "建立含参问题“分类树清单”：先判系数0/正/负，再比两根大小，最后单独代入检验开闭端点"
+    },
+    {
+      "code": "calc_unit",
+      "name": "计算/单位换算失误",
+      "lost_points": 13,
+      "count": 4,
+      "color": "#d97706",
+      "typical_examples": [
+        "物理Q7中间时刻Δt错用1s(-4)",
+        "物理Q15(2)漏加初始间距36m(-4)",
+        "数学Q19(2)算4−(t−1)=3得t=1(-3)",
+        "物理Q12(1)cm未换m写2.04(-2)"
+      ],
+      "remedy": "物理计算第一步强制统一国际单位制(m、s)；解含括号方程严禁心算跳步，写完立即回代检验"
+    },
+    {
+      "code": "formula_norm",
+      "name": "用语与书写规范硬伤",
+      "lost_points": 11,
+      "count": 6,
+      "color": "#0d9488",
+      "typical_examples": [
+        "化学Q16(1)滴管漏“胶头”+方程式漏配平3(-4)",
+        "化学Q15(2)漏(熔融)(-2)",
+        "化学Q16(3)离子式2,6,2,6未约简(-2)",
+        "化学Q18(2)未删Na⁺/Cl⁻(-2)",
+        "物理Q11(2)连折线(-1)"
+      ],
+      "remedy": "启用化学方程式“平、条、约、态、删”五字自检法则；物理实验作图必须用直尺画拟合直线"
+    },
+    {
+      "code": "strategy",
+      "name": "时间分配失衡/空白",
+      "lost_points": 11,
+      "count": 1,
+      "color": "#2563eb",
+      "typical_examples": [
+        "物理Q14整题仅写“解:(1)”空白(-11)"
+      ],
+      "remedy": "物理限时策略：选择+实验≤32分钟；遇难题先写原始运动学公式抢步骤分，绝不留大题空白"
+    },
+    {
+      "code": "reading",
+      "name": "审题漏条件与记忆偏差",
+      "lost_points": 7,
+      "count": 3,
+      "color": "#64748b",
+      "typical_examples": [
+        "化学Q17(3)漏题干“无色”排Cu²⁺及漏CO₃²⁻、Q17(4)漏排Ba²⁺(-4)",
+        "化学Q3混淆阿伏加德罗与道尔顿(-3)"
+      ],
+      "remedy": "读题用笔圈画“无色/透明/过量/足量/错误的是/两位有效数字”等题眼词"
+    }
+  ],
+  "walkthroughs": [
+    {
+      "id": "chem-16",
+      "subject_id": "chemistry",
+      "subject_name": "化学",
+      "question_no": "第16题 + 第8题 + 第15(3)题（胶体专题联诊）",
+      "priority": "P0",
+      "score_earned": 4,
+      "score_full": 19,
+      "knowledge_tags": [
+        "Fe(OH)₃胶体制备",
+        "分散系尺度",
+        "半透膜渗析",
+        "化学用语规范"
+      ],
+      "error_type": "概念混淆 + 书写规范硬伤",
+      "problem_html": "<strong>【核心考点串联】</strong>① Q8：判断 AgI 胶体微粒直径(1–100pm?)、半透膜提纯、胶体是否带正电；② Q15(3)：分离淀粉胶体与 NaCl 溶液的方法；③ Q16(14分)：用图示装置制备 Fe(OH)<sub>3</sub> 胶体，回答仪器 a 名称、制备化学方程式、半透膜袋外液体有无丁达尔现象、滴加硫酸现象及离子方程式、明胶与 Fe(OH)<sub>3</sub> 胶体共同性质。",
+      "student_answer_html": "Q8 选 <mark class='err'>C（认为胶体带正电荷）</mark>；Q15(3) 写 <mark class='err'>过滤</mark>；Q16(1) 写 <mark class='err'>滴管</mark>、<mark class='err'>FeCl<sub>3</sub> + H<sub>2</sub>O =△= Fe(OH)<sub>3</sub>(胶体) + 3HCl</mark>（未配平！）；Q16(2) 写 <mark class='err'>有</mark>；Q16(3) 现象写对，离子方程式写 <mark class='err'>2Fe(OH)<sub>3</sub> + 6H<sup>+</sup> = 2Fe<sup>3+</sup> + 6H<sub>2</sub>O</mark>（未约简！）；Q16(4) 单选题写了 <mark class='err'>AD</mark>。",
+      "diagnosis_html": "这 3 题看似分散，实则全死在<strong>同一个根源</strong>上：没把“溶液(&lt;1nm)、胶体(1–100nm)、浊液(&gt;100nm)”与“半透膜(~1nm)、滤纸(~100nm)”的孔径大小建立视觉映射！同时暴露出极可惜的<strong>规范硬伤</strong>：仪器漏“胶头”、方程式漏系数 3、离子式系数未约至最简整数比。",
+      "solution_html": "<p><strong>① Q8 选 B：</strong>胶粒直径是 1–100 <strong>nm</strong>（非 pm）；胶粒吸附 Ag<sup>+</sup> 带正电，但<strong>整个胶体呈电中性</strong>（C错）；半透膜可截留胶粒让 K<sup>+</sup>、NO<sub>3</sub><sup>−</sup> 透出（B对）。</p><p><strong>② Q15(3)：</strong><mark class='ok'>渗析</mark>（胶体和溶液均能穿过滤纸，必须用半透膜渗析分离）。</p><p><strong>③ Q16 满分答案：</strong>(1) <mark class='ok'>胶头滴管</mark>；<span class='eq'>FeCl<sub>3</sub> + 3H<sub>2</sub>O <span class='rxn-arrow'><span>△(煮沸)</span><span>══</span></span> Fe(OH)<sub>3</sub>(胶体) + 3HCl</span>（注意系数 <strong>3</strong>、标注“(胶体)”且<strong>不加 ↓</strong>）。(2) <mark class='ok'>无</mark>（胶粒出不了半透膜，袋外只是离子溶液）。(3) 现象：先产生红褐色沉淀（胶体聚沉），后沉淀溶解，溶液变为黄色；离子方程式：<span class='eq'>Fe(OH)<sub>3</sub> + 3H<sup>+</sup> = Fe<sup>3+</sup> + 3H<sub>2</sub>O</span>（必须约至最简整数比！）。(4) <mark class='ok'>C</mark>（均能通过滤纸，均不能通过半透膜）。</p>",
+      "diagram_svg": "<svg viewBox=\"0 0 600 230\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif\">\n  <rect x=\"0\" y=\"0\" width=\"600\" height=\"230\" rx=\"10\" fill=\"#ffffff\"/>\n  <text x=\"300\" y=\"21\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#0f766e\">分散系本质区别：分散质粒子直径尺度轴 + 半透膜/滤纸穿透对比</text>\n\n  <!-- 三段色带 -->\n  <rect x=\"18\" y=\"34\" width=\"170\" height=\"44\" rx=\"6\" fill=\"#eff6ff\" stroke=\"#3b82f6\" stroke-width=\"1.5\"/>\n  <text x=\"103\" y=\"53\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1d4ed8\">溶液（如 NaCl、HCl）</text>\n  <text x=\"103\" y=\"70\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e40af\">d &lt; 1 nm（离子/小分子）</text>\n\n  <rect x=\"198\" y=\"34\" width=\"204\" height=\"44\" rx=\"6\" fill=\"#f0fdfa\" stroke=\"#0d9488\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"53\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#0f766e\">胶体（淀粉/Fe(OH)₃/明胶）</text>\n  <text x=\"300\" y=\"70\" text-anchor=\"middle\" font-size=\"10.8\" font-weight=\"700\" fill=\"#0d9488\">1 nm ≤ d ≤ 100 nm · 丁达尔效应</text>\n\n  <rect x=\"412\" y=\"34\" width=\"170\" height=\"44\" rx=\"6\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"1.5\"/>\n  <text x=\"497\" y=\"53\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#b45309\">浊液（泥水/AgI悬浊液）</text>\n  <text x=\"497\" y=\"70\" text-anchor=\"middle\" font-size=\"11\" fill=\"#92400e\">d &gt; 100 nm（易沉淀）</text>\n\n  <!-- 两道红/蓝滤网竖线 -->\n  <line x1=\"193\" y1=\"82\" x2=\"193\" y2=\"188\" stroke=\"#dc2626\" stroke-width=\"2.4\" stroke-dasharray=\"5 3\"/>\n  <rect x=\"131\" y=\"92\" width=\"124\" height=\"22\" rx=\"11\" fill=\"#fee2e2\" stroke=\"#dc2626\"/>\n  <text x=\"193\" y=\"107\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#991b1b\">半透膜孔径 (~1nm)</text>\n\n  <line x1=\"407\" y1=\"82\" x2=\"407\" y2=\"188\" stroke=\"#2563eb\" stroke-width=\"2.4\" stroke-dasharray=\"5 3\"/>\n  <rect x=\"345\" y=\"92\" width=\"124\" height=\"22\" rx=\"11\" fill=\"#dbeafe\" stroke=\"#2563eb\"/>\n  <text x=\"407\" y=\"107\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#1e40af\">滤纸孔径 (~100nm)</text>\n\n  <!-- 穿透结果框 -->\n  <rect x=\"18\" y=\"124\" width=\"166\" height=\"58\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n  <text x=\"101\" y=\"143\" text-anchor=\"middle\" font-size=\"11.2\" font-weight=\"700\" fill=\"#059669\">✓ 可透过滤纸</text>\n  <text x=\"101\" y=\"160\" text-anchor=\"middle\" font-size=\"11.2\" font-weight=\"700\" fill=\"#059669\">✓ 可透过半透膜</text>\n  <text x=\"101\" y=\"175\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"#64748b\">袋外液体=溶液→无丁达尔</text>\n\n  <rect x=\"204\" y=\"124\" width=\"192\" height=\"58\" rx=\"7\" fill=\"#fef2f2\" stroke=\"#fca5a5\"/>\n  <text x=\"300\" y=\"143\" text-anchor=\"middle\" font-size=\"11.2\" font-weight=\"700\" fill=\"#059669\">✓ 可透过滤纸（过滤分不开!）</text>\n  <text x=\"300\" y=\"160\" text-anchor=\"middle\" font-size=\"11.2\" font-weight=\"800\" fill=\"#dc2626\">✗ 不可透过半透膜（渗析!）</text>\n  <text x=\"300\" y=\"175\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"#991b1b\">胶粒带电，但整个胶体电中性</text>\n\n  <rect x=\"416\" y=\"124\" width=\"166\" height=\"58\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n  <text x=\"499\" y=\"143\" text-anchor=\"middle\" font-size=\"11.2\" font-weight=\"700\" fill=\"#dc2626\">✗ 不可透过滤纸</text>\n  <text x=\"499\" y=\"160\" text-anchor=\"middle\" font-size=\"11.2\" font-weight=\"700\" fill=\"#dc2626\">✗ 不可透过半透膜</text>\n  <text x=\"499\" y=\"175\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"#64748b\">用普通「过滤」即可分离</text>\n\n  <text x=\"300\" y=\"213\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0f766e\">结论：分离“胶体 + 溶液”用【渗析(半透膜)】；Q8、Q15(3)、Q16(2)(4) 4题同根同源！</text>\n</svg>",
+      "diagram_caption": "图解：分散系粒子尺度轴与半透膜(渗析)/滤纸(过滤)穿透逻辑，一图打通 Q8、Q15(3)、Q16",
+      "model_card": {
+        "title": "胶体四铁律 + 方程式“五字自检法”",
+        "steps": [
+          "看孔径：溶液全能过；胶体过纸不过膜（渗析提纯）；浊液纸膜皆不过（过滤分离）。",
+          "看电性：胶体粒子（胶粒）带电（Fe(OH)₃ 胶粒带正电），但整个胶体分散系必呈电中性。",
+          "写完任何化学/离子方程式，强制默查 5 字：<strong>【平】</strong>配平原子电荷、<strong>【条】</strong>条件(△/熔融)、<strong>【态】</strong>(胶体)/↑/↓、<strong>【删】</strong>删旁观离子、<strong>【约】</strong>系数约最简！"
+        ],
+        "mnemonic": "一至百纳叫胶体，过纸不过半透膜；胶粒带电体中性，方程写完查五字。"
+      }
+    },
+    {
+      "id": "chem-15-18",
+      "subject_id": "chemistry",
+      "subject_name": "化学",
+      "question_no": "第15(1)(2)(4)题 + 第18(2)题（分类与离子用语）",
+      "priority": "P0",
+      "score_earned": 4,
+      "score_full": 14,
+      "knowledge_tags": [
+        "电解质与非电解质",
+        "正盐与酸式盐",
+        "熔融电离",
+        "离子方程式拆删"
+      ],
+      "error_type": "概念边界不清 + 书写规范硬伤",
+      "problem_html": "① Q15(1) 从 10 种物质中选非电解质；(2) 写熔融 NaHSO<sub>4</sub> 电离方程式；(4) 已知 <span class='eq'>H<sub>3</sub>PO<sub>3</sub> + 2KOH(足量) = K<sub>2</sub>HPO<sub>3</sub> + 2H<sub>2</sub>O</span>，判断 K<sub>2</sub>HPO<sub>3</sub> 属于正盐还是酸式盐。<br/>② Q18(2) 迷宫中能与盐酸发生酸碱中和反应的有几个？写出足量盐酸与 Na<sub>2</sub>CO<sub>3</sub> 反应的离子方程式。",
+      "student_answer_html": "Q15(1) 非电解质多选了 <mark class='err'>⑧ Na<sub>2</sub>O 固体</mark>；Q15(2) 写 <span class='eq'>NaHSO<sub>4</sub> = Na<sup>+</sup> + HSO<sub>4</sub><sup>−</sup></span> <mark class='err'>漏写“(熔融)”</mark>；Q15(4) 写 <mark class='err'>酸式盐</mark>；Q18(2) 中和反应写 <mark class='err'>3 个</mark>（把纯碱 Na<sub>2</sub>CO<sub>3</sub> 算进去了！），离子方程式写成 <mark class='err'>2Na<sup>+</sup> + CO<sub>3</sub><sup>2−</sup> + 2H<sup>+</sup> + 2Cl<sup>−</sup> = 2NaCl + H<sub>2</sub>O + CO<sub>2</sub>↑</mark>。",
+      "diagnosis_html": "这 5 个空一共白白丢了 <strong>10 分</strong>！暴露出四个典型初中→高中过渡误区：① 以为“固体不导电 = 非电解质”；② 凭表面“含 H”盲判酸式盐，忽视题干已给出“与足量 KOH 只反应 2 个 H”；③ 被俗名“纯碱”欺骗以为 Na<sub>2</sub>CO<sub>3</sub> 是碱；④ 离子方程式既没拆易溶盐 NaCl，又没删掉两端重复的 Na<sup>+</sup> 和 Cl<sup>−</sup>。",
+      "solution_html": "<p><strong>① Q15(1) 非电解质：</strong><mark class='ok'>⑥⑨</mark>（CO<sub>2</sub>、无水酒精）。⑧ Na<sub>2</sub>O 是金属氧化物，熔融态自身电离出 Na<sup>+</sup>、O<sup>2−</sup>，属于<strong>电解质</strong>！</p><p><strong>② Q15(2)：</strong><mark class='ok'><span class='eq'>NaHSO<sub>4</sub>(熔融) = Na<sup>+</sup> + HSO<sub>4</sub><sup>−</sup></span></mark>（必须注明状态！水溶液中才电离出 H<sup>+</sup> 和 SO<sub>4</sub><sup>2−</sup>）。</p><p><strong>③ Q15(4)：</strong><mark class='ok'>正盐</mark>（与足量强碱反应后不能再被中和，说明 H<sub>3</sub>PO<sub>3</sub> 是二元酸，K<sub>2</sub>HPO<sub>3</sub> 中剩余的 H 不能电离）。</p><p><strong>④ Q18(2)：</strong>中和反应有 <mark class='ok'>2</mark> 个（仅 ④NaOH、⑧Ca(OH)<sub>2</sub>；②Na<sub>2</sub>CO<sub>3</sub> 是盐！）；离子方程式：<mark class='ok'><span class='eq'>CO<sub>3</sub><sup>2−</sup> + 2H<sup>+</sup> = H<sub>2</sub>O + CO<sub>2</sub>↑</span></mark>（强酸强碱易溶盐全拆，删去两边相同的 Na<sup>+</sup>、Cl<sup>−</sup>）。</p>",
+      "model_card": {
+        "title": "高一化学四大避坑铁律",
+        "steps": [
+          "<strong>电解质判定：</strong>酸、碱、盐、活泼金属氧化物（如 Na₂O）、水 → 必是电解质（无论固态是否导电！）。",
+          "<strong>正盐看“足量碱”：</strong>能否电离出 H⁺ 看题干与足量强碱的计量比（如 H₃PO₃→二元酸→K₂HPO₃正盐；H₃PO₂→一元酸→NaH₂PO₂正盐）。",
+          "<strong>离子方程式四步曲：</strong>①写化学方程式 → ②拆（只拆强酸、强碱、易溶盐） → ③删（两边相同离子全划掉） → ④查（原子/电荷守恒+最简整数比）。"
+        ],
+        "mnemonic": "纯碱是盐不是碱，金属氧化电解质；酸碱中和只看碱，写拆删查离子式。"
+      }
+    },
+    {
+      "id": "chem-13-17",
+      "subject_id": "chemistry",
+      "subject_name": "化学",
+      "question_no": "第13题 + 第17(3)(4)题（离子共存与检验推断）",
+      "priority": "P0",
+      "score_earned": 4,
+      "score_full": 11,
+      "knowledge_tags": [
+        "离子大量共存",
+        "隐含条件审题",
+        "离子检验互斥推断"
+      ],
+      "error_type": "审题漏隐含条件 + 概念混淆",
+      "problem_html": "① Q13：下列各组离子能大量共存的是（ ）A. 无色溶液中 Na<sup>+</sup>、Cu<sup>2+</sup>… B. 常温下 pH=3 的溶液中 Na<sup>+</sup>、K<sup>+</sup>、SO<sub>3</sub><sup>2−</sup>、Cl<sup>−</sup> C. 含 Ba<sup>2+</sup> 中含 SO<sub>4</sub><sup>2−</sup> D. 使酚酞变红的溶液中 Na<sup>+</sup>、K<sup>+</sup>、Cl<sup>−</sup>、SO<sub>4</sub><sup>2−</sup>。<br/>② Q17 II：某<strong>无色透明溶液</strong>可能含 Ba<sup>2+</sup>、Mg<sup>2+</sup>、Cu<sup>2+</sup>、Na<sup>+</sup>、Cl<sup>−</sup>、CO<sub>3</sub><sup>2−</sup>、OH<sup>−</sup>、SO<sub>4</sub><sup>2−</sup>、NO<sub>3</sub><sup>−</sup>。(3)加过量 NaOH 出现白色沉淀，一定存在____，一定不存在____；(4)加过量 Ba(NO<sub>3</sub>)<sub>2</sub> 生不溶于稀硝酸白色沉淀，滤液加 AgNO<sub>3</sub> 生不溶于稀硝酸白色沉淀，一定存在____，一定不存在____。",
+      "student_answer_html": "Q13 选 <mark class='err'>B</mark>；Q17(3) 一定不存在只写了 <mark class='err'>OH<sup>−</sup></mark>（漏写 Cu<sup>2+</sup> 和 CO<sub>3</sub><sup>2−</sup>）；Q17(4) 一定不存在写了 <mark class='err'>CO<sub>3</sub><sup>2−</sup></mark>（漏写核心互斥离子 Ba<sup>2+</sup>）。",
+      "diagnosis_html": "离子推断题有固定“扫描顺序”，你漏了两处高频隐含锁：① Q13 忽略了 <strong>pH=3 = 强酸性（含大量 H<sup>+</sup>）</strong>，H<sup>+</sup> 与弱酸根 SO<sub>3</sub><sup>2−</sup> 反应生成 SO<sub>2</sub>↑；② Q17 做推断时每确定一个“一定存在”的离子，没有养成<strong>立刻划掉所有与它不共存的离子</strong>的习惯，且漏读了最开头的“无色透明”直接排 Cu<sup>2+</sup>！",
+      "solution_html": "<p><strong>① Q13 选 D：</strong>A 含蓝色 Cu<sup>2+</sup> 错；B 中 pH=3 含大量 H<sup>+</sup>，发生 <span class='eq'>2H<sup>+</sup> + SO<sub>3</sub><sup>2−</sup> = H<sub>2</sub>O + SO<sub>2</sub>↑</span> 不能共存；C 中 Ba<sup>2+</sup> 与 SO<sub>4</sub><sup>2−</sup> 生沉淀；D 使酚酞变红含 OH<sup>−</sup>，四种离子均不与 OH<sup>−</sup> 反应，可以大量共存！</p><p><strong>② Q17(3)：</strong>一定存在 <mark class='ok'>Mg<sup>2+</sup></mark>；一定不存在 <mark class='ok'>Cu<sup>2+</sup>、CO<sub>3</sub><sup>2−</sup>、OH<sup>−</sup></mark>（无色排 Cu<sup>2+</sup>；有 Mg<sup>2+</sup> 则与之沉淀的 CO<sub>3</sub><sup>2−</sup>、OH<sup>−</sup> 均不存在）。</p><p><strong>③ Q17(4)：</strong>不溶稀硝酸的钡盐沉淀必为 BaSO<sub>4</sub> ⇒ 一定存在 SO<sub>4</sub><sup>2−</sup>；滤液加 AgNO<sub>3</sub> 得不溶稀硝酸的 AgCl ⇒ 一定存在 Cl<sup>−</sup>（注意前面加的是 Ba(NO<sub>3</sub>)<sub>2</sub> 未引入 Cl<sup>−</sup>）；由存在 SO<sub>4</sub><sup>2−</sup> 推出一定不存在 <mark class='ok'>Ba<sup>2+</sup></mark>！</p>",
+      "model_card": {
+        "title": "离子推断“一色二酸三互斥”扫描法",
+        "steps": [
+          "<strong>第一步看颜色：</strong>见“无色”立刻叉掉 Cu²⁺(蓝)、Fe³⁺(棕黄)、Fe²⁺(浅绿)、MnO₄⁻(紫红)。",
+          "<strong>第二步译酸碱：</strong>pH&lt;7/石蕊变红 → 大量 H⁺（排 OH⁻、CO₃²⁻、HCO₃⁻、SO₃²⁻）；酚酞变红/pH&gt;7 → 大量 OH⁻（排 H⁺、Mg²⁺、Cu²⁺、Fe³⁺、NH₄⁺、HCO₃⁻）。",
+          "<strong>第三步做互斥连坐：</strong>每确认一个“一定有”，马上回原列表划掉所有与它生成沉淀/气体/水的离子（如确认 SO₄²⁻ 立即排 Ba²⁺）。"
+        ],
+        "mnemonic": "见无色先排四彩离子，定一离子必划互斥友，加试剂防引入干扰项。"
+      }
+    },
+    {
+      "id": "phys-13",
+      "subject_id": "physics",
+      "subject_name": "物理",
+      "question_no": "第13题（圆周运动路程、位移与平均速度）",
+      "priority": "P0",
+      "score_earned": 4,
+      "score_full": 10,
+      "knowledge_tags": [
+        "路程与位移",
+        "矢量方向",
+        "平均速度定义"
+      ],
+      "error_type": "概念混淆（位移当弧长）",
+      "problem_html": "一质点沿半径为 <span class='eq'>r = 20 cm</span> 的圆周自 A 点出发，逆时针运动 <span class='eq'>2 s</span>，运动 <span class='frac'><span>3</span><span>4</span></span> 周到达 B 点（π 取 3.14），求：(1) 质点的路程；(2) 质点的位移；(3) 质点的平均速度。",
+      "student_answer_html": "(1) <span class='eq'>s = (3/4)·2πr = 94.2 cm</span> ✓；(2) <mark class='err'>x = (1/4)·2πr = 31.4 cm</mark>；(3) <mark class='err'>v̄ = x/t = 15.7 cm/s</mark>（未写方向）。",
+      "diagnosis_html": "这是一道最典型的<strong>高一物理入门必拿满分题</strong>！你完美算对了(1)路程，但在(2)中把“位移”误解为“从 A 到 B 较短的那段 1/4 圆弧长”，导致(2)(3)连环失分 6 分，同时漏写了位移与平均速度作为<strong>矢量必须说明方向</strong>！",
+      "solution_html": "<p><strong>(1) 路程（标量，轨迹总长）：</strong><span class='eq'>s = <span class='frac'><span>3</span><span>4</span></span> × 2πr = 1.5 × 3.14 × 20 cm = <mark class='ok'>94.2 cm</mark></span>（或 0.942 m）。</p><p><strong>(2) 位移（矢量，初位置 A 指向末位置 B 的有向直线段）：</strong>OA ⊥ OB，由勾股定理得大小 <span class='eq'>x = √(r<sup>2</sup> + r<sup>2</sup>) = √2 r = <mark class='ok'>20√2 cm ≈ 28.3 cm</mark></span>（或 0.283 m），<mark class='ok'>方向由 A 指向 B</mark>（与水平方向成 45° 斜向右上方）。</p><p><strong>(3) 平均速度（矢量，位移/时间）：</strong>大小 <span class='eq'>v̄ = <span class='frac'><span>x</span><span>t</span></span> = <span class='frac'><span>20√2</span><span>2</span></span> = <mark class='ok'>10√2 cm/s ≈ 14.1 cm/s</mark></span>（或 0.141 m/s），<mark class='ok'>方向由 A 指向 B</mark>。</p>",
+      "diagram_svg": "<svg viewBox=\"0 0 560 215\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif\">\n  <defs>\n    <marker id=\"vec13\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#dc2626\"/>\n    </marker>\n    <marker id=\"arc13\" viewBox=\"0 0 10 10\" refX=\"7\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#f59e0b\"/>\n    </marker>\n  </defs>\n  <rect x=\"0\" y=\"0\" width=\"560\" height=\"215\" rx=\"10\" fill=\"#ffffff\"/>\n  <!-- 圆心 (130, 108), 半径 R=68. A在左(62, 108), B在上(130, 40) -->\n  <!-- 剩余1/4圆虚线 -->\n  <circle cx=\"130\" cy=\"108\" r=\"68\" fill=\"none\" stroke=\"#cbd5e1\" stroke-dasharray=\"5 4\" stroke-width=\"1.6\"/>\n  <!-- 逆时针3/4圆弧路程: 从A(62,108)逆时针(屏幕坐标大弧sweep=0)经下、右到达B(130,40) -->\n  <path d=\"M 62 108 A 68 68 0 1 0 130 40\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"3.6\" marker-end=\"url(#arc13)\"/>\n  <!-- 直角半径虚线 -->\n  <line x1=\"62\" y1=\"108\" x2=\"130\" y2=\"108\" stroke=\"#64748b\" stroke-dasharray=\"3 3\" stroke-width=\"1.4\"/>\n  <line x1=\"130\" y1=\"108\" x2=\"130\" y2=\"40\" stroke=\"#64748b\" stroke-dasharray=\"3 3\" stroke-width=\"1.4\"/>\n  <!-- 直角符号 -->\n  <polyline points=\"120,108 120,98 130,98\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.4\"/>\n  <!-- 位移红色矢量 A -> B -->\n  <line x1=\"62\" y1=\"108\" x2=\"124\" y2=\"46\" stroke=\"#dc2626\" stroke-width=\"3\" marker-end=\"url(#vec13)\"/>\n\n  <circle cx=\"62\" cy=\"108\" r=\"4.5\" fill=\"#1d4ed8\"/>\n  <circle cx=\"130\" cy=\"40\" r=\"4.5\" fill=\"#dc2626\"/>\n  <circle cx=\"130\" cy=\"108\" r=\"3\" fill=\"#334155\"/>\n  <text x=\"45\" y=\"112\" font-size=\"13\" font-weight=\"800\" fill=\"#1d4ed8\">A(起点)</text>\n  <text x=\"130\" y=\"28\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#dc2626\">B(终点)</text>\n  <text x=\"136\" y=\"121\" font-size=\"11.5\" fill=\"#334155\">O</text>\n  <text x=\"95\" y=\"122\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">r=20cm</text>\n  <text x=\"152\" y=\"78\" font-size=\"11.5\" fill=\"#475569\">r=20cm</text>\n  <text x=\"80\" y=\"68\" font-size=\"11.5\" font-weight=\"800\" fill=\"#dc2626\">x=√2 r</text>\n  <text x=\"196\" y=\"168\" font-size=\"11.5\" font-weight=\"700\" fill=\"#d97706\">逆时针3/4弧(路程s)</text>\n\n  <!-- 右侧概念对比卡 -->\n  <rect x=\"268\" y=\"20\" width=\"276\" height=\"80\" rx=\"9\" fill=\"#fffbeb\" stroke=\"#fcd34d\" stroke-width=\"1.4\"/>\n  <text x=\"284\" y=\"42\" font-size=\"13\" font-weight=\"800\" fill=\"#b45309\">🟠 路程 s（标量：实际轨迹长度）</text>\n  <text x=\"284\" y=\"64\" font-size=\"12.5\" fill=\"#334155\">s = (3/4) × 2πr = 1.5 × 3.14 × 20</text>\n  <text x=\"284\" y=\"84\" font-size=\"13\" font-weight=\"800\" fill=\"#b45309\">= 94.2 cm（0.942 m） ✓ 已做对</text>\n\n  <rect x=\"268\" y=\"114\" width=\"276\" height=\"85\" rx=\"9\" fill=\"#fef2f2\" stroke=\"#fca5a5\" stroke-width=\"1.5\"/>\n  <text x=\"284\" y=\"136\" font-size=\"13\" font-weight=\"800\" fill=\"#b91c1c\">🔴 位移 x（矢量：初→末直线弦长！）</text>\n  <text x=\"284\" y=\"158\" font-size=\"12.5\" fill=\"#334155\">x = √(r² + r²) = 20√2 cm ≈ 28.3 cm</text>\n  <text x=\"284\" y=\"177\" font-size=\"11.5\" font-weight=\"700\" fill=\"#dc2626\">✗ 误区：不是剩余 1/4 圆弧 31.4 cm！</text>\n  <text x=\"284\" y=\"192\" font-size=\"11.5\" fill=\"#047857\">方向：由 A 指向 B（平均速度方向同位移）</text>\n</svg>",
+      "diagram_caption": "图解：3/4 圆周运动中橙色轨迹(路程 s)与红色直线箭头(位移矢量 x)的本质区别",
+      "model_card": {
+        "title": "位移与平均速度·矢量答题规范",
+        "steps": [
+          "求路程看“脚印长度”（沿曲线量）；求位移拿直尺“拉直线”（起点直指终点）。",
+          "圆周运动位移常见值速记：1/4 周或 3/4 周 → <strong>√2 r</strong>；半周 → <strong>2r</strong>；整周 → <strong>0</strong>。",
+          "凡题干求“位移、速度、平均速度、加速度”（且未加“大小”二字），答案<strong>必须同时交代大小 + 方向</strong>！"
+        ],
+        "mnemonic": "路程弯弯量脚印，位移直直连首尾；见到矢量不漏向，平均速度用位移。"
+      }
+    },
+    {
+      "id": "phys-11-12",
+      "subject_id": "physics",
+      "subject_name": "物理",
+      "question_no": "第11题 + 第12题（打点计时器实验与逐差法）",
+      "priority": "P0",
+      "score_earned": 9,
+      "score_full": 14,
+      "knowledge_tags": [
+        "逐差法求加速度",
+        "cm→m单位换算",
+        "有效数字",
+        "v-t拟合直线"
+      ],
+      "error_type": "单位换算漏步 + 核心方法缺失 + 作图规范",
+      "problem_html": "① Q11(2)：根据 4 组速度数据在坐标纸上画 v-t 图像并求加速度；<br/>② Q12(6分)：相邻计数点间有 4 个点未画出（打点周期 0.02 s），纸带从 A 起累计刻度（单位：cm）：B=1.30, C=3.10, D=5.38, E=8.16, F=11.45, G=15.26。求：(1) v<sub>C</sub>（保留两位有效数字）；(2) 加速度 a（保留两位有效数字）；(3) 若电源频率为 49 Hz 未发觉，测得速度偏大还是偏小？",
+      "student_answer_html": "Q11(2) 描点准确且算出 0.43 m/s<sup>2</sup> 正确，但画图用<mark class='err'>折线段逐点相连</mark>；Q12(1) 填 <mark class='err'>2.04 m/s</mark>（忘把 cm 换成 m 且为三位有效数字！）；Q12(2) <mark class='err'>空白未填</mark>（试卷草稿其实已算出各段差 1.8、2.28、2.78、3.29！）；Q12(3) 填“大” ✓。",
+      "diagnosis_html": "第 12 题非常可惜！你在试卷顶部已经耐心算出了相邻各段的差值，只差最后一步“逐差法打包公式”就白丢 2 分；第(1)问把 <span class='eq'>4.08 cm / 0.2 s = 20.4 cm/s = 0.204 m/s</span> 算成了 <span class='eq'>2.04 m/s</span>（小数点错一位，放大 10 倍，且没按要求保留两位有效数字）。",
+      "solution_html": "<p><strong>① Q11(2) 作图规范：</strong>物理实验画 v-t 图必须用直尺画一条<strong>穿过尽可能多的点、其余点均匀分布在直线两侧的拟合直线</strong>，绝不能画折线！</p><p><strong>② Q12(1) C 点瞬时速度：</strong>相邻计数点时间 <span class='eq'>T = 5 × 0.02 s = 0.1 s</span>；<span class='eq'>v<sub>C</sub> = <span class='frac'><span>x<sub>BD</sub></span><span>2T</span></span> = <span class='frac'><span>(5.38 − 1.30) × 10<sup>−2</sup> m</span><span>2 × 0.1 s</span></span> = 0.204 m/s ≈ <mark class='ok'>0.20 m/s</mark></span>（保留两位有效数字！）。</p><p><strong>③ Q12(2) 六段逐差法求加速度：</strong>把 6 段分为前 3 段 <span class='eq'>x<sub>AD</sub> = 5.38 cm</span> 与后 3 段 <span class='eq'>x<sub>DG</sub> = 15.26 − 5.38 = 9.88 cm</span>：<br/><span class='eq'>a = <span class='frac'><span>x<sub>DG</sub> − x<sub>AD</sub></span><span>9T<sup>2</sup></span></span> = <span class='frac'><span>(9.88 − 5.38) × 10<sup>−2</sup></span><span>9 × 0.1<sup>2</sup></span></span> = <span class='frac'><span>0.045</span><span>0.09</span></span> = <mark class='ok'>0.50 m/s<sup>2</sup></mark></span>（注意写 0.50 才满足两位有效数字！）。</p>",
+      "model_card": {
+        "title": "纸带实验“1秒防错”三大铁则",
+        "steps": [
+          "<strong>先统一单位再算数：</strong>见到纸带标注“单位：cm”，立刻在式子分子乘 <strong>× 10⁻²</strong> 化为 m。",
+          "<strong>偶数段纸带直接套大逐差：</strong>6 段直接 <span class='eq'>a = (x<sub>后3</sub> − x<sub>前3</sub>) / (9T²)</span>，4 段直接 <span class='eq'>(x<sub>后2</sub> − x<sub>前2</sub>) / (4T²)</span>，既快又不需逐段做减法！",
+          "<strong>有效数字看末尾零：</strong>“保留两位有效数字”指从第一个非零数字起数两位，如 0.204 → <strong>0.20</strong>，0.5 → <strong>0.50</strong>。"
+        ],
+        "mnemonic": "纸带厘米先乘负二，六段逐差除以九T方；作图拉直不画折线，有效数字从非零起。"
+      }
+    },
+    {
+      "id": "phys-15",
+      "subject_id": "physics",
+      "subject_name": "物理",
+      "question_no": "第15题（AB两车追及相遇与刹车临界压轴）",
+      "priority": "P1",
+      "score_earned": 3,
+      "score_full": 19,
+      "knowledge_tags": [
+        "追及相遇问题",
+        "刹车陷阱",
+        "v-t图像面积法",
+        "临界不相撞"
+      ],
+      "error_type": "核心模型缺失 + 漏加初始间距",
+      "problem_html": "AB 两车在同一直线上向右匀速运动，B 在 A 前相距 <span class='eq'>x<sub>0</sub> = 36 m</span>，<span class='eq'>v<sub>1</sub> = 8 m/s</span>（A车），<span class='eq'>v<sub>2</sub> = 20 m/s</span>（B车）。某时刻 B 紧急刹车做匀减速运动，<span class='eq'>a = 2 m/s<sup>2</sup></span>。求：(1) A 追上 B 前两者相距的最大距离；(2) A 追上 B 所用的时间；(3) 为避免相撞，A 在 B 刹车同时至少应以多大加速度刹车？（保留两位有效数字）",
+      "student_answer_html": "(1) 直接写了 <mark class='err'>AB 两车最大距离为 36 m</mark>；(2) 正确算出 B 停车时间 <span class='eq'>t<sub>B</sub> = 10 s</span>、刹车位移 <span class='eq'>x<sub>B</sub> = 100 m</span> ✓，但随后直接列 <mark class='err'>x<sub>A</sub> = x<sub>B</sub> = 100 m ⇒ t = 12.5 s</mark>（忘了 B 原本在 A 前面 36 m！）；(3) <mark class='err'>空白</mark>。",
+      "diagnosis_html": "这道 19 分大题其实<strong>每一步都藏着极清晰的物理画面</strong>：① 你第(1)问误以为“B 一刹车距离就开始缩小”，没意识到前 6 秒内 <span class='eq'>v<sub>B</sub> &gt; v<sub>A</sub></span>（B 虽在减速但依然比 A 跑得快！），所以两车越拉越远，直到<strong>共速</strong>才最远；② 第(2)问你很有意识地先算了 B 停车时间（拿了步骤分），却把最关键的追及位移关系 <span class='eq'>x<sub>A</sub> = x<sub>0</sub> + x<sub>B</sub></span> 漏掉了 <span class='eq'>x<sub>0</sub> = 36 m</span>！",
+      "solution_html": "<p><strong>(1) 共速时相距最远：</strong>当 <span class='eq'>v<sub>B</sub> = v<sub>1</sub> = 8 m/s</span> 时，用时 <span class='eq'>t<sub>1</sub> = (20 − 8)/2 = 6 s</span>。<br/>此过程 B 比 A 多走（v-t 图绿色三角形面积）：<span class='eq'>Δx = ½ × (20 − 8) × 6 = 36 m</span>。<br/>故最大距离 <span class='eq'>d<sub>max</sub> = x<sub>0</sub> + Δx = 36 + 36 = <mark class='ok'>72 m</mark></span>。</p><p><strong>(2) 先判 B 停车，再列追及位移方程：</strong><br/>B 停下时间 <span class='eq'>t<sub>停</sub> = 20/2 = 10 s</span>，位移 <span class='eq'>x<sub>B</sub> = 20<sup>2</sup>/(2×2) = 100 m</span>。<br/>此时 A 位移 <span class='eq'>x<sub>A1</sub> = 8×10 = 80 m &lt; x<sub>0</sub> + x<sub>B</sub> = 136 m</span>，说明 B 停下后 A 才追上！<br/>总时间 <span class='eq'>t<sub>2</sub> = <span class='frac'><span>x<sub>0</sub> + x<sub>B</sub></span><span>v<sub>1</sub></span></span> = <span class='frac'><span>36 + 100</span><span>8</span></span> = <mark class='ok'>17 s</mark></span>。</p><p><strong>(3) 临界不相撞最小加速度：</strong>因初速 <span class='eq'>v<sub>1</sub> &lt; v<sub>2</sub></span>，若两车都停下时 A 恰好追至 B 车尾（且运动中始终未提前追上），则 <span class='eq'>x<sub>A停</sub> = <span class='frac'><span>v<sub>1</sub><sup>2</sup></span><span>2a<sub>A</sub></span></span> ≤ x<sub>0</sub> + x<sub>B</sub> = 136 m</span>，<br/>解得 <span class='eq'>a<sub>A</sub> ≥ <span class='frac'><span>64</span><span>272</span></span> = <span class='frac'><span>4</span><span>17</span></span> ≈ <mark class='ok'>0.24 m/s<sup>2</sup></mark></span>（经检验该加速度下整个过程 B 始终在 A 前方）。</p>",
+      "diagram_svg": "<svg viewBox=\"0 0 580 245\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif\">\n  <defs>\n    <marker id=\"ax15\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n    </marker>\n  </defs>\n  <rect x=\"0\" y=\"0\" width=\"580\" height=\"245\" rx=\"10\" fill=\"#ffffff\"/>\n  <!-- 坐标系: 原点 (58, 198), x轴 1s=26px (0..17s -> 58..500), y轴 1m/s=7.2px (0..22 -> 198..40) -->\n  <!-- 高亮面积1: 0~6s B比A多走 Δx = 1/2*(20-8)*6 = 36m -->\n  <polygon points=\"58,54 214,140.4 58,140.4\" fill=\"#10b981\" fill-opacity=\"0.22\"/>\n  <!-- 高亮面积2: 6~10s B停下阶段，A比B多追回 1/2*8*4 = 16m -->\n  <polygon points=\"214,140.4 318,140.4 318,198\" fill=\"#f59e0b\" fill-opacity=\"0.22\"/>\n  <!-- 高亮面积3: 10~17s B已停，A匀速追剩余56m -->\n  <rect x=\"318\" y=\"140.4\" width=\"182\" height=\"57.6\" fill=\"#2563eb\" fill-opacity=\"0.12\"/>\n\n  <!-- 坐标轴 -->\n  <line x1=\"58\" y1=\"198\" x2=\"538\" y2=\"198\" stroke=\"#334155\" stroke-width=\"1.8\" marker-end=\"url(#ax15)\"/>\n  <line x1=\"58\" y1=\"198\" x2=\"58\" y2=\"26\" stroke=\"#334155\" stroke-width=\"1.8\" marker-end=\"url(#ax15)\"/>\n  <text x=\"546\" y=\"202\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">t/s</text>\n  <text x=\"48\" y=\"20\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">v/(m·s⁻¹)</text>\n\n  <!-- 辅助虚线 -->\n  <line x1=\"214\" y1=\"140.4\" x2=\"214\" y2=\"198\" stroke=\"#059669\" stroke-dasharray=\"4 3\" stroke-width=\"1.4\"/>\n  <line x1=\"318\" y1=\"140.4\" x2=\"318\" y2=\"198\" stroke=\"#d97706\" stroke-dasharray=\"4 3\" stroke-width=\"1.4\"/>\n  <line x1=\"500\" y1=\"140.4\" x2=\"500\" y2=\"198\" stroke=\"#2563eb\" stroke-dasharray=\"4 3\" stroke-width=\"1.4\"/>\n\n  <!-- A车匀速线 vA=8m/s -->\n  <line x1=\"58\" y1=\"140.4\" x2=\"515\" y2=\"140.4\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n  <text x=\"470\" y=\"132\" font-size=\"12\" font-weight=\"700\" fill=\"#1d4ed8\">A车匀速 v₁=8m/s</text>\n\n  <!-- B车匀减速线 vB=20-2t -->\n  <line x1=\"58\" y1=\"54\" x2=\"318\" y2=\"198\" stroke=\"#dc2626\" stroke-width=\"2.6\"/>\n  <text x=\"150\" y=\"64\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\">B车刹车 (v₂=20, a=-2)</text>\n\n  <!-- 关键点 -->\n  <circle cx=\"214\" cy=\"140.4\" r=\"4.5\" fill=\"#059669\" stroke=\"#fff\" stroke-width=\"1.5\"/>\n  <circle cx=\"318\" cy=\"198\" r=\"4.5\" fill=\"#dc2626\" stroke=\"#fff\" stroke-width=\"1.5\"/>\n  <circle cx=\"500\" cy=\"140.4\" r=\"4.5\" fill=\"#2563eb\" stroke=\"#fff\" stroke-width=\"1.5\"/>\n\n  <!-- 刻度标注 -->\n  <text x=\"50\" y=\"202\" text-anchor=\"end\" font-size=\"11.5\" fill=\"#475569\">0</text>\n  <text x=\"50\" y=\"144\" text-anchor=\"end\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1d4ed8\">8</text>\n  <text x=\"50\" y=\"58\" text-anchor=\"end\" font-size=\"11.5\" font-weight=\"700\" fill=\"#dc2626\">20</text>\n  <text x=\"214\" y=\"214\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#059669\">t₁=6s</text>\n  <text x=\"214\" y=\"228\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#059669\">(共速·最远)</text>\n  <text x=\"318\" y=\"214\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#dc2626\">t停=10s</text>\n  <text x=\"318\" y=\"228\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#dc2626\">(B停·总移100m)</text>\n  <text x=\"500\" y=\"214\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#2563eb\">t₂=17s</text>\n  <text x=\"500\" y=\"228\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#2563eb\">(A追上B)</text>\n\n  <!-- 面积含义标注 -->\n  <text x=\"112\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#047857\">Δx₁ = +36m</text>\n  <text x=\"112\" y=\"128\" text-anchor=\"middle\" font-size=\"10\" fill=\"#047857\">距离拉大到72m</text>\n  <text x=\"285\" y=\"166\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#b45309\">追回16m</text>\n  <text x=\"409\" y=\"173\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#1d4ed8\">B静止后A再追56m</text>\n  <text x=\"409\" y=\"187\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">总需追 x₀+xB = 36+100 = 136m</text>\n</svg>",
+      "diagram_caption": "图解：AB 两车 v-t 图像——不用死背公式，阴影三角形面积直接“看”出 72m 与 17s！",
+      "model_card": {
+        "title": "追及相遇与刹车问题·四步通法",
+        "steps": [
+          "<strong>画位置草图：</strong>标清初始间距 x₀，铁律位移关系永远是 <strong>x后 = x前 + x₀</strong>（绝不再漏 x₀！）。",
+          "<strong>画 v-t 简图：</strong>两线交点即<strong>共速时刻 t₁</strong>，交点前的面积差就是间距的最大增量或最小逼近量。",
+          "<strong>刹车必先验停车：</strong>遇到减速运动，先算 <span class='eq'>t停 = v₀/a</span>，确认追上发生在停车前还是停车后。",
+          "<strong>最小减速防撞：</strong>前快后慢同刹车，临界即“后车停下总位移 ≤ 初始间距 + 前车停下总位移”。"
+        ],
+        "mnemonic": "共速定极值，刹车先算停；追及莫忘初间距，v-t 面积最分明。"
+      }
+    },
+    {
+      "id": "phys-14-7-6",
+      "subject_id": "physics",
+      "subject_name": "物理",
+      "question_no": "第14题 + 第6/7题（匀减速逆向思维与中间时刻推论）",
+      "priority": "P1",
+      "score_earned": 0,
+      "score_full": 19,
+      "knowledge_tags": [
+        "逆向思维法",
+        "中间时刻速度推论",
+        "匀减速多过程"
+      ],
+      "error_type": "时间分配不足空白 + 中间时刻间隔误算",
+      "problem_html": "① Q14(11分)：火车关闭气阀减速滑行 300 m 时速度减为原来一半，此后又滑行 20 s 停下（加速度不变）。求：(1) 初始速度 v<sub>0</sub> 与加速度；(2) 停下前 10 s 内位移。<br/>② Q7(4分)：小球冲上斜面依次经 A、B、C 至最高点 D，AB=BC=12 m，用时分别 2 s 和 3 s，求 CD 距离。<br/>③ Q6(4分)：子弹匀速减穿过三块木块恰穿出，选<strong>错误</strong>项。",
+      "student_answer_html": "Q14 答题卡仅写 <mark class='err'>解：(1)</mark> 后整题空白(-11分)；Q7 草稿算出 <span class='eq'>v̄<sub>1</sub>=6, v̄<sub>2</sub>=4</span> 很棒，但求加速度时误用间隔得 <mark class='err'>a = −4 m/s<sup>2</sup></mark> 错选 A；Q6 选了正确陈述 <mark class='err'>D</mark>（题干问“错误的是”）。",
+      "diagnosis_html": "这三题其实是<strong>同一把黄金钥匙</strong>——<strong>末速度为 0 的匀减速运动“倒放看”</strong>！Q14 看起来像难题，但倒着看成初速 0 的匀加速，前一半速度与后一半速度时间相等（都是 20 s），位移比直接是 3:1，30 秒就能口算全对！Q7 你已经用出了高级技巧“平均速度=中间时刻瞬时速度”，只错在没画时间轴：第一段中点在 <span class='eq'>t=1 s</span>，第二段中点在 <span class='eq'>t=2+1.5=3.5 s</span>，间隔是 <strong>2.5 s</strong> 而非 1 s！",
+      "solution_html": "<p><strong>① Q14 满分秒解：</strong><br/>(1) 设初速 v<sub>0</sub>，加速度大小 a。后半段由 v<sub>0</sub>/2 减至 0 用时 20 s ⇒ <span class='eq'>v<sub>0</sub>/2 = 20a ⇒ v<sub>0</sub> = 40a</span>；<br/>前半段由 <span class='eq'>v<sub>0</sub><sup>2</sup> − (v<sub>0</sub>/2)<sup>2</sup> = 2a·300</span> ⇒ <span class='eq'>¾(40a)<sup>2</sup> = 600a ⇒ a = <mark class='ok'>0.5 m/s<sup>2</sup></mark></span>（方向与运动方向相反，或写 −0.5 m/s<sup>2</sup>），<span class='eq'>v<sub>0</sub> = <mark class='ok'>20 m/s</mark></span>。（或用逆向比例：前后各 20 s，位移比 3:1 ⇒ 后 20 s 滑 100 m ⇒ ½·a·20<sup>2</sup>=100 ⇒ a=0.5 m/s<sup>2</sup>！）<br/>(2) 逆向看停下前 10 s：<span class='eq'>x = ½ a t<sup>2</sup> = ½ × 0.5 × 10<sup>2</sup> = <mark class='ok'>25 m</mark></span>。</p><p><strong>② Q7 选 B：</strong>t<sub>1</sub>=1 s 时 v=6 m/s，t<sub>2</sub>=3.5 s 时 v=4 m/s ⇒ <span class='eq'>a = (4−6)/(3.5−1) = −0.8 m/s<sup>2</sup></span>；C 点在 t=5 s，<span class='eq'>v<sub>C</sub> = 4 − 0.8×1.5 = 2.8 m/s</span> ⇒ <span class='eq'>x<sub>CD</sub> = 2.8<sup>2</sup>/(2×0.8) = <mark class='ok'>4.9 m</mark></span>。</p><p><strong>③ Q6 选 A：</strong>等长木块逆向时间比应为 <span class='eq'>(√3−√2):(√2−1):1</span>，故 A 错。</p>",
+      "diagram_svg": "<svg viewBox=\"0 0 560 195\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif\">\n  <defs>\n    <marker id=\"r14\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#2563eb\"/>\n    </marker>\n    <marker id=\"l14\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#059669\"/>\n    </marker>\n  </defs>\n  <rect x=\"0\" y=\"0\" width=\"560\" height=\"195\" rx=\"10\" fill=\"#ffffff\"/>\n  <text x=\"280\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#1e3a8a\">匀减速至 0 的“逆向思维秒杀法”时间轴（总用时 40s，两段各 20s）</text>\n\n  <!-- 正向箭头 -->\n  <line x1=\"48\" y1=\"54\" x2=\"512\" y2=\"54\" stroke=\"#2563eb\" stroke-width=\"2.2\" marker-end=\"url(#r14)\"/>\n  <text x=\"280\" y=\"45\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#2563eb\">正向：关闭气阀匀减速进站 →</text>\n\n  <!-- 3段分界: A(48), B(360)=前300m, M(436)=停前10s, C(512)=停下 -->\n  <!-- 前20s占3份(300m -> 312px?), 直观按比例: 48->378(330px=3份), 378->488(110px=1份) -->\n  <line x1=\"48\" y1=\"86\" x2=\"488\" y2=\"86\" stroke=\"#334155\" stroke-width=\"3\"/>\n  <circle cx=\"48\" cy=\"86\" r=\"5\" fill=\"#2563eb\"/>\n  <circle cx=\"378\" cy=\"86\" r=\"5\" fill=\"#f59e0b\"/>\n  <circle cx=\"460.5\" cy=\"86\" r=\"4\" fill=\"#7c3aed\"/>\n  <circle cx=\"488\" cy=\"86\" r=\"5.5\" fill=\"#dc2626\"/>\n\n  <!-- 区间高亮 -->\n  <rect x=\"48\" y=\"96\" width=\"330\" height=\"24\" rx=\"5\" fill=\"#eff6ff\" stroke=\"#93c5fd\"/>\n  <text x=\"213\" y=\"112\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1d4ed8\">前 20s：滑行 x₁ = 300 m（占 3 份）</text>\n\n  <rect x=\"378\" y=\"96\" width=\"110\" height=\"24\" rx=\"5\" fill=\"#ecfdf5\" stroke=\"#6ee7b7\"/>\n  <text x=\"433\" y=\"112\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#047857\">后 20s：100m(1份)</text>\n\n  <!-- 速度标记 -->\n  <text x=\"48\" y=\"75\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1d4ed8\">v₀=20m/s</text>\n  <text x=\"378\" y=\"75\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#d97706\">v₀/2=10m/s</text>\n  <text x=\"488\" y=\"75\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#dc2626\">v=0</text>\n\n  <!-- 逆向箭头与停前10s高亮 -->\n  <line x1=\"488\" y1=\"142\" x2=\"54\" y2=\"142\" stroke=\"#059669\" stroke-width=\"2\" stroke-dasharray=\"5 3\" marker-end=\"url(#l14)\"/>\n  <text x=\"240\" y=\"158\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#047857\">← 逆向看成初速度为 0 的匀加速：相等时间(20s)位移比 1 : 3 ⇒ x₂ = 300/3 = 100 m</text>\n  <text x=\"280\" y=\"178\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#6d28d9\">由 x₂ = ½·a·20² = 100 ⇒ a = 0.5 m/s²；停前 10s 位移 = ½ × 0.5 × 10² = 25 m！</text>\n</svg>",
+      "diagram_caption": "图解：Q14 逆向思维时间轴——速度减半即时间减半，1:3 位移比瞬间打通全题！",
+      "model_card": {
+        "title": "匀减速至 0 · 逆向思维速算卡",
+        "steps": [
+          "见“恰好停下 / 最高点 / 恰好穿出”，立刻<strong>倒放</strong>成初速度为 0 的匀加速直线运动！",
+          "<strong>等时间比：</strong>位移比 1 : 3 : 5 : …；第 1 秒(停前最后 1s)位移 = ½aT²。",
+          "<strong>等位移比：</strong>时间比 1 : (√2−1) : (√3−√2) : …（正向则倒过来写）。",
+          "<strong>中间时刻求 a：</strong>一定在纸上标出两段中点的绝对时刻 <span class='eq'>t₁ = T₁/2</span> 与 <span class='eq'>t₂ = T₁ + T₂/2</span>，间距必为 <span class='eq'>Δt = (T₁+T₂)/2</span>！"
+        ],
+        "mnemonic": "末速为零倒着看，等时位移一三五；中点相隔半程和，千万别把 Δt 算漏。"
+      }
+    },
+    {
+      "id": "phys-10",
+      "subject_id": "physics",
+      "subject_name": "物理",
+      "question_no": "第10题（x-t 图像直线与抛物线相切多选）",
+      "priority": "P1",
+      "score_earned": 0,
+      "score_full": 6,
+      "knowledge_tags": [
+        "x-t图像斜率",
+        "相切=相遇且共速",
+        "抛物线运动方程"
+      ],
+      "error_type": "图像物理意义不清",
+      "problem_html": "a、b 两物体沿同一直线运动，其 x-t 图像分别为直线 a（过 (0,2)、(2,6)）和抛物线 b（过 (0,−6)），两者在点 (2,6) <strong>相切</strong>。下列判断正确的是（多选）：A. 均做减速运动 B. t=2s 时相遇且速度相同 C. b 的加速度大小为 1 m/s<sup>2</sup> D. b 的初速度大小为 10 m/s。",
+      "student_answer_html": "答题卡涂了 <mark class='err'>CD</mark>（漏选核心概念项 B，错选计算项 C，多选选错得 0 分）。",
+      "diagnosis_html": "在 x-t 图像中，<strong>纵坐标是位置，切线斜率是瞬时速度</strong>！两条图线相交 = 位置相同（相遇）；相切 = 位置相同且切线斜率相同（相遇且共速）！你没抓住“相切 ⇒ v<sub>b</sub>(2) = v<sub>a</sub> = 2 m/s”这个核心条件，导致算错了 b 的加速度。",
+      "solution_html": "<p><strong>① 直线 a：</strong>x-t 直线表示匀速，<span class='eq'>v<sub>a</sub> = (6−2)/2 = 2 m/s</span>（A错）。</p><p><strong>② 切点 (2,6)：</strong>相交代表相遇，相切代表速度相等 <span class='eq'>v<sub>b</sub>(2) = v<sub>a</sub> = 2 m/s</span>（<mark class='ok'>B对</mark>）。</p><p><strong>③ 求 b 的 v<sub>0</sub> 与 a：</strong>0–2 s 内 b 位移 <span class='eq'>x<sub>b</sub> = 6 − (−6) = 12 m</span>，由平均速度公式 <span class='eq'>x<sub>b</sub> = <span class='frac'><span>v<sub>0</sub> + v<sub>b</sub>(2)</span><span>2</span></span> · t ⇒ 12 = <span class='frac'><span>v<sub>0</sub> + 2</span><span>2</span></span> × 2 ⇒ v<sub>0</sub> = <mark class='ok'>10 m/s</mark></span>（<mark class='ok'>D对</mark>）；<span class='eq'>a = (2 − 10)/2 = −4 m/s<sup>2</sup></span>，大小为 4 m/s<sup>2</sup>（C错）。综上选 <mark class='ok'>BD</mark>。</p>",
+      "model_card": {
+        "title": "x-t 图 vs v-t 图“三看”对照",
+        "steps": [
+          "<strong>x-t 图：</strong>交点=相遇，斜率=速度，相切=相遇且共速，抛物线=匀变速。",
+          "<strong>v-t 图：</strong>交点=共速，斜率=加速度，面积=位移。",
+          "已知初末位置、时间、末速度求初速，首选 <span class='eq'>x = ½(v₀ + vₜ)t</span>，一步出结果！"
+        ],
+        "mnemonic": "看图先盯纵坐标：x-t 斜率是速度，相切就是又遇又共速。"
+      }
+    },
+    {
+      "id": "math-18",
+      "subject_id": "math",
+      "subject_name": "数学",
+      "question_no": "第18题（含参一元二次不等式分类讨论与区间恒成立）",
+      "priority": "P1",
+      "score_earned": 3,
+      "score_full": 17,
+      "knowledge_tags": [
+        "含参二次不等式",
+        "十字相乘因式分解",
+        "五分支分类讨论",
+        "参变分离法"
+      ],
+      "error_type": "分类讨论严重不全 + 恒成立模型误判",
+      "problem_html": "已知关于 x 的不等式 <span class='eq'>mx<sup>2</sup> − (m+2)x + 2 &gt; 0 (m ∈ R)</span>。<br/>(1) 解关于 x 的不等式；<br/>(2) 设 <span class='eq'>f(x) = mx<sup>2</sup> − (m+2)x + 2</span>，若对任意 <span class='eq'>x ∈ [2, 3]</span>，都有 <span class='eq'>f(x) &gt; 0</span>，求实数 m 的取值范围。",
+      "student_answer_html": "(1) 仅写了“设 <span class='eq'>x<sub>1</sub>=x<sub>2</sub>=1</span> 得 <span class='eq'>m=2</span>”，只写出 1 种情况的解集 <span class='eq'>(−∞,1)∪(1,+∞)</span>，<mark class='err'>漏掉 m=0、m&lt;0、0&lt;m&lt;2、m&gt;2 全部 4 种情况</mark>！<br/>(2) 误写“<mark class='err'>当 f(x)&gt;0 时 x∈[2,3]，∴ m&lt;0</mark>”，把“区间恒成立”混成了“解集为[2,3]”；接着算 <span class='eq'>f(2)=2m−2&gt;0</span> 错算成 <mark class='err'>m&gt;4</mark>，算 <span class='eq'>f(3)=6m−4&gt;0</span> 得 <span class='eq'>m&gt;2/3</span>，还取并集写 <mark class='err'>m&gt;2/3</mark>。",
+      "diagnosis_html": "这是全卷<strong>数学提分性价比最高的一道大题（17分里丢了14分）</strong>！你会解定参二次不等式（Q16 满分），却没掌握含参题的两大“标准化武器”：① 一看系数 <span class='eq'>m, −(m+2), 2</span> 就应条件反射十字相乘分解为 <strong>(mx − 2)(x − 1) &gt; 0</strong>；② 第(2)问看到 m 只是一次项，直接<strong>参变分离</strong>把二次函数降维成最简单的反比例函数 <span class='eq'>m &gt; 2/x</span>，零分类讨论 3 行拿满分！",
+      "solution_html": "<p><strong>(1) 先因式分解：</strong><span class='eq'>(mx − 2)(x − 1) &gt; 0</span>，按 <strong>m=0 / m&lt;0 / m&gt;0（比 2/m 与 1 大小）</strong> 严谨五分：<br/>① <span class='eq'>m = 0</span>：<span class='eq'>−2x + 2 &gt; 0 ⇒ <mark class='ok'>(−∞, 1)</mark></span>；<br/>② <span class='eq'>m &lt; 0</span>：两根 <span class='eq'>2/m &lt; 0 &lt; 1</span>，开口向下 ⇒ <mark class='ok'>(2/m, 1)</mark>；<br/>③ <span class='eq'>0 &lt; m &lt; 2</span>：两根 <span class='eq'>1 &lt; 2/m</span>，开口向上 ⇒ <mark class='ok'>(−∞, 1) ∪ (2/m, +∞)</mark>；<br/>④ <span class='eq'>m = 2</span>：<span class='eq'>2(x−1)<sup>2</sup> &gt; 0 ⇒ <mark class='ok'>(−∞, 1) ∪ (1, +∞)</mark></span>；<br/>⑤ <span class='eq'>m &gt; 2</span>：两根 <span class='eq'>2/m &lt; 1</span>，开口向上 ⇒ <mark class='ok'>(−∞, 2/m) ∪ (1, +∞)</mark>。</p><p><strong>(2) 参变分离法（最优通法）：</strong><br/>由 <span class='eq'>mx<sup>2</sup> − (m+2)x + 2 &gt; 0</span> 整理得 <span class='eq'>m(x<sup>2</sup> − x) &gt; 2(x − 1)</span>，即 <span class='eq'>mx(x − 1) &gt; 2(x − 1)</span>。<br/>因为 <span class='eq'>x ∈ [2, 3]</span>，恒有 <span class='eq'>x(x − 1) &gt; 0</span>，两边同除得 <span class='eq'>m &gt; <span class='frac'><span>2</span><span>x</span></span></span> 对任意 <span class='eq'>x ∈ [2, 3]</span> 恒成立。<br/>而 <span class='eq'>y = 2/x</span> 在 <span class='eq'>[2, 3]</span> 上单调递减，最大值为 <span class='eq'>2/2 = 1</span>，故 <mark class='ok'>m &gt; 1</mark>（即 <span class='eq'>(1, +∞)</span>）。</p>",
+      "diagram_svg": "<svg viewBox=\"0 0 620 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif\">\n  <rect x=\"0\" y=\"0\" width=\"620\" height=\"240\" rx=\"10\" fill=\"#ffffff\"/>\n  <text x=\"206\" y=\"20\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e3a8a\">(1) (mx − 2)(x − 1) &gt; 0 五步分类决策树</text>\n\n  <!-- 根节点 -->\n  <rect x=\"10\" y=\"96\" width=\"80\" height=\"44\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.6\"/>\n  <text x=\"50\" y=\"114\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"800\" fill=\"#1d4ed8\">看最高次</text>\n  <text x=\"50\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e40af\">系数 m</text>\n\n  <!-- 5条分支连线 -->\n  <path d=\"M 90 118 C 106 118, 106 44, 122 44\" stroke=\"#64748b\" fill=\"none\" stroke-width=\"1.4\"/>\n  <path d=\"M 90 118 C 106 118, 106 82, 122 82\" stroke=\"#64748b\" fill=\"none\" stroke-width=\"1.4\"/>\n  <path d=\"M 90 118 L 122 120\" stroke=\"#64748b\" fill=\"none\" stroke-width=\"1.4\"/>\n  <path d=\"M 90 118 C 106 118, 106 158, 122 158\" stroke=\"#059669\" fill=\"none\" stroke-width=\"1.6\"/>\n  <path d=\"M 90 118 C 106 118, 106 196, 122 196\" stroke=\"#64748b\" fill=\"none\" stroke-width=\"1.4\"/>\n\n  <!-- 5个分支箱 (宽 278px 充裕容纳全部文字) -->\n  <rect x=\"122\" y=\"29\" width=\"278\" height=\"30\" rx=\"6\" fill=\"#fef2f2\" stroke=\"#fca5a5\"/>\n  <text x=\"131\" y=\"48\" font-size=\"10.8\" font-weight=\"700\" fill=\"#991b1b\">① m = 0 (一次): −2x+2&gt;0 ⇒ (−∞, 1)</text>\n\n  <rect x=\"122\" y=\"67\" width=\"278\" height=\"30\" rx=\"6\" fill=\"#fef2f2\" stroke=\"#fca5a5\"/>\n  <text x=\"131\" y=\"86\" font-size=\"10.8\" font-weight=\"700\" fill=\"#991b1b\">② m &lt; 0 (向下, 2/m&lt;1): (2/m, 1)</text>\n\n  <rect x=\"122\" y=\"105\" width=\"278\" height=\"30\" rx=\"6\" fill=\"#fef2f2\" stroke=\"#fca5a5\"/>\n  <text x=\"131\" y=\"124\" font-size=\"10.8\" font-weight=\"700\" fill=\"#991b1b\">③ 0&lt;m&lt;2 (向上, 2/m&gt;1): (−∞,1)∪(2/m,+∞)</text>\n\n  <rect x=\"122\" y=\"143\" width=\"278\" height=\"30\" rx=\"6\" fill=\"#ecfdf5\" stroke=\"#6ee7b7\"/>\n  <text x=\"131\" y=\"162\" font-size=\"10.8\" font-weight=\"700\" fill=\"#065f46\">④ m = 2 (重根1): (−∞,1)∪(1,+∞) ✓已写出</text>\n\n  <rect x=\"122\" y=\"181\" width=\"278\" height=\"30\" rx=\"6\" fill=\"#fef2f2\" stroke=\"#fca5a5\"/>\n  <text x=\"131\" y=\"200\" font-size=\"10.8\" font-weight=\"700\" fill=\"#991b1b\">⑤ m &gt; 2 (向上, 2/m&lt;1): (−∞,2/m)∪(1,+∞)</text>\n\n  <!-- 分隔竖线 -->\n  <line x1=\"414\" y1=\"16\" x2=\"414\" y2=\"224\" stroke=\"#e2e8f0\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/>\n\n  <!-- 右侧：(2) 参变分离 -->\n  <text x=\"518\" y=\"20\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#047857\">(2) 参变分离法秒杀</text>\n  <text x=\"518\" y=\"40\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">x∈[2,3] 时 x−1&gt;0 且 x&gt;0</text>\n  <text x=\"518\" y=\"56\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1d4ed8\">f(x)&gt;0 ⇔ m &gt; 2/x 恒成立</text>\n\n  <!-- 迷你 y = 2/x 图像 -->\n  <line x1=\"446\" y1=\"178\" x2=\"598\" y2=\"178\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n  <line x1=\"446\" y1=\"178\" x2=\"446\" y2=\"74\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n  <!-- 阴影区 m > 1 -->\n  <rect x=\"446\" y=\"76\" width=\"148\" height=\"30\" fill=\"#10b981\" fill-opacity=\"0.18\"/>\n  <line x1=\"446\" y1=\"106\" x2=\"594\" y2=\"106\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\"/>\n  <text x=\"590\" y=\"96\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"800\" fill=\"#047857\">m &gt; 1 恒在上方!</text>\n  <!-- 2/x 在 [2,3] 曲线 -->\n  <path d=\"M 464 82 Q 498 106, 558 129 T 592 138\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.3\"/>\n  <path d=\"M 498 106 Q 528 118, 558 129\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\"/>\n  <circle cx=\"498\" cy=\"106\" r=\"4\" fill=\"#dc2626\"/>\n  <circle cx=\"558\" cy=\"129\" r=\"3.5\" fill=\"#2563eb\"/>\n  <line x1=\"498\" y1=\"106\" x2=\"498\" y2=\"178\" stroke=\"#94a3b8\" stroke-dasharray=\"3 3\"/>\n  <line x1=\"558\" y1=\"129\" x2=\"558\" y2=\"178\" stroke=\"#94a3b8\" stroke-dasharray=\"3 3\"/>\n  <text x=\"498\" y=\"193\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">2</text>\n  <text x=\"558\" y=\"193\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">3</text>\n  <text x=\"440\" y=\"110\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"700\" fill=\"#dc2626\">1</text>\n  <text x=\"440\" y=\"133\" text-anchor=\"end\" font-size=\"10\" fill=\"#475569\">2/3</text>\n  <text x=\"518\" y=\"218\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"800\" fill=\"#047857\">max(2/x) = 1 ⇒ m &gt; 1</text>\n</svg>",
+      "diagram_caption": "图解：左侧展示 (mx−2)(x−1)>0 的 5 分类防漏树，右侧展示第(2)问参变分离一图秒杀",
+      "model_card": {
+        "title": "含参二次不等式与恒成立·双核模板",
+        "steps": [
+          "<strong>解含参二次先试十字相乘：</strong>能分解就一定分三层讨论：① 二次项系数 = 0；② 开口正负（m&gt;0 / m&lt;0）；③ 两根大小比较（x₁&lt;x₂ / x₁=x₂ / x₁&gt;x₂）。",
+          "<strong>区间恒成立首选“参变分离”：</strong>若参数 m 为一次，分离成 <span class='eq'>m &gt; g(x)</span>（只需 <span class='eq'>m &gt; g(x)<sub>max</sub></span>）或 <span class='eq'>m &lt; g(x)</span>（只需 <span class='eq'>m &lt; g(x)<sub>min</sub></span>），除式子前<strong>必须确认除数正负号</strong>！"
+        ],
+        "mnemonic": "含参不等式，先分零正负，再比两根谁在左；恒成立见一次参，参变分离最稳妥。"
+      }
+    },
+    {
+      "id": "math-10-14",
+      "subject_id": "math",
+      "subject_name": "数学",
+      "question_no": "第10题 + 第14题（基本不等式取等陷阱 & 含参充要条件）",
+      "priority": "P1",
+      "score_earned": 0,
+      "score_full": 11,
+      "knowledge_tags": [
+        "基本不等式1的代换",
+        "消元二次最值",
+        "分式不等式",
+        "充分必要与真子集"
+      ],
+      "error_type": "取等条件漏验 + 真子集转化卡壳",
+      "problem_html": "① Q10(多选6分)：已知 <span class='eq'>a&gt;0, b&gt;0</span> 且 <span class='eq'>a+2b=1</span>，判断：A. ab 最大值 1/8；B. <span class='eq'>1/a + 1/b</span> 最小值 <span class='eq'>3+2√2</span>；C. <span class='eq'>a<sup>2</sup>+4b<sup>2</sup></span> 最小值 1/2，当且仅当 a=b 取等；D. <span class='eq'>a<sup>2</sup>+5b<sup>2</sup></span> 最小值 5/9。<br/>② Q14(填空5分)：<span class='eq'>p: x<sup>2</sup>−(a+2)x+2a &gt; 0</span>，<span class='eq'>q: 1/(x−1) &gt; 1</span>。若 p 是 q 的<strong>必要不充分条件</strong>，求 a 的取值范围。",
+      "student_answer_html": "Q10 涂了 <mark class='err'>AC</mark>（被 C 中“当且仅当 a=b”的偷换细节坑了，且漏选 B、D）；Q14 填了 <mark class='err'>a &gt; 2 或 a &lt; −6</mark>（偏离正解）。",
+      "diagnosis_html": "这两道中档客观题分别藏着高一数学最经典的两个“隐蔽刀片”：① Q10 的 C 项数值 1/2 是对的，但把取等条件 <span class='eq'>a = 2b</span> 偷偷改成了 <span class='eq'>a = b</span>，专门抓不验“一正二定三相等”的同学；② Q14 的核心是把“p 是 q 的必要不充分条件”精准翻译成集合关系 <strong>Q ⊊ P</strong>（小推大），而不是瞎猜范围。",
+      "solution_html": "<p><strong>① Q10 选 <mark class='ok'>ABD</mark>：</strong><br/>· A：<span class='eq'>1 = a+2b ≥ 2√(2ab) ⇒ ab ≤ 1/8</span>（a=1/2, b=1/4 取等）✓。<br/>· B（“1 的代换”）：<span class='eq'>(1/a + 1/b)(a+2b) = 3 + 2b/a + a/b ≥ 3 + 2√2</span> ✓。<br/>· C：<span class='eq'>a<sup>2</sup> + (2b)<sup>2</sup> ≥ (a+2b)<sup>2</sup>/2 = 1/2</span>，取等条件是 <strong>a = 2b</strong>（而非 a=b！）✗。<br/>· D（代入消元）：把 <span class='eq'>a = 1 − 2b</span> 代入得 <span class='eq'>(1−2b)<sup>2</sup> + 5b<sup>2</sup> = 9b<sup>2</sup> − 4b + 1 = 9(b − 2/9)<sup>2</sup> + 5/9 ≥ 5/9</span>（b=2/9, a=5/9&gt;0）✓。</p><p><strong>② Q14 解为 <mark class='ok'>a ≥ 2</mark>（即 [2, +∞)）：</strong><br/>· 解 q：移项通分 <span class='eq'>(2−x)/(x−1) &gt; 0 ⇒ Q = (1, 2)</span>（严禁直接两边乘 x−1！）。<br/>· 解 p：<span class='eq'>(x − a)(x − 2) &gt; 0</span>。<br/>· p 是 q 的必要不充分条件 ⇔ <strong>Q ⊊ P</strong>：<br/>若 <span class='eq'>a &lt; 2</span>，则 <span class='eq'>P = (−∞, a) ∪ (2, +∞)</span>，无法包含 (1, 2)；<br/>若 <span class='eq'>a = 2</span>，<span class='eq'>P = {x | x ≠ 2}</span>，满足 <span class='eq'>(1, 2) ⊊ P</span> ✓；<br/>若 <span class='eq'>a &gt; 2</span>，<span class='eq'>P = (−∞, 2) ∪ (a, +∞)</span>，满足 <span class='eq'>(1, 2) ⊊ P</span> ✓！故 <mark class='ok'>a ≥ 2</mark>。</p>",
+      "model_card": {
+        "title": "基本不等式三招 + 充要条件集合翻译法",
+        "steps": [
+          "<strong>基本不等式必查取等：</strong><span class='eq'>x² + y² ≥ 2xy</span> 是 <strong>x = y</strong> 取等（这里是 a = 2b！）；遇二次齐次或非对称（如 a²+5b²），直接<strong>代入消元化一元二次函数</strong>最万能！",
+          "<strong>分式不等式严禁去分母：</strong>一律移项通分 <span class='eq'>f(x)/g(x) &gt; 0 ⇔ f(x)·g(x) &gt; 0</span>。",
+          "<strong>充要条件秒转集合：</strong>p 是 q 的必要不充分条件 ⇔ q ⇒ p（小范围推大范围）⇔ <strong>Q ⊊ P</strong>，再单独检验等号端点（如 a=2）。"
+        ],
+        "mnemonic": "小推大、必要是大圈；分式移项通分不乘母；均值必验两项真相等。"
+      }
+    },
+    {
+      "id": "math-19",
+      "subject_id": "math",
+      "subject_name": "数学",
+      "question_no": "第19题(2)(3)（动态区间交集长度 & 恰含 3 个整数压轴）",
+      "priority": "P2",
+      "score_earned": 8,
+      "score_full": 17,
+      "knowledge_tags": [
+        "动态集合区间",
+        "数轴分段讨论",
+        "整数解窗口与孤立点"
+      ],
+      "error_type": "移项低级算错 + 压轴临界分析空白",
+      "problem_html": "已知 <span class='eq'>A = [−2, 4]</span>，<span class='eq'>B = [t−1, 2t+3]</span>（t ∈ R）。(1) 若 B ⊆ A 求 t（你已拿满分！）；(2) 若 <span class='eq'>A ∩ B = [a, b]</span> 且 <span class='eq'>b − a = 3</span>，求所有实数 t；(3) 若 <span class='eq'>C = {x | x ∈ A, x ∉ B}</span> 中恰好有 3 个整数，求 t 的取值范围。",
+      "student_answer_html": "(1) 完美分类空集与非空集，得 <span class='eq'>t&lt;−4 或 −1≤t≤1/2</span> ✓满分！<br/>(2) 列出 4 种端点差，正确算出 <span class='eq'>t = −1</span>，但第③式 <span class='eq'>4 − (t − 1) = 3</span> <mark class='err'>去括号算错成 t = 1</mark>（应为 5 − t = 3 ⇒ t = 2！）；<br/>(3) <mark class='err'>空白</mark>。",
+      "diagnosis_html": "你的第(1)问和第(2)问思路其实已经非常接近高分学霸水平！第(2)问只因一道初一水平的去括号计算 <span class='eq'>4 − (t − 1) = 3</span> 心算出错丢了 3 分（养成<strong>算出 t 立刻代回 B 验证区间长度</strong>的习惯就能 100% 抓出这个错：t=1 时 B=[0,5]，A∩B=[0,4] 长为 4≠3！）。第(3)问是一道极具区分度的压轴题，核心是把“C 恰有 3 个整数”等价转化为“B 恰好盖住 A 中 7 个整数里的 4 个连续整数”！",
+      "solution_html": "<p><strong>(2) 精确解：<mark class='ok'>t = −1 或 t = 2</mark></strong><br/>记 <span class='eq'>a = max(−2, t−1)</span>，<span class='eq'>b = min(4, 2t+3)</span>（且需 <span class='eq'>t ≥ −4</span>）：<br/>· 若 <span class='eq'>a = −2, b = 2t+3</span>：<span class='eq'>(2t+3) − (−2) = 3 ⇒ t = −1</span>，回代检验 <span class='eq'>B = [−2, 1], A∩B = [−2, 1]</span>，长为 3 ✓；<br/>· 若 <span class='eq'>a = t−1, b = 4</span>：<span class='eq'>4 − (t−1) = 3 ⇒ 5 − t = 3 ⇒ t = 2</span>，回代检验 <span class='eq'>B = [1, 7], A∩B = [1, 4]</span>，长为 3 ✓；<br/>· 其余情况检验均无新解。故 <mark class='ok'>t = −1 或 t = 2</mark>。</p><p><strong>(3) 精确解：<mark class='ok'>t ∈ {−1} ∪ [−½, 0) ∪ (0, ½) ∪ (1, 2]</mark></strong><br/>A 中共有 7 个整数 <span class='eq'>{−2, −1, 0, 1, 2, 3, 4}</span>。C = A \\ B 恰含 3 个整数 ⇔ 闭区间 B <strong>恰好包含其中 4 个连续整数</strong>（共 4 种滑窗）：<br/>① 含 <span class='eq'>{−2,−1,0,1}</span>：<span class='eq'>t−1 ≤ −2</span> 且 <span class='eq'>1 ≤ 2t+3 &lt; 2 ⇒ t ≤ −1</span> 且 <span class='eq'>−1 ≤ t &lt; −½ ⇒ <mark class='ok'>t = −1</mark></span>（孤立点！）；<br/>② 含 <span class='eq'>{−1,0,1,2}</span>：<span class='eq'>−2 &lt; t−1 ≤ −1</span> 且 <span class='eq'>2 ≤ 2t+3 &lt; 3 ⇒ <mark class='ok'>−½ ≤ t &lt; 0</mark></span>；<br/>③ 含 <span class='eq'>{0,1,2,3}</span>：<span class='eq'>−1 &lt; t−1 ≤ 0</span> 且 <span class='eq'>3 ≤ 2t+3 &lt; 4 ⇒ <mark class='ok'>0 &lt; t &lt; ½</mark></span>；<br/>④ 含 <span class='eq'>{1,2,3,4}</span>：<span class='eq'>0 &lt; t−1 ≤ 1</span> 且 <span class='eq'>2t+3 ≥ 4 ⇒ <mark class='ok'>1 &lt; t ≤ 2</mark></span>。</p>",
+      "diagram_svg": "<svg viewBox=\"0 0 620 236\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif\">\n  <rect x=\"0\" y=\"0\" width=\"620\" height=\"236\" rx=\"10\" fill=\"#ffffff\"/>\n  <text x=\"310\" y=\"20\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e3a8a\">A = [−2, 4] 共有 7 个整数：C = A \\ B 恰有 3 个整数 ⇔ B 恰覆盖 A 中 4 个连续整数</text>\n\n  <!-- 主数轴: -2..4 映射到 x=76..544 (每单位78px) -->\n  <line x1=\"36\" y1=\"64\" x2=\"584\" y2=\"64\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <circle cx=\"76\" cy=\"64\" r=\"5\" fill=\"#1d4ed8\"/><text x=\"76\" y=\"50\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#1d4ed8\">−2</text>\n  <circle cx=\"154\" cy=\"64\" r=\"5\" fill=\"#1d4ed8\"/><text x=\"154\" y=\"50\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#1d4ed8\">−1</text>\n  <circle cx=\"232\" cy=\"64\" r=\"5\" fill=\"#1d4ed8\"/><text x=\"232\" y=\"50\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#1d4ed8\">0</text>\n  <circle cx=\"310\" cy=\"64\" r=\"5\" fill=\"#1d4ed8\"/><text x=\"310\" y=\"50\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#1d4ed8\">1</text>\n  <circle cx=\"388\" cy=\"64\" r=\"5\" fill=\"#1d4ed8\"/><text x=\"388\" y=\"50\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#1d4ed8\">2</text>\n  <circle cx=\"466\" cy=\"64\" r=\"5\" fill=\"#1d4ed8\"/><text x=\"466\" y=\"50\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#1d4ed8\">3</text>\n  <circle cx=\"544\" cy=\"64\" r=\"5\" fill=\"#1d4ed8\"/><text x=\"544\" y=\"50\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#1d4ed8\">4</text>\n\n  <!-- 四种滑窗条：左侧 20..476 充裕容字，右侧 488..608 净空放剩余集合 C -->\n  <rect x=\"20\" y=\"84\" width=\"456\" height=\"24\" rx=\"6\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/>\n  <text x=\"32\" y=\"100\" font-size=\"11.2\" font-weight=\"700\" fill=\"#991b1b\">① B 盖 &#123;−2,−1,0,1&#125;：t−1≤−2 且 1≤2t+3&lt;2 ⇒ 仅孤立点 t = −1 !</text>\n  <text x=\"488\" y=\"100\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\">C = &#123;2, 3, 4&#125; (易漏!)</text>\n\n  <rect x=\"20\" y=\"115\" width=\"456\" height=\"24\" rx=\"6\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.4\"/>\n  <text x=\"32\" y=\"131\" font-size=\"11.2\" font-weight=\"700\" fill=\"#1e40af\">② B 盖 &#123;−1, 0, 1, 2&#125;：−2&lt;t−1≤−1 且 2≤2t+3&lt;3 ⇒ t ∈ [−½, 0)</text>\n  <text x=\"488\" y=\"131\" font-size=\"11\" font-weight=\"700\" fill=\"#1e40af\">C = &#123;−2, 3, 4&#125;</text>\n\n  <rect x=\"20\" y=\"146\" width=\"456\" height=\"24\" rx=\"6\" fill=\"#f0fdfa\" stroke=\"#0d9488\" stroke-width=\"1.4\"/>\n  <text x=\"32\" y=\"162\" font-size=\"11.2\" font-weight=\"700\" fill=\"#0f766e\">③ B 盖 &#123;0, 1, 2, 3&#125;：−1&lt;t−1≤0 且 3≤2t+3&lt;4 ⇒ t ∈ (0, ½)</text>\n  <text x=\"488\" y=\"162\" font-size=\"11\" font-weight=\"700\" fill=\"#0f766e\">C = &#123;−2, −1, 4&#125;</text>\n\n  <rect x=\"20\" y=\"177\" width=\"456\" height=\"24\" rx=\"6\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"1.4\"/>\n  <text x=\"32\" y=\"193\" font-size=\"11.2\" font-weight=\"700\" fill=\"#92400e\">④ B 盖 &#123;1, 2, 3, 4&#125;：0&lt;t−1≤1 且 2t+3≥4 ⇒ t ∈ (1, 2]</text>\n  <text x=\"488\" y=\"193\" font-size=\"11\" font-weight=\"700\" fill=\"#b45309\">C = &#123;−2, −1, 0&#125;</text>\n\n  <text x=\"310\" y=\"222\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"800\" fill=\"#059669\">完整解集：t ∈ &#123;−1&#125; ∪ [−½, 0) ∪ (0, ½) ∪ (1, 2]（注意 t=0、½、1 时 B 覆盖 5 个整数须挖去！）</text>\n</svg>",
+      "diagram_caption": "图解：在数轴上列出 B 恰好覆盖 4 个连续整数的 4 种滑窗，孤立点 t=−1 与开闭端点一目了然！",
+      "model_card": {
+        "title": "动态区间压轴·滑窗列举+回代检验法",
+        "steps": [
+          "<strong>算完参数必回代：</strong>像 Q19(2) 求出 t 值后，花 5 秒代回原集合 B 写出具体区间，一切移项失误与增根瞬间现形。",
+          "<strong>“恰含 k 个整数”转滑窗：</strong>先数出全集 A 的所有整数，把所有连续的 (N−k) 个整数组合逐一列出，对每组写出左右端点的夹逼不等式组，最后逐个检验端点开闭（尤其小心解集缩成单点如 t=−1！）。"
+        ],
+        "mnemonic": "区间求参必回代，整数计数画滑窗；左右夹逼定范围，临界端点单点验。"
+      }
+    }
+  ],
+  "cheatsheets": [
+    {
+      "subject_id": "chemistry",
+      "subject_name": "化学",
+      "title": "高一期中核心易错避坑速查卡",
+      "subtitle": "考前 5 分钟必背 · 直接挽回 18+ 分",
+      "cards": [
+        {
+          "heading": "一字之差 · 高频概念正误对照表（针对本次 Q3/8/13/15/16/18）",
+          "type": "compare_table",
+          "headers": [
+            "易混错误说法（陷阱）",
+            "正误",
+            "科学正解与记忆锚点"
+          ],
+          "rows": [
+            [
+              "碘化银/氢氧化铁胶体带正电荷",
+              "<mark class='err'>✗ 错</mark>",
+              "<strong>胶体粒子（胶粒）</strong>带正电，但整个<strong>胶体分散系呈电中性</strong>"
+            ],
+            [
+              "淀粉胶体混有 NaCl 溶液，用过滤分离",
+              "<mark class='err'>✗ 错</mark>",
+              "胶粒和离子都能透过滤纸，必须用<strong>半透膜【渗析】</strong>分离"
+            ],
+            [
+              "Na<sub>2</sub>O 固体不导电，所以是非电解质",
+              "<mark class='err'>✗ 错</mark>",
+              "金属氧化物熔融态能自身电离，属于<strong>电解质</strong>（导电≠电解质）"
+            ],
+            [
+              "K<sub>2</sub>HPO<sub>3</sub> 含 H 原子，所以是酸式盐",
+              "<mark class='err'>✗ 错</mark>",
+              "亚磷酸 H<sub>3</sub>PO<sub>3</sub> 是二元酸，与足量 KOH 生成的 K<sub>2</sub>HPO<sub>3</sub> 是<strong>正盐</strong>"
+            ],
+            [
+              "纯碱 (Na<sub>2</sub>CO<sub>3</sub>) 和烧碱都属于碱",
+              "<mark class='err'>✗ 错</mark>",
+              "纯碱是<strong>碳酸钠（盐）</strong>！与盐酸反应<strong>不是</strong>酸碱中和反应"
+            ],
+            [
+              "阿伏加德罗提出了原子学说",
+              "<mark class='err'>✗ 错</mark>",
+              "<strong>道尔顿</strong>提原子学说；<strong>阿伏加德罗</strong>提分子学说；门捷列夫提周期律"
+            ]
+          ]
+        },
+        {
+          "heading": "必考化学与离子方程式规范清单（每空 2 分，一字不差！）",
+          "type": "formula_list",
+          "items": [
+            {
+              "label": "制备 Fe(OH)₃ 胶体",
+              "formula": "FeCl<sub>3</sub> + 3H<sub>2</sub>O <span class='rxn-arrow'><span>△(煮沸)</span><span>══</span></span> Fe(OH)<sub>3</sub>(胶体) + 3HCl",
+              "tip": "必须配平系数 3、写条件 △/煮沸、标“(胶体)”且绝不写 ↓！"
+            },
+            {
+              "label": "熔融 NaHSO₄ 电离",
+              "formula": "NaHSO<sub>4</sub>(熔融) = Na<sup>+</sup> + HSO<sub>4</sub><sup>−</sup>",
+              "tip": "必须标注“(熔融)”！水溶液中才写 Na⁺ + H⁺ + SO₄²⁻"
+            },
+            {
+              "label": "Fe(OH)₃ 与足量酸反应",
+              "formula": "Fe(OH)<sub>3</sub> + 3H<sup>+</sup> = Fe<sup>3+</sup> + 3H<sub>2</sub>O",
+              "tip": "必须约至最简整数比（写 2,6,2,6 直接扣 2 分！）"
+            },
+            {
+              "label": "足量盐酸与 Na₂CO₃ 反应",
+              "formula": "CO<sub>3</sub><sup>2−</sup> + 2H<sup>+</sup> = H<sub>2</sub>O + CO<sub>2</sub>↑",
+              "tip": "易溶盐 NaCl 必须拆开并删去两边旁观离子 Na⁺、Cl⁻！"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "physics",
+      "subject_name": "物理",
+      "title": "运动学建模与实验数据处理速查卡",
+      "subtitle": "打通中档到压轴 · 直接提分 20+ 分",
+      "cards": [
+        {
+          "heading": "五大必杀公式与适用场景决策卡",
+          "type": "formula_list",
+          "items": [
+            {
+              "label": "追及相遇位置铁律",
+              "formula": "x<sub>后</sub> = x<sub>前</sub> + x<sub>0</sub> ；共速 v<sub>后</sub> = v<sub>前</sub> 定极值",
+              "tip": "永远画 v-t 图用面积差看距离变化，绝不再漏初始间距 x₀！"
+            },
+            {
+              "label": "刹车问题前置校验",
+              "formula": "t<sub>停</sub> = <span class='frac'><span>v<sub>0</sub></span><span>a</span></span> ，x<sub>停</sub> = <span class='frac'><span>v<sub>0</sub><sup>2</sup></span><span>2a</span></span>",
+              "tip": "任何减速问题先算 t停，题给时间 t &gt; t停 时直接用 t停！"
+            },
+            {
+              "label": "纸带六段逐差法",
+              "formula": "a = <span class='frac'><span>(x<sub>4</sub>+x<sub>5</sub>+x<sub>6</sub>) − (x<sub>1</sub>+x<sub>2</sub>+x<sub>3</sub>)</span><span>9T<sup>2</sup></span></span>",
+              "tip": "遇到 cm 先乘 10⁻² 换为 m；检查题目要求保留几位有效数字！"
+            },
+            {
+              "label": "中间时刻速度与逆向比",
+              "formula": "v<sub>t/2</sub> = v̄ = <span class='frac'><span>x</span><span>t</span></span> ；逆向等时位移比 1 : 3 : 5",
+              "tip": "两段中点时刻差 Δt = (T₁+T₂)/2，千万别当成 1s！"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "math",
+      "subject_name": "数学",
+      "title": "高一含参问题与不等式冲高卡（116 → 135+）",
+      "subtitle": "专攻动参压轴 · 一招防漏分类",
+      "cards": [
+        {
+          "heading": "高一压轴四大高频防错红线",
+          "type": "compare_table",
+          "headers": [
+            "题型场景",
+            "标准动作（固定反射）",
+            "最高频扣分坑"
+          ],
+          "rows": [
+            [
+              "含参一元二次不等式",
+              "先试因式分解 → 分 <strong>m=0 / m&lt;0 / m&gt;0</strong> → 比较两根大小",
+              "忘记讨论二次项系数 m=0；漏写两根相等的重根情况"
+            ],
+            [
+              "区间恒成立 f(x)&gt;0",
+              "参数为一次时首选<strong>参变分离</strong>：m &gt; g(x)<sub>max</sub>",
+              "混淆“解集为[a,b]”与“在[a,b]恒大于0”；除变号因式忘判正负"
+            ],
+            [
+              "必要不充分条件求参",
+              "先化简两集合 P、Q → 小推大转化为<strong>真子集 Q ⊊ P</strong>",
+              "分式不等式直接去分母；忘记单独代入检验端点等号"
+            ],
+            [
+              "基本不等式多选求最值",
+              "“1的代换”配凑定值；遇二次非对称直接<strong>代入消元</strong>",
+              "只算数值不验<strong>等号成立条件</strong>（如 a=2b ≠ a=b）"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "practice_set": [
+    {
+      "id": "prac-1",
+      "subject_id": "chemistry",
+      "subject_name": "化学",
+      "target_weakness": "对应化学 Q8、Q15、Q16：胶体本质、渗析、电解质与离子规范",
+      "difficulty": "P0 必过巩固",
+      "question_html": "判断正误并写出规范方程式：<br/>(1) 向沸水中逐滴加入饱和 FeCl<sub>3</sub> 溶液，继续煮沸至溶液呈红褐色，停止加热，写出该制备反应的化学方程式。<br/>(2) 下列叙述正确的是（ ）A. Fe(OH)<sub>3</sub> 胶体带正电，在电场中向阴极移动 B. 用过滤法可除去 Fe(OH)<sub>3</sub> 胶体中的 HCl C. 已知次磷酸 H<sub>3</sub>PO<sub>2</sub> 与足量 NaOH 只生成 NaH<sub>2</sub>PO<sub>2</sub>，则 NaH<sub>2</sub>PO<sub>2</sub> 是正盐 D. 固态 NaCl 不导电，故 NaCl 是非电解质。<br/>(3) 写出稀硫酸与氧化铁 (Fe<sub>2</sub>O<sub>3</sub>) 反应的离子方程式。",
+      "hint": "提示：逐一核对“五字自检法”（平、条、态、删、约）以及“与足量强碱反应判正盐”铁律！",
+      "answer_html": "<p><strong>(1)</strong> <span class='eq'>FeCl<sub>3</sub> + 3H<sub>2</sub>O <span class='rxn-arrow'><span>△</span><span>══</span></span> Fe(OH)<sub>3</sub>(胶体) + 3HCl</span>（检查系数 3 与“(胶体)”，无 ↓）。</p><p><strong>(2) 选 C：</strong>A 错（是 Fe(OH)<sub>3</sub> <strong>胶粒</strong>带正电，整个胶体呈电中性）；B 错（应用半透膜<strong>渗析</strong>）；C 对（H<sub>3</sub>PO<sub>2</sub> 是一元酸，NaH<sub>2</sub>PO<sub>2</sub> 不能再电离 H<sup>+</sup>，属正盐）；D 错（NaCl 熔融/水溶液导电，是强电解质）。</p><p><strong>(3)</strong> <span class='eq'>Fe<sub>2</sub>O<sub>3</sub> + 6H<sup>+</sup> = 2Fe<sup>3+</sup> + 3H<sub>2</sub>O</span>（氧化物不可拆，系数已是最简整数比）。</p>"
+    },
+    {
+      "id": "prac-2",
+      "subject_id": "physics",
+      "subject_name": "物理",
+      "target_weakness": "对应物理 Q13 & Q12：圆周位移矢量 + 纸带逐差法与单位换算",
+      "difficulty": "P0 必过巩固",
+      "question_html": "(1) 一质点沿半径 <span class='eq'>R = 10 m</span> 的圆周逆时针运动，经 <span class='eq'>t = 4 s</span> 恰好运动了 <span class='frac'><span>1</span><span>4</span></span> 周（从东端 A 到北端 B，π 取 3.14），求该质点的路程、位移（含方向）及平均速度（含方向）。<br/>(2) 打点计时器电源频率 50 Hz，相邻计数点间有 4 个点未画出，测得连续 4 段位移分别为 <span class='eq'>x<sub>1</sub>=2.00 cm, x<sub>2</sub>=2.60 cm, x<sub>3</sub>=3.22 cm, x<sub>4</sub>=3.80 cm</span>，用逐差法求加速度 a（保留两位有效数字）。",
+      "hint": "提示：(1) 位移是 A→B 弦长 √2 R；(2) 四段逐差除以 4T²，千万先把 cm 乘 10⁻²！",
+      "answer_html": "<p><strong>(1)</strong> 路程 <span class='eq'>s = ¼ × 2πR = 15.7 m</span>；位移大小 <span class='eq'>x = √2 R = 10√2 m ≈ 14.1 m</span>，方向<strong>由 A 指向 B（西偏北 45°）</strong>；平均速度大小 <span class='eq'>v̄ = x/t = 2.5√2 m/s ≈ 3.54 m/s</span>，方向<strong>由 A 指向 B</strong>。</p><p><strong>(2)</strong> <span class='eq'>T = 5 × 0.02 = 0.1 s</span>；<span class='eq'>a = <span class='frac'><span>(x<sub>3</sub>+x<sub>4</sub>) − (x<sub>1</sub>+x<sub>2</sub>)</span><span>4T<sup>2</sup></span></span> = <span class='frac'><span>(3.22+3.80−2.00−2.60) × 10<sup>−2</sup></span><span>4 × 0.01</span></span> = <span class='frac'><span>0.0242</span><span>0.04</span></span> = 0.605 m/s<sup>2</sup> ≈ <strong>0.61 m/s<sup>2</sup></strong></span>。</p>"
+    },
+    {
+      "id": "prac-3",
+      "subject_id": "physics",
+      "subject_name": "物理",
+      "target_weakness": "对应物理 Q14 & Q15：逆向思维 + 追及刹车 v-t 面积法",
+      "difficulty": "P1 核心突破",
+      "question_html": "在平直公路上，甲车在后以 <span class='eq'>v<sub>甲</sub> = 6 m/s</span> 匀速行驶，乙车在前相距 <span class='eq'>x<sub>0</sub> = 24 m</span> 处以 <span class='eq'>v<sub>乙</sub> = 18 m/s</span> 同向行驶。某时刻乙车突然刹车，加速度大小为 <span class='eq'>3 m/s<sup>2</sup></span>。求：(1) 甲追上乙前两车相距的最大距离；(2) 甲车追上乙车所用的时间。",
+      "hint": "提示：先画 v-t 图找共速时刻 t₁，再算乙车停车时间 t停 和停车位移 x乙，千万别漏 x₀=24 m！",
+      "answer_html": "<p><strong>(1)</strong> 共速时 <span class='eq'>18 − 3t<sub>1</sub> = 6 ⇒ t<sub>1</sub> = 4 s</span>。0–4 s 内乙比甲多走（三角形面积）<span class='eq'>Δx = ½ × (18−6) × 4 = 24 m</span>，故最大距离 <span class='eq'>d<sub>max</sub> = 24 + 24 = <strong>48 m</strong></span>。</p><p><strong>(2)</strong> 乙停下时间 <span class='eq'>t<sub>停</sub> = 18/3 = 6 s</span>，位移 <span class='eq'>x<sub>乙</sub> = 18<sup>2</sup>/(2×3) = 54 m</span>。6 s 时甲走 <span class='eq'>6×6 = 36 m &lt; 24 + 54 = 78 m</span>，故乙停下后甲才追上！总时间 <span class='eq'>t = (24 + 54)/6 = <strong>13 s</strong></span>。</p>"
+    },
+    {
+      "id": "prac-4",
+      "subject_id": "math",
+      "subject_name": "数学",
+      "target_weakness": "对应数学 Q18：含参一元二次不等式 5 分类 + 参变分离恒成立",
+      "difficulty": "P1 核心突破",
+      "question_html": "已知函数 <span class='eq'>f(x) = ax<sup>2</sup> − (a+3)x + 3 (a ∈ R)</span>。<br/>(1) 解关于 x 的不等式 <span class='eq'>f(x) &lt; 0</span>；<br/>(2) 若对任意 <span class='eq'>x ∈ [2, 4]</span>，都有 <span class='eq'>f(x) &gt; 0</span> 恒成立，求实数 a 的取值范围。",
+      "hint": "提示：(1) 先分解为 (ax−3)(x−1) &lt; 0，按 a=0, a&lt;0, 0&lt;a&lt;3, a=3, a&gt;3 五类讨论；(2) 直接参变分离成 a &gt; 3/x！",
+      "answer_html": "<p><strong>(1)</strong> 分解为 <span class='eq'>(ax − 3)(x − 1) &lt; 0</span>：<br/>· <span class='eq'>a = 0</span>：<span class='eq'>−3x + 3 &lt; 0 ⇒ (1, +∞)</span>；<br/>· <span class='eq'>a &lt; 0</span>：<span class='eq'>(−∞, 3/a) ∪ (1, +∞)</span>；<br/>· <span class='eq'>0 &lt; a &lt; 3</span>：<span class='eq'>(1, 3/a)</span>；<br/>· <span class='eq'>a = 3</span>：<span class='eq'>3(x−1)<sup>2</sup> &lt; 0 ⇒ ∅</span>；<br/>· <span class='eq'>a &gt; 3</span>：<span class='eq'>(3/a, 1)</span>。</p><p><strong>(2)</strong> 在 <span class='eq'>x ∈ [2, 4]</span> 上 <span class='eq'>x(x−1) &gt; 0</span>，由 <span class='eq'>ax(x−1) &gt; 3(x−1)</span> 得 <span class='eq'>a &gt; 3/x</span> 恒成立。因 <span class='eq'>3/x</span> 在 <span class='eq'>[2, 4]</span> 上最大值为 <span class='eq'>3/2</span>，故 <span class='eq'><strong>a &gt; 3/2</strong></span>。</p>"
+    },
+    {
+      "id": "prac-5",
+      "subject_id": "math",
+      "subject_name": "数学",
+      "target_weakness": "对应数学 Q10 & Q14：基本不等式取等/消元 + 充要真子集",
+      "difficulty": "P1 核心突破",
+      "question_html": "(1) 已知 <span class='eq'>x&gt;0, y&gt;0</span> 且 <span class='eq'>2x + y = 1</span>，求 <span class='eq'>1/x + 2/y</span> 的最小值及此时 x、y 的值；再求 <span class='eq'>4x<sup>2</sup> + 2y<sup>2</sup></span> 的最小值。<br/>(2) 已知 <span class='eq'>p: (x−a)(x−3) &gt; 0</span>，<span class='eq'>q: 2/(x−1) &gt; 1</span>，若 p 是 q 的必要不充分条件，求实数 a 的取值范围。",
+      "hint": "提示：(1) 前问用“1的代换”，后问直接把 y=1−2x 代入化二次函数；(2) 先解 q=(1,3)，再令 Q ⊊ P 并单独检验 a=3！",
+      "answer_html": "<p><strong>(1)</strong> <span class='eq'>(1/x + 2/y)(2x+y) = 4 + y/x + 4x/y ≥ 4 + 4 = <strong>8</strong></span>（当且仅当 y=2x，即 x=1/4, y=1/2 取等）；<br/>将 <span class='eq'>y = 1−2x</span> 代入 <span class='eq'>4x<sup>2</sup> + 2(1−2x)<sup>2</sup> = 12x<sup>2</sup> − 8x + 2 = 12(x − 1/3)<sup>2</sup> + 2/3</span>，故最小值为 <strong>2/3</strong>（当 x=1/3, y=1/3 取等）。</p><p><strong>(2)</strong> 解 q：<span class='eq'>(3−x)/(x−1) &gt; 0 ⇒ Q = (1, 3)</span>。要使 <span class='eq'>Q ⊊ P</span>，当且仅当 <strong>a ≥ 3</strong>（检验 a=3 时 P={x|x≠3} 满足 (1,3) ⊊ P）。</p>"
+    }
+  ],
+  "study_plan": {
+    "duration": "14 天精准提分冲刺行动计划（目标：总分 229 → 275+）",
+    "exam_strategy": [
+      {
+        "title": "物理 75 分钟考场节奏重塑",
+        "detail": "选择 1–10 题严控 22 分钟（多选不确定的选项宁缺毋滥，保 3 分不贪 6 分！）；实验 11–12 题 10 分钟；留足 <strong>40 分钟给三大计算题</strong>，即使卡壳也先写原始运动学公式和受力/位移方程，绝不出现 Q14 整题空白！"
+      },
+      {
+        "title": "化学“最后 3 分钟规范复查”机制",
+        "detail": "答完化学卷后，专门用 3 分钟只扫主观题所有化学式与方程式，逐条过一遍<strong>“平(配平)、条(熔融/△)、态(胶体/↑/↓)、删(旁观离子)、约(最简整数比)”</strong>，单靠这一习惯就能保底多拿 8–12 分！"
+      },
+      {
+        "title": "数学“保稳 120 + 抢攻动参 135+”策略",
+        "detail": "你的前 17 题极稳，考场只需把每道含参题的<strong>分类提纲</strong>先列在草稿纸左侧（0 / 负 / 正），解出参数后强制花 5 秒<strong>回代验证</strong>，彻底消灭 Q19(2) 这类 3 分移项冤枉扣分！"
+      }
+    ],
+    "phases": [
+      {
+        "phase": "第一阶段（Day 1–4）｜快速止血抢分期（预计稳定收回 +20 分）",
+        "goal": "彻底清零化学概念/规范硬伤与物理实验/矢量基础丢分",
+        "tasks": [
+          {
+            "day": "Day 1–2",
+            "subject": "化学",
+            "action": "背诵本报告化学速查卡正误对照表，脱离材料默写全部 4 个易错方程式 + 重做试卷 Q8、Q15、Q16、Q18(2)",
+            "metric": "方程式五字自检 100% 零扣分，能口述渗析与过滤区别"
+          },
+          {
+            "day": "Day 3",
+            "subject": "物理",
+            "action": "攻克 Q11–Q13：重画 Q11 拟合直线，独立用六段逐差法重算 Q12，完成「变式 2」两题",
+            "metric": "纸带题自动 cm→m、有效数字全对，圆周位移不错写方向"
+          },
+          {
+            "day": "Day 4",
+            "subject": "化学",
+            "action": "专练离子共存与检验推断 5 题（重点训练“一色二酸三互斥”扫描法），重做 Q13 与 Q17",
+            "metric": "审题圈出“无色/pH/过量”，互斥离子零漏写"
+          }
+        ]
+      },
+      {
+        "phase": "第二阶段（Day 5–10）｜核心模型突破期（预计稳定提分 +22 分）",
+        "goal": "打通物理运动学两大核武器（逆向法 + v-t 追及）与数学含参双核",
+        "tasks": [
+          {
+            "day": "Day 5–6",
+            "subject": "物理",
+            "action": "手绘 Q15 的 v-t 图像，独立重做 Q14、Q15(1)(2)(3) 与「变式 3」；整理 3 道同类刹车追及题",
+            "metric": "见减速先算 t停，追及必写 x后 = x前 + x₀ 且会用面积差"
+          },
+          {
+            "day": "Day 7–8",
+            "subject": "数学",
+            "action": "对着「5 步分类树」独立重做数学 Q18(1)(2) 与「变式 4」，专练 3 道含参二次不等式与参变分离题",
+            "metric": "不看答案完整写出 5 种分类，3 行参变分离秒杀区间恒成立"
+          },
+          {
+            "day": "Day 9–10",
+            "subject": "数+物",
+            "action": "重做数学 Q10、Q14 与「变式 5」；重做物理 Q6、Q7、Q10（彻底弄懂 x-t 切线与中间时刻 Δt）",
+            "metric": "基本不等式必验取等条件；x-t / v-t 图像意义零混淆"
+          }
+        ]
+      },
+      {
+        "phase": "第三阶段（Day 11–14）｜限时复测与压轴冲刺期（固化 275+ 水平）",
+        "goal": "冲刺数学 Q19 压轴思想，完成全三科错题限时复测闭环",
+        "tasks": [
+          {
+            "day": "Day 11–12",
+            "subject": "数学",
+            "action": "结合数轴滑窗图复盘 Q19(2)(3)，重点练“回代验证”与端点开闭试值法（找 2 道同型整数解小题）",
+            "metric": "Q19(2) 零算错，能独立拆出 Q19(3) 四个合法滑窗及孤立点"
+          },
+          {
+            "day": "Day 13–14",
+            "subject": "全三科",
+            "action": "遮盖原卷答案，限时 60 分钟将本次数理化所有 20 道失分题做一轮“空白卷重考”，统计二次得分率",
+            "metric": "重考正确率 ≥ 90%，未过关题记入专属错题本滚动复查"
+          }
+        ]
+      }
+    ]
+  }
+}

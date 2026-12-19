@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""
+HTML 指导报告导出打印级 PDF 并生成视觉验收截图工具 (export_pdf.py)
+自动探测系统 Microsoft Edge / Google Chrome，以 headless 模式导出 A4 PDF，
+并可选使用 PyMuPDF 渲染每页预览 PNG，供 Agent 做出版级排版自检。
+"""
+
+import argparse
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+from typing import Optional
+
+
+def find_browser() -> Optional[str]:
+    candidates = [
+        shutil.which("msedge"),
+        shutil.which("chrome"),
+        shutil.which("google-chrome"),
+        shutil.which("chromium"),
+        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+    ]
+    for c in candidates:
+        if c and Path(c).exists():
+            return str(c)
+    return None
+
+
+def export_pdf(html_path: Path, pdf_path: Path, preview_dir: Optional[Path] = None, dpi: int = 135):
+    browser = find_browser()
+    if not browser:
+        print("[ERROR] 未找到 Edge 或 Chrome 浏览器，无法自动导出 PDF。请在浏览器中打开 HTML 手动打印导出。", file=sys.stderr)
+        sys.exit(2)
+
+    html_uri = html_path.resolve().as_uri()
+    pdf_path.parent.mkdir(parents=True, exist_ok=True)
+
+    cmd = [
+        browser,
+        "--headless=new",
+        "--disable-gpu",
+        "--no-sandbox",
+        "--run-all-compositor-stages-before-draw",
+        "--virtual-time-budget=3000",
+        "--no-pdf-header-footer",
+        f"--print-to-pdf={pdf_path.resolve()}",
+        html_uri,
+    ]
+    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+    if proc.returncode != 0 or not pdf_path.exists():
+        # 回退旧版 --headless
+        cmd[1] = "--headless"
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+        if proc.returncode != 0 or not pdf_path.exists():
+            print(f"[ERROR] PDF 导出失败:\n{proc.stderr}", file=sys.stderr)
+            sys.exit(1)
+
+    print(f"[OK] Exported PDF -> {pdf_path} ({pdf_path.stat().st_size:,} bytes)")
+
+    if preview_dir:
+        import fitz
+
+        preview_dir.mkdir(parents=True, exist_ok=True)
+        doc = fitz.open(str(pdf_path))
+        print(f"[OK] PDF total pages: {len(doc)}")
+        for i, page in enumerate(doc, start=1):
+            pix = page.get_pixmap(dpi=dpi)
+            img_path = preview_dir / f"page_{i:02d}.png"
+            pix.save(str(img_path))
+        print(f"[OK] Rendered {len(doc)} preview PNG(s) -> {preview_dir}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="将离线 HTML 指导报告导出为 A4 PDF 并生成验收预览图")
+    parser.add_argument("input_html", help="输入 HTML 文件路径")
+    parser.add_argument("-o", "--output", required=True, help="输出 PDF 文件路径")
+    parser.add_argument("--preview-dir", default="", help="可选：渲染 PDF 预览图的目录")
+    parser.add_argument("--dpi", type=int, default=135, help="预览图 DPI (默认 135)")
+    args = parser.parse_args()
+
+    export_pdf(
+        Path(args.input_html),
+        Path(args.output),
+        preview_dir=Path(args.preview_dir) if args.preview_dir else None,
+        dpi=args.dpi,
+    )
+
+
+if __name__ == "__main__":
+    main()
