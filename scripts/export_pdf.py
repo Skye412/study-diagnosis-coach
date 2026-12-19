@@ -65,7 +65,15 @@ def export_pdf(html_path: Path, pdf_path: Path, preview_dir: Optional[Path] = No
     print(f"[OK] Exported PDF -> {pdf_path} ({pdf_path.stat().st_size:,} bytes)")
 
     if preview_dir:
-        import fitz
+        try:
+            import fitz
+        except ImportError:
+            req = Path(__file__).resolve().parent.parent / "requirements.txt"
+            print(
+                f"[ERROR] 生成预览图需要 PyMuPDF，请先执行: pip install -r \"{req}\"",
+                file=sys.stderr,
+            )
+            sys.exit(2)
 
         preview_dir.mkdir(parents=True, exist_ok=True)
         doc = fitz.open(str(pdf_path))

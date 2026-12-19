@@ -445,7 +445,9 @@
           "写完任何化学/离子方程式，强制默查 5 字：<strong>【平】</strong>配平原子电荷、<strong>【条】</strong>条件(△/熔融)、<strong>【态】</strong>(胶体)/↑/↓、<strong>【删】</strong>删旁观离子、<strong>【约】</strong>系数约最简！"
         ],
         "mnemonic": "一至百纳叫胶体，过纸不过半透膜；胶粒带电体中性，方程写完查五字。"
-      }
+      },
+      "diagnosis_confidence": "direct_observation",
+      "back_calc_note": "题面直接可见：漏写“胶头”、化学方程式缺系数 3、离子式未约简 (2,6,2,6)、单选题误填 AD、Q8 选 C、Q15(3) 写过滤。"
     },
     {
       "id": "chem-15-18",
@@ -474,7 +476,9 @@
           "<strong>离子方程式四步曲：</strong>①写化学方程式 → ②拆（只拆强酸、强碱、易溶盐） → ③删（两边相同离子全划掉） → ④查（原子/电荷守恒+最简整数比）。"
         ],
         "mnemonic": "纯碱是盐不是碱，金属氧化电解质；酸碱中和只看碱，写拆删查离子式。"
-      }
+      },
+      "diagnosis_confidence": "direct_observation",
+      "back_calc_note": "题面直接可见：Q15(1) 非电解质多填 ⑧、Q15(2) 漏写“(熔融)”、Q15(4) 填酸式盐、Q18(2) 填 3 且未删 Na⁺/Cl⁻。"
     },
     {
       "id": "chem-13-17",
@@ -502,7 +506,9 @@
           "<strong>第三步做互斥连坐：</strong>每确认一个“一定有”，马上回原列表划掉所有与它生成沉淀/气体/水的离子（如确认 SO₄²⁻ 立即排 Ba²⁺）。"
         ],
         "mnemonic": "见无色先排四彩离子，定一离子必划互斥友，加试剂防引入干扰项。"
-      }
+      },
+      "diagnosis_confidence": "direct_observation",
+      "back_calc_note": "题面直接可见：Q13 选 B（酸性 SO₃²⁻）；Q17(3) 仅写 OH⁻ 漏 Cu²⁺/CO₃²⁻；Q17(4) 漏排 Ba²⁺。"
     },
     {
       "id": "phys-13",
@@ -532,7 +538,9 @@
           "凡题干求“位移、速度、平均速度、加速度”（且未加“大小”二字），答案<strong>必须同时交代大小 + 方向</strong>！"
         ],
         "mnemonic": "路程弯弯量脚印，位移直直连首尾；见到矢量不漏向，平均速度用位移。"
-      }
+      },
+      "diagnosis_confidence": "verified",
+      "back_calc_note": "学生答题卡直接写出 x = (1/4)·2πr = 31.4 cm；Python 验算 0.25×2×3.14×20 = 31.4 cm，确系将位移误当剩余 1/4 圆弧长。"
     },
     {
       "id": "phys-11-12",
@@ -561,7 +569,9 @@
           "<strong>有效数字看末尾零：</strong>“保留两位有效数字”指从第一个非零数字起数两位，如 0.204 → <strong>0.20</strong>，0.5 → <strong>0.50</strong>。"
         ],
         "mnemonic": "纸带厘米先乘负二，六段逐差除以九T方；作图拉直不画折线，有效数字从非零起。"
-      }
+      },
+      "diagnosis_confidence": "inferred",
+      "back_calc_note": "4.08 cm ÷ 0.2 s = 20.4 cm/s = 0.204 m/s；学生竖式直接算 4.08÷0.2 得 204（未换 cm→m），誊写为 2.04（既非 20.4 也非 0.204，差 10 倍），故小数点移位原因属推测。"
     },
     {
       "id": "phys-15",
@@ -593,7 +603,9 @@
           "<strong>最小减速防撞：</strong>前快后慢同刹车，临界即“后车停下总位移 ≤ 初始间距 + 前车停下总位移”。"
         ],
         "mnemonic": "共速定极值，刹车先算停；追及莫忘初间距，v-t 面积最分明。"
-      }
+      },
+      "diagnosis_confidence": "verified",
+      "back_calc_note": "学生写 x_A = x_B = 100 m ⇒ t = 100/8 = 12.5 s；验算确为漏加初始间距 x₀ = 36 m（正确应为 (100+36)/8 = 17 s）。"
     },
     {
       "id": "phys-14-7-6",
@@ -611,7 +623,7 @@
       "error_type": "时间分配不足空白 + 中间时刻间隔误算",
       "problem_html": "① Q14(11分)：火车关闭气阀减速滑行 300 m 时速度减为原来一半，此后又滑行 20 s 停下（加速度不变）。求：(1) 初始速度 v<sub>0</sub> 与加速度；(2) 停下前 10 s 内位移。<br/>② Q7(4分)：小球冲上斜面依次经 A、B、C 至最高点 D，AB=BC=12 m，用时分别 2 s 和 3 s，求 CD 距离。<br/>③ Q6(4分)：子弹匀速减穿过三块木块恰穿出，选<strong>错误</strong>项。",
       "student_answer_html": "Q14 答题卡仅写 <mark class='err'>解：(1)</mark> 后整题空白(-11分)；Q7 草稿算出 <span class='eq'>v̄<sub>1</sub>=6, v̄<sub>2</sub>=4</span> 很棒，但求加速度时误用间隔得 <mark class='err'>a = −4 m/s<sup>2</sup></mark> 错选 A；Q6 选了正确陈述 <mark class='err'>D</mark>（题干问“错误的是”）。",
-      "diagnosis_html": "这三题其实是<strong>同一把黄金钥匙</strong>——<strong>末速度为 0 的匀减速运动“倒放看”</strong>！Q14 看起来像难题，但倒着看成初速 0 的匀加速，前一半速度与后一半速度时间相等（都是 20 s），位移比直接是 3:1，30 秒就能口算全对！Q7 你已经用出了高级技巧“平均速度=中间时刻瞬时速度”，只错在没画时间轴：第一段中点在 <span class='eq'>t=1 s</span>，第二段中点在 <span class='eq'>t=2+1.5=3.5 s</span>，间隔是 <strong>2.5 s</strong> 而非 1 s！",
+      "diagnosis_html": "这三题其实是<strong>同一把黄金钥匙</strong>——<strong>末速度为 0 的匀减速运动“倒放看”</strong>！Q14 看起来像难题，但倒着看成初速 0 的匀加速，前一半速度与后一半速度时间相等（都是 20 s），位移比直接是 3:1，30 秒就能口算全对！Q7 你已经用出了高级技巧“平均速度=中间时刻瞬时速度”，只错在没画时间轴：第一段中点在 <span class='eq'>t=1 s</span>，第二段中点在 <span class='eq'>t=2+1.5=3.5 s</span>，间隔是 <strong>2.5 s</strong>；你草稿算出 <span class='eq'>a=−4 m/s²、v₀=10 m/s</span>，经反推恰好对应将 BC 中点误当 <span class='eq'>t=1.5 s</span>（忘加 AB 段 2 s，导致 <span class='eq'>Δt=0.5 s</span>）！",
       "solution_html": "<p><strong>① Q14 满分秒解：</strong><br/>(1) 设初速 v<sub>0</sub>，加速度大小 a。后半段由 v<sub>0</sub>/2 减至 0 用时 20 s ⇒ <span class='eq'>v<sub>0</sub>/2 = 20a ⇒ v<sub>0</sub> = 40a</span>；<br/>前半段由 <span class='eq'>v<sub>0</sub><sup>2</sup> − (v<sub>0</sub>/2)<sup>2</sup> = 2a·300</span> ⇒ <span class='eq'>¾(40a)<sup>2</sup> = 600a ⇒ a = <mark class='ok'>0.5 m/s<sup>2</sup></mark></span>（方向与运动方向相反，或写 −0.5 m/s<sup>2</sup>），<span class='eq'>v<sub>0</sub> = <mark class='ok'>20 m/s</mark></span>。（或用逆向比例：前后各 20 s，位移比 3:1 ⇒ 后 20 s 滑 100 m ⇒ ½·a·20<sup>2</sup>=100 ⇒ a=0.5 m/s<sup>2</sup>！）<br/>(2) 逆向看停下前 10 s：<span class='eq'>x = ½ a t<sup>2</sup> = ½ × 0.5 × 10<sup>2</sup> = <mark class='ok'>25 m</mark></span>。</p><p><strong>② Q7 选 B：</strong>t<sub>1</sub>=1 s 时 v=6 m/s，t<sub>2</sub>=3.5 s 时 v=4 m/s ⇒ <span class='eq'>a = (4−6)/(3.5−1) = −0.8 m/s<sup>2</sup></span>；C 点在 t=5 s，<span class='eq'>v<sub>C</sub> = 4 − 0.8×1.5 = 2.8 m/s</span> ⇒ <span class='eq'>x<sub>CD</sub> = 2.8<sup>2</sup>/(2×0.8) = <mark class='ok'>4.9 m</mark></span>。</p><p><strong>③ Q6 选 A：</strong>等长木块逆向时间比应为 <span class='eq'>(√3−√2):(√2−1):1</span>，故 A 错。</p>",
       "diagram_svg": "<svg viewBox=\"0 0 560 195\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif\">\n  <defs>\n    <marker id=\"r14\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#2563eb\"/>\n    </marker>\n    <marker id=\"l14\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#059669\"/>\n    </marker>\n  </defs>\n  <rect x=\"0\" y=\"0\" width=\"560\" height=\"195\" rx=\"10\" fill=\"#ffffff\"/>\n  <text x=\"280\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#1e3a8a\">匀减速至 0 的“逆向思维秒杀法”时间轴（总用时 40s，两段各 20s）</text>\n\n  <!-- 正向箭头 -->\n  <line x1=\"48\" y1=\"54\" x2=\"512\" y2=\"54\" stroke=\"#2563eb\" stroke-width=\"2.2\" marker-end=\"url(#r14)\"/>\n  <text x=\"280\" y=\"45\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#2563eb\">正向：关闭气阀匀减速进站 →</text>\n\n  <!-- 3段分界: A(48), B(360)=前300m, M(436)=停前10s, C(512)=停下 -->\n  <!-- 前20s占3份(300m -> 312px?), 直观按比例: 48->378(330px=3份), 378->488(110px=1份) -->\n  <line x1=\"48\" y1=\"86\" x2=\"488\" y2=\"86\" stroke=\"#334155\" stroke-width=\"3\"/>\n  <circle cx=\"48\" cy=\"86\" r=\"5\" fill=\"#2563eb\"/>\n  <circle cx=\"378\" cy=\"86\" r=\"5\" fill=\"#f59e0b\"/>\n  <circle cx=\"460.5\" cy=\"86\" r=\"4\" fill=\"#7c3aed\"/>\n  <circle cx=\"488\" cy=\"86\" r=\"5.5\" fill=\"#dc2626\"/>\n\n  <!-- 区间高亮 -->\n  <rect x=\"48\" y=\"96\" width=\"330\" height=\"24\" rx=\"5\" fill=\"#eff6ff\" stroke=\"#93c5fd\"/>\n  <text x=\"213\" y=\"112\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1d4ed8\">前 20s：滑行 x₁ = 300 m（占 3 份）</text>\n\n  <rect x=\"378\" y=\"96\" width=\"110\" height=\"24\" rx=\"5\" fill=\"#ecfdf5\" stroke=\"#6ee7b7\"/>\n  <text x=\"433\" y=\"112\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#047857\">后 20s：100m(1份)</text>\n\n  <!-- 速度标记 -->\n  <text x=\"48\" y=\"75\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1d4ed8\">v₀=20m/s</text>\n  <text x=\"378\" y=\"75\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#d97706\">v₀/2=10m/s</text>\n  <text x=\"488\" y=\"75\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#dc2626\">v=0</text>\n\n  <!-- 逆向箭头与停前10s高亮 -->\n  <line x1=\"488\" y1=\"142\" x2=\"54\" y2=\"142\" stroke=\"#059669\" stroke-width=\"2\" stroke-dasharray=\"5 3\" marker-end=\"url(#l14)\"/>\n  <text x=\"240\" y=\"158\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#047857\">← 逆向看成初速度为 0 的匀加速：相等时间(20s)位移比 1 : 3 ⇒ x₂ = 300/3 = 100 m</text>\n  <text x=\"280\" y=\"178\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#6d28d9\">由 x₂ = ½·a·20² = 100 ⇒ a = 0.5 m/s²；停前 10s 位移 = ½ × 0.5 × 10² = 25 m！</text>\n</svg>",
       "diagram_caption": "图解：Q14 逆向思维时间轴——速度减半即时间减半，1:3 位移比瞬间打通全题！",
@@ -624,7 +636,9 @@
           "<strong>中间时刻求 a：</strong>一定在纸上标出两段中点的绝对时刻 <span class='eq'>t₁ = T₁/2</span> 与 <span class='eq'>t₂ = T₁ + T₂/2</span>，间距必为 <span class='eq'>Δt = (T₁+T₂)/2</span>！"
         ],
         "mnemonic": "末速为零倒着看，等时位移一三五；中点相隔半程和，千万别把 Δt 算漏。"
-      }
+      },
+      "diagnosis_confidence": "verified",
+      "back_calc_note": "Q7 反推验算：假设把 BC 中点时刻错当 3/2 = 1.5 s（忘加 AB 段 2 s），则 Δt = 1.5−1.0 = 0.5 s，a = (4−6)/0.5 = −4 m/s²，v₀ = 6 − (−4)×1 = 10 m/s，与试卷草稿完全一致！Q14 空白与 Q6 选 D 属直接观测。"
     },
     {
       "id": "phys-10",
@@ -652,7 +666,9 @@
           "已知初末位置、时间、末速度求初速，首选 <span class='eq'>x = ½(v₀ + vₜ)t</span>，一步出结果！"
         ],
         "mnemonic": "看图先盯纵坐标：x-t 斜率是速度，相切就是又遇又共速。"
-      }
+      },
+      "diagnosis_confidence": "inferred",
+      "back_calc_note": "仅答题卡涂 CD 无计算草稿；【推测】漏选 B 且错选 C 源于未利用“相切 ⇒ v_b(2) = v_a = 2 m/s”条件。"
     },
     {
       "id": "math-18",
@@ -682,7 +698,9 @@
           "<strong>区间恒成立首选“参变分离”：</strong>若参数 m 为一次，分离成 <span class='eq'>m &gt; g(x)</span>（只需 <span class='eq'>m &gt; g(x)<sub>max</sub></span>）或 <span class='eq'>m &lt; g(x)</span>（只需 <span class='eq'>m &lt; g(x)<sub>min</sub></span>），除式子前<strong>必须确认除数正负号</strong>！"
         ],
         "mnemonic": "含参不等式，先分零正负，再比两根谁在左；恒成立见一次参，参变分离最稳妥。"
-      }
+      },
+      "diagnosis_confidence": "inferred",
+      "back_calc_note": "Q18(1) 仅写 m=2 属直接漏分类；Q18(2) 写出 f(2) 推得 m>4，按 2m−2>0 应得 m>1 而非 m>4，具体计算跳跃路径属【推测】。"
     },
     {
       "id": "math-10-14",
@@ -711,7 +729,9 @@
           "<strong>充要条件秒转集合：</strong>p 是 q 的必要不充分条件 ⇔ q ⇒ p（小范围推大范围）⇔ <strong>Q ⊊ P</strong>，再单独检验等号端点（如 a=2）。"
         ],
         "mnemonic": "小推大、必要是大圈；分式移项通分不乘母；均值必验两项真相等。"
-      }
+      },
+      "diagnosis_confidence": "inferred",
+      "back_calc_note": "Q10 错选 AC、Q14 填空无完整推导过程；【推测】Q10 漏检取等条件 a=2b，Q14 未准确完成真子集 Q⊊P 转化。"
     },
     {
       "id": "math-19",
@@ -729,7 +749,7 @@
       "error_type": "移项低级算错 + 压轴临界分析空白",
       "problem_html": "已知 <span class='eq'>A = [−2, 4]</span>，<span class='eq'>B = [t−1, 2t+3]</span>（t ∈ R）。(1) 若 B ⊆ A 求 t（你已拿满分！）；(2) 若 <span class='eq'>A ∩ B = [a, b]</span> 且 <span class='eq'>b − a = 3</span>，求所有实数 t；(3) 若 <span class='eq'>C = {x | x ∈ A, x ∉ B}</span> 中恰好有 3 个整数，求 t 的取值范围。",
       "student_answer_html": "(1) 完美分类空集与非空集，得 <span class='eq'>t&lt;−4 或 −1≤t≤1/2</span> ✓满分！<br/>(2) 列出 4 种端点差，正确算出 <span class='eq'>t = −1</span>，但第③式 <span class='eq'>4 − (t − 1) = 3</span> <mark class='err'>去括号算错成 t = 1</mark>（应为 5 − t = 3 ⇒ t = 2！）；<br/>(3) <mark class='err'>空白</mark>。",
-      "diagnosis_html": "你的第(1)问和第(2)问思路其实已经非常接近高分学霸水平！第(2)问只因一道初一水平的去括号计算 <span class='eq'>4 − (t − 1) = 3</span> 心算出错丢了 3 分（养成<strong>算出 t 立刻代回 B 验证区间长度</strong>的习惯就能 100% 抓出这个错：t=1 时 B=[0,5]，A∩B=[0,4] 长为 4≠3！）。第(3)问是一道极具区分度的压轴题，核心是把“C 恰有 3 个整数”等价转化为“B 恰好盖住 A 中 7 个整数里的 4 个连续整数”！",
+      "diagnosis_html": "你的第(1)问和第(2)问思路其实已经非常接近高分学霸水平！第(2)问在求解 <span class='eq'>4 − (t − 1) = 3</span> 时得 t = 1（反推检验：单纯去括号忘变号得 <code>4−t−1=3 ⇒ t=0</code>，【推测】更可能是展开/心算漏掉常数项 −1 误按 <code>4−t=3</code> 得 1）丢了 3 分（养成<strong>算出 t 立刻代回 B 验证区间长度</strong>的习惯就能 100% 抓出这个错：t=1 时 B=[0,5]，A∩B=[0,4] 长为 4≠3！）。第(3)问是一道极具区分度的压轴题，核心是把“C 恰有 3 个整数”等价转化为“B 恰好盖住 A 中 7 个整数里的 4 个连续整数”！",
       "solution_html": "<p><strong>(2) 精确解：<mark class='ok'>t = −1 或 t = 2</mark></strong><br/>记 <span class='eq'>a = max(−2, t−1)</span>，<span class='eq'>b = min(4, 2t+3)</span>（且需 <span class='eq'>t ≥ −4</span>）：<br/>· 若 <span class='eq'>a = −2, b = 2t+3</span>：<span class='eq'>(2t+3) − (−2) = 3 ⇒ t = −1</span>，回代检验 <span class='eq'>B = [−2, 1], A∩B = [−2, 1]</span>，长为 3 ✓；<br/>· 若 <span class='eq'>a = t−1, b = 4</span>：<span class='eq'>4 − (t−1) = 3 ⇒ 5 − t = 3 ⇒ t = 2</span>，回代检验 <span class='eq'>B = [1, 7], A∩B = [1, 4]</span>，长为 3 ✓；<br/>· 其余情况检验均无新解。故 <mark class='ok'>t = −1 或 t = 2</mark>。</p><p><strong>(3) 精确解：<mark class='ok'>t ∈ {−1} ∪ [−½, 0) ∪ (0, ½) ∪ (1, 2]</mark></strong><br/>A 中共有 7 个整数 <span class='eq'>{−2, −1, 0, 1, 2, 3, 4}</span>。C = A \\ B 恰含 3 个整数 ⇔ 闭区间 B <strong>恰好包含其中 4 个连续整数</strong>（共 4 种滑窗）：<br/>① 含 <span class='eq'>{−2,−1,0,1}</span>：<span class='eq'>t−1 ≤ −2</span> 且 <span class='eq'>1 ≤ 2t+3 &lt; 2 ⇒ t ≤ −1</span> 且 <span class='eq'>−1 ≤ t &lt; −½ ⇒ <mark class='ok'>t = −1</mark></span>（孤立点！）；<br/>② 含 <span class='eq'>{−1,0,1,2}</span>：<span class='eq'>−2 &lt; t−1 ≤ −1</span> 且 <span class='eq'>2 ≤ 2t+3 &lt; 3 ⇒ <mark class='ok'>−½ ≤ t &lt; 0</mark></span>；<br/>③ 含 <span class='eq'>{0,1,2,3}</span>：<span class='eq'>−1 &lt; t−1 ≤ 0</span> 且 <span class='eq'>3 ≤ 2t+3 &lt; 4 ⇒ <mark class='ok'>0 &lt; t &lt; ½</mark></span>；<br/>④ 含 <span class='eq'>{1,2,3,4}</span>：<span class='eq'>0 &lt; t−1 ≤ 1</span> 且 <span class='eq'>2t+3 ≥ 4 ⇒ <mark class='ok'>1 &lt; t ≤ 2</mark></span>。</p>",
       "diagram_svg": "<svg viewBox=\"0 0 620 236\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif\">\n  <rect x=\"0\" y=\"0\" width=\"620\" height=\"236\" rx=\"10\" fill=\"#ffffff\"/>\n  <text x=\"310\" y=\"20\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e3a8a\">A = [−2, 4] 共有 7 个整数：C = A \\ B 恰有 3 个整数 ⇔ B 恰覆盖 A 中 4 个连续整数</text>\n\n  <!-- 主数轴: -2..4 映射到 x=76..544 (每单位78px) -->\n  <line x1=\"36\" y1=\"64\" x2=\"584\" y2=\"64\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <circle cx=\"76\" cy=\"64\" r=\"5\" fill=\"#1d4ed8\"/><text x=\"76\" y=\"50\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#1d4ed8\">−2</text>\n  <circle cx=\"154\" cy=\"64\" r=\"5\" fill=\"#1d4ed8\"/><text x=\"154\" y=\"50\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#1d4ed8\">−1</text>\n  <circle cx=\"232\" cy=\"64\" r=\"5\" fill=\"#1d4ed8\"/><text x=\"232\" y=\"50\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#1d4ed8\">0</text>\n  <circle cx=\"310\" cy=\"64\" r=\"5\" fill=\"#1d4ed8\"/><text x=\"310\" y=\"50\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#1d4ed8\">1</text>\n  <circle cx=\"388\" cy=\"64\" r=\"5\" fill=\"#1d4ed8\"/><text x=\"388\" y=\"50\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#1d4ed8\">2</text>\n  <circle cx=\"466\" cy=\"64\" r=\"5\" fill=\"#1d4ed8\"/><text x=\"466\" y=\"50\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#1d4ed8\">3</text>\n  <circle cx=\"544\" cy=\"64\" r=\"5\" fill=\"#1d4ed8\"/><text x=\"544\" y=\"50\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#1d4ed8\">4</text>\n\n  <!-- 四种滑窗条：左侧 20..476 充裕容字，右侧 488..608 净空放剩余集合 C -->\n  <rect x=\"20\" y=\"84\" width=\"456\" height=\"24\" rx=\"6\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/>\n  <text x=\"32\" y=\"100\" font-size=\"11.2\" font-weight=\"700\" fill=\"#991b1b\">① B 盖 &#123;−2,−1,0,1&#125;：t−1≤−2 且 1≤2t+3&lt;2 ⇒ 仅孤立点 t = −1 !</text>\n  <text x=\"488\" y=\"100\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\">C = &#123;2, 3, 4&#125; (易漏!)</text>\n\n  <rect x=\"20\" y=\"115\" width=\"456\" height=\"24\" rx=\"6\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.4\"/>\n  <text x=\"32\" y=\"131\" font-size=\"11.2\" font-weight=\"700\" fill=\"#1e40af\">② B 盖 &#123;−1, 0, 1, 2&#125;：−2&lt;t−1≤−1 且 2≤2t+3&lt;3 ⇒ t ∈ [−½, 0)</text>\n  <text x=\"488\" y=\"131\" font-size=\"11\" font-weight=\"700\" fill=\"#1e40af\">C = &#123;−2, 3, 4&#125;</text>\n\n  <rect x=\"20\" y=\"146\" width=\"456\" height=\"24\" rx=\"6\" fill=\"#f0fdfa\" stroke=\"#0d9488\" stroke-width=\"1.4\"/>\n  <text x=\"32\" y=\"162\" font-size=\"11.2\" font-weight=\"700\" fill=\"#0f766e\">③ B 盖 &#123;0, 1, 2, 3&#125;：−1&lt;t−1≤0 且 3≤2t+3&lt;4 ⇒ t ∈ (0, ½)</text>\n  <text x=\"488\" y=\"162\" font-size=\"11\" font-weight=\"700\" fill=\"#0f766e\">C = &#123;−2, −1, 4&#125;</text>\n\n  <rect x=\"20\" y=\"177\" width=\"456\" height=\"24\" rx=\"6\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"1.4\"/>\n  <text x=\"32\" y=\"193\" font-size=\"11.2\" font-weight=\"700\" fill=\"#92400e\">④ B 盖 &#123;1, 2, 3, 4&#125;：0&lt;t−1≤1 且 2t+3≥4 ⇒ t ∈ (1, 2]</text>\n  <text x=\"488\" y=\"193\" font-size=\"11\" font-weight=\"700\" fill=\"#b45309\">C = &#123;−2, −1, 0&#125;</text>\n\n  <text x=\"310\" y=\"222\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"800\" fill=\"#059669\">完整解集：t ∈ &#123;−1&#125; ∪ [−½, 0) ∪ (0, ½) ∪ (1, 2]（注意 t=0、½、1 时 B 覆盖 5 个整数须挖去！）</text>\n</svg>",
       "diagram_caption": "图解：在数轴上列出 B 恰好覆盖 4 个连续整数的 4 种滑窗，孤立点 t=−1 与开闭端点一目了然！",
@@ -740,7 +760,9 @@
           "<strong>“恰含 k 个整数”转滑窗：</strong>先数出全集 A 的所有整数，把所有连续的 (N−k) 个整数组合逐一列出，对每组写出左右端点的夹逼不等式组，最后逐个检验端点开闭（尤其小心解集缩成单点如 t=−1！）。"
         ],
         "mnemonic": "区间求参必回代，整数计数画滑窗；左右夹逼定范围，临界端点单点验。"
-      }
+      },
+      "diagnosis_confidence": "inferred",
+      "back_calc_note": "Q19(2) 反推：若仅去括号忘变号 4−t−1=3 得 t=0 ≠ 1；学生写 t=1 对应【推测】心算漏减常数项 −1（误算 4−t=3 ⇒ t=1）或计算 5−t=3 时口算出错；Q19(3) 空白属直接观测。"
     }
   ],
   "cheatsheets": [

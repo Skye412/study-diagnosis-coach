@@ -416,6 +416,7 @@
     .kp-cell.mastered { border-left: 4px solid var(--green); background: #f8fffb; }
     .kp-cell.consolidate { border-left: 4px solid var(--amber); background: #fffdf5; }
     .kp-cell.critical { border-left: 4px solid var(--red); background: #fff8f8; }
+    .kp-cell.freq-neutral { border-left: 4px solid #64748b; background: #f8fafc; }
     .kp-top {
       display: flex;
       justify-content: space-between;
@@ -435,6 +436,7 @@
     .kp-cell.mastered .kp-rate { background: #d1fae5; color: #065f46; }
     .kp-cell.consolidate .kp-rate { background: #fef3c7; color: #92400e; }
     .kp-cell.critical .kp-rate { background: #fee2e2; color: #991b1b; }
+    .kp-cell.freq-neutral .kp-rate { background: #e2e8f0; color: #334155; }
     .kp-bar-track {
       height: 6px;
       background: #e2e8f0;
@@ -446,6 +448,7 @@
     .kp-cell.mastered .kp-bar-fill { background: var(--green); }
     .kp-cell.consolidate .kp-bar-fill { background: var(--amber); }
     .kp-cell.critical .kp-bar-fill { background: var(--red); }
+    .kp-cell.freq-neutral .kp-bar-fill { background: #64748b; }
     .kp-meta { font-size: 12px; color: var(--text-secondary); }
     .dep-graph-box {
       margin-top: 12px;
@@ -557,6 +560,42 @@
     .badge-p2 { background: #e0e7ff; color: #3730a3; }
     .badge-subj { background: #e2e8f0; color: #1e293b; }
     .badge-tag { background: #eff6ff; color: #1d4ed8; font-weight: 600; }
+    .badge-conf-verified { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+    .badge-conf-direct { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
+    .badge-conf-inferred { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .back-calc-note {
+      margin-top: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      color: #334155;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px dashed #cbd5e1;
+      border-radius: 6px;
+    }
+    .unreadable-banner {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-left: 5px solid #d97706;
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      break-inside: avoid;
+    }
+    .unreadable-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .unreadable-head h3 { margin: 0; font-size: 15.5px; color: #92400e; }
+    .unreadable-head span { font-size: 12.5px; color: #b45309; font-weight: 600; }
+    .unreadable-table { width: 100%; border-collapse: collapse; font-size: 13px; background: rgba(255,255,255,0.75); border-radius: 8px; overflow: hidden; }
+    .unreadable-table th, .unreadable-table td { padding: 7px 10px; border-bottom: 1px solid #fde68a; text-align: left; vertical-align: top; }
+    .unreadable-table th { background: #fef3c7; color: #92400e; font-weight: 700; }
+    .grid-single { display: grid; grid-template-columns: 1fr; gap: 18px; }
     .problem-qno { font-weight: 800; font-size: 15.5px; color: var(--text); }
     .problem-score {
       font-size: 13px;
@@ -878,8 +917,9 @@
               <div class="kpi-value" style="color:#059669;font-size:21px;padding-top:4px;">+38 ~ +52 分（2周可收回）</div>
               <div class="kpi-sub">优先攻克 P0 规范与高频模型</div>
             </div></div>
-      <div class="score-note">📌 <strong>评分说明：</strong>所有诊断严格以答题卡考场原始作答为基准（同时参考试卷草稿与批改痕迹）。化学 65/100 为试卷红笔精确分；物理客观题 32/46 与数学客观题/已批大题为精确分，未批主观题按高考采分标准精细估分（物理 48/100，数学 116/150）。全部标准答案均经 Python 符号与数值验算确认。</div>
+      <div class="score-note">📌 <strong>评分与验算说明：</strong>所有诊断严格以答题卡考场原始作答为基准（同时参考试卷草稿与批改痕迹）。化学 65/100 为试卷红笔精确分；物理客观题 32/46 与数学客观题/已批大题为精确分，未批主观题按高考采分标准精细估分（物理 48/100，数学 116/150）。全部标准答案均经 Python 符号与数值验算确认。</div>
     </header>
+    
     
     <section class="section" id="sec-overview">
       <div class="section-header">
@@ -900,11 +940,12 @@
               <h4>🔴 核心短板预警：物理大题断层与考场节奏失衡</h4>
               <p>物理主观题得分率仅 <strong>29.6% (16/54)</strong>，第 14 题整题空白、15(3) 空白，反映出对 <strong>v-t 图像法、逆向思维法</strong>尚未形成条件反射，且考场前紧后松导致大量步骤分白白流失。</p>
             </div></div>
-      <div class="grid-2" style="margin-bottom:16px;">
-        <div class="card chart-card">
-          <h3>各科得分表现与客观/主观结构</h3>
-          <p class="chart-sub">识别“客观稳、主观崩”还是“基础概念断层”</p>
-          <div class="svg-wrap"><svg viewBox="0 0 540 284" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">
+      
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="card chart-card">
+            <h3>各科得分表现与客观/主观结构</h3>
+            <p class="chart-sub">识别“客观稳、主观崩”还是“基础概念断层”</p>
+            <div class="svg-wrap"><svg viewBox="0 0 540 284" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">
 <line x1="288.0" y1="22" x2="288.0" y2="262" stroke="#f59e0b" stroke-dasharray="4 3" stroke-width="1.2"/>
 <text x="288.0" y="15" text-anchor="middle" font-size="10.5" font-weight="600" fill="#d97706">60% 及格线</text>
 <line x1="358.0" y1="22" x2="358.0" y2="262" stroke="#10b981" stroke-dasharray="4 3" stroke-width="1.2"/>
@@ -944,11 +985,11 @@
 <rect x="260" y="231" width="103.0" height="6" rx="3" fill="#f59e0b"/>
 <text x="78" y="280" font-size="10.5" fill="#94a3b8">注：主条表示整卷得分率，下方细分条对比客观题与主观题掌握落差</text>
 </svg></div>
-        </div>
-        <div class="card chart-card">
-          <h3>核心知识板块掌握度雷达图</h3>
-          <p class="chart-sub">绿色虚线为 80% 优良基准线，凹陷处即核心提分靶点</p>
-          <div class="svg-wrap"><svg viewBox="0 0 540 315" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">
+          </div>
+          <div class="card chart-card">
+            <h3>核心知识板块掌握度雷达图</h3>
+            <p class="chart-sub">绿色虚线为 80% 优良基准线，凹陷处即核心提分靶点</p>
+            <div class="svg-wrap"><svg viewBox="0 0 540 315" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">
 <polygon points="270.0,125.0 288.2,135.5 288.2,156.5 270.0,167.0 251.8,156.5 251.8,135.5" fill="none" stroke="#cbd5e1" stroke-width="1"/>
 <text x="274" y="129.0" font-size="9.5" fill="#94a3b8">25%</text>
 <polygon points="270.0,104.0 306.4,125.0 306.4,167.0 270.0,188.0 233.6,167.0 233.6,125.0" fill="none" stroke="#cbd5e1" stroke-width="1"/>
@@ -988,8 +1029,8 @@
 <line x1="286" y1="298" x2="306" y2="298" stroke="#10b981" stroke-dasharray="4 3" stroke-width="1.5"/>
 <text x="312" y="302" font-size="10.5" fill="#059669">80% 优良目标线</text>
 </svg></div>
+          </div>
         </div>
-      </div>
       <div class="grid-3"><div class="subj-summary-card" style="--subj-color:#0d9488;">
               <div class="subj-summary-head">
                 <h4>化学</h4>
@@ -1016,8 +1057,8 @@
     
     <section class="section" id="sec-knowledge">
       <div class="section-header">
-        <h2 class="section-title"><span class="section-num">02</span>知识点掌握热力矩阵与知识图谱</h2>
-        <span class="section-desc">全卷每一道题（含做对题与错题）精确映射至细粒度考点</span>
+        <h2 class="section-title"><span class="section-num">02</span>知识点热力矩阵与知识图谱</h2>
+        <span class="section-desc">整卷模式展示得分率，散装错题模式展示真实错题频次</span>
       </div>
       <div class="card"><div class="kp-subject-block">
               <div class="kp-subject-title" style="color:#0d9488;">
@@ -1367,8 +1408,8 @@
     
     <section class="section" id="sec-errors">
       <div class="section-header">
-        <h2 class="section-title"><span class="section-num">03</span>失分错因深度画像（帕累托归因）</h2>
-        <span class="section-desc">告别笼统“粗心”，按二八法则锁定吞噬分数最多的核心病灶</span>
+        <h2 class="section-title"><span class="section-num">03</span>错因深度画像（帕累托归因）</h2>
+        <span class="section-desc">告别笼统“粗心”，按二八法则锁定最核心的失分/出错病灶</span>
       </div>
       <div class="card">
         <div class="svg-wrap"><svg viewBox="0 0 1040 310" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">
@@ -1429,7 +1470,7 @@
             <tr>
               <th style="width:19%;">错因类型</th>
               <th style="width:15%;">失分影响</th>
-              <th style="width:34%;">典型失分案例</th>
+              <th style="width:34%;">典型案例</th>
               <th style="width:32%;">针对性根治方法</th>
             </tr>
           </thead>
@@ -1489,6 +1530,7 @@
                   <span class="badge badge-p0">P0</span>
                   <span class="badge badge-subj">化学</span>
                   <span class="problem-qno">第16题 + 第8题 + 第15(3)题（胶体专题联诊）</span>
+                  <span class="badge badge-conf-direct">📌 客观直接观测</span>
                   <span class="badge badge-tag">Fe(OH)₃胶体制备</span><span class="badge badge-tag">分散系尺度</span><span class="badge badge-tag">半透膜渗析</span><span class="badge badge-tag">化学用语规范</span>
                 </div>
                 <span class="problem-score">得分 4/19（失 15 分）</span>
@@ -1502,6 +1544,7 @@
                       <p><strong>作答还原：</strong>Q8 选 <mark class='err'>C（认为胶体带正电荷）</mark>；Q15(3) 写 <mark class='err'>过滤</mark>；Q16(1) 写 <mark class='err'>滴管</mark>、<mark class='err'>FeCl<sub>3</sub> + H<sub>2</sub>O =△= Fe(OH)<sub>3</sub>(胶体) + 3HCl</mark>（未配平！）；Q16(2) 写 <mark class='err'>有</mark>；Q16(3) 现象写对，离子方程式写 <mark class='err'>2Fe(OH)<sub>3</sub> + 6H<sup>+</sup> = 2Fe<sup>3+</sup> + 6H<sub>2</sub>O</mark>（未约简！）；Q16(4) 单选题写了 <mark class='err'>AD</mark>。</p>
                       <hr class="panel-divider"/>
                       <p><strong>错因剖析：</strong>这 3 题看似分散，实则全死在<strong>同一个根源</strong>上：没把“溶液(&lt;1nm)、胶体(1–100nm)、浊液(&gt;100nm)”与“半透膜(~1nm)、滤纸(~100nm)”的孔径大小建立视觉映射！同时暴露出极可惜的<strong>规范硬伤</strong>：仪器漏“胶头”、方程式漏系数 3、离子式系数未约至最简整数比。</p>
+                      <div class="back-calc-note"><strong>🧪 反推验算依据：</strong>题面直接可见：漏写“胶头”、化学方程式缺系数 3、离子式未约简 (2,6,2,6)、单选题误填 AD、Q8 选 C、Q15(3) 写过滤。</div>
                     </div>
                   </div>
                   <div class="panel-solution">
@@ -1570,6 +1613,7 @@
                   <span class="badge badge-p0">P0</span>
                   <span class="badge badge-subj">化学</span>
                   <span class="problem-qno">第15(1)(2)(4)题 + 第18(2)题（分类与离子用语）</span>
+                  <span class="badge badge-conf-direct">📌 客观直接观测</span>
                   <span class="badge badge-tag">电解质与非电解质</span><span class="badge badge-tag">正盐与酸式盐</span><span class="badge badge-tag">熔融电离</span><span class="badge badge-tag">离子方程式拆删</span>
                 </div>
                 <span class="problem-score">得分 4/14（失 10 分）</span>
@@ -1583,6 +1627,7 @@
                       <p><strong>作答还原：</strong>Q15(1) 非电解质多选了 <mark class='err'>⑧ Na<sub>2</sub>O 固体</mark>；Q15(2) 写 <span class='eq'>NaHSO<sub>4</sub> = Na<sup>+</sup> + HSO<sub>4</sub><sup>−</sup></span> <mark class='err'>漏写“(熔融)”</mark>；Q15(4) 写 <mark class='err'>酸式盐</mark>；Q18(2) 中和反应写 <mark class='err'>3 个</mark>（把纯碱 Na<sub>2</sub>CO<sub>3</sub> 算进去了！），离子方程式写成 <mark class='err'>2Na<sup>+</sup> + CO<sub>3</sub><sup>2−</sup> + 2H<sup>+</sup> + 2Cl<sup>−</sup> = 2NaCl + H<sub>2</sub>O + CO<sub>2</sub>↑</mark>。</p>
                       <hr class="panel-divider"/>
                       <p><strong>错因剖析：</strong>这 5 个空一共白白丢了 <strong>10 分</strong>！暴露出四个典型初中→高中过渡误区：① 以为“固体不导电 = 非电解质”；② 凭表面“含 H”盲判酸式盐，忽视题干已给出“与足量 KOH 只反应 2 个 H”；③ 被俗名“纯碱”欺骗以为 Na<sub>2</sub>CO<sub>3</sub> 是碱；④ 离子方程式既没拆易溶盐 NaCl，又没删掉两端重复的 Na<sup>+</sup> 和 Cl<sup>−</sup>。</p>
+                      <div class="back-calc-note"><strong>🧪 反推验算依据：</strong>题面直接可见：Q15(1) 非电解质多填 ⑧、Q15(2) 漏写“(熔融)”、Q15(4) 填酸式盐、Q18(2) 填 3 且未删 Na⁺/Cl⁻。</div>
                     </div>
                   </div>
                   <div class="panel-solution">
@@ -1604,6 +1649,7 @@
                   <span class="badge badge-p0">P0</span>
                   <span class="badge badge-subj">化学</span>
                   <span class="problem-qno">第13题 + 第17(3)(4)题（离子共存与检验推断）</span>
+                  <span class="badge badge-conf-direct">📌 客观直接观测</span>
                   <span class="badge badge-tag">离子大量共存</span><span class="badge badge-tag">隐含条件审题</span><span class="badge badge-tag">离子检验互斥推断</span>
                 </div>
                 <span class="problem-score">得分 4/11（失 7 分）</span>
@@ -1617,6 +1663,7 @@
                       <p><strong>作答还原：</strong>Q13 选 <mark class='err'>B</mark>；Q17(3) 一定不存在只写了 <mark class='err'>OH<sup>−</sup></mark>（漏写 Cu<sup>2+</sup> 和 CO<sub>3</sub><sup>2−</sup>）；Q17(4) 一定不存在写了 <mark class='err'>CO<sub>3</sub><sup>2−</sup></mark>（漏写核心互斥离子 Ba<sup>2+</sup>）。</p>
                       <hr class="panel-divider"/>
                       <p><strong>错因剖析：</strong>离子推断题有固定“扫描顺序”，你漏了两处高频隐含锁：① Q13 忽略了 <strong>pH=3 = 强酸性（含大量 H<sup>+</sup>）</strong>，H<sup>+</sup> 与弱酸根 SO<sub>3</sub><sup>2−</sup> 反应生成 SO<sub>2</sub>↑；② Q17 做推断时每确定一个“一定存在”的离子，没有养成<strong>立刻划掉所有与它不共存的离子</strong>的习惯，且漏读了最开头的“无色透明”直接排 Cu<sup>2+</sup>！</p>
+                      <div class="back-calc-note"><strong>🧪 反推验算依据：</strong>题面直接可见：Q13 选 B（酸性 SO₃²⁻）；Q17(3) 仅写 OH⁻ 漏 Cu²⁺/CO₃²⁻；Q17(4) 漏排 Ba²⁺。</div>
                     </div>
                   </div>
                   <div class="panel-solution">
@@ -1638,6 +1685,7 @@
                   <span class="badge badge-p0">P0</span>
                   <span class="badge badge-subj">物理</span>
                   <span class="problem-qno">第13题（圆周运动路程、位移与平均速度）</span>
+                  <span class="badge badge-conf-verified">✓ 错因已反推验证</span>
                   <span class="badge badge-tag">路程与位移</span><span class="badge badge-tag">矢量方向</span><span class="badge badge-tag">平均速度定义</span>
                 </div>
                 <span class="problem-score">得分 4/10（失 6 分）</span>
@@ -1651,6 +1699,7 @@
                       <p><strong>作答还原：</strong>(1) <span class='eq'>s = (3/4)·2πr = 94.2 cm</span> ✓；(2) <mark class='err'>x = (1/4)·2πr = 31.4 cm</mark>；(3) <mark class='err'>v̄ = x/t = 15.7 cm/s</mark>（未写方向）。</p>
                       <hr class="panel-divider"/>
                       <p><strong>错因剖析：</strong>这是一道最典型的<strong>高一物理入门必拿满分题</strong>！你完美算对了(1)路程，但在(2)中把“位移”误解为“从 A 到 B 较短的那段 1/4 圆弧长”，导致(2)(3)连环失分 6 分，同时漏写了位移与平均速度作为<strong>矢量必须说明方向</strong>！</p>
+                      <div class="back-calc-note"><strong>🧪 反推验算依据：</strong>学生答题卡直接写出 x = (1/4)·2πr = 31.4 cm；Python 验算 0.25×2×3.14×20 = 31.4 cm，确系将位移误当剩余 1/4 圆弧长。</div>
                     </div>
                   </div>
                   <div class="panel-solution">
@@ -1721,6 +1770,7 @@
                   <span class="badge badge-p0">P0</span>
                   <span class="badge badge-subj">物理</span>
                   <span class="problem-qno">第11题 + 第12题（打点计时器实验与逐差法）</span>
+                  <span class="badge badge-conf-inferred">⚠ 错因属推测（待确认）</span>
                   <span class="badge badge-tag">逐差法求加速度</span><span class="badge badge-tag">cm→m单位换算</span><span class="badge badge-tag">有效数字</span><span class="badge badge-tag">v-t拟合直线</span>
                 </div>
                 <span class="problem-score">得分 9/14（失 5 分）</span>
@@ -1734,6 +1784,7 @@
                       <p><strong>作答还原：</strong>Q11(2) 描点准确且算出 0.43 m/s<sup>2</sup> 正确，但画图用<mark class='err'>折线段逐点相连</mark>；Q12(1) 填 <mark class='err'>2.04 m/s</mark>（忘把 cm 换成 m 且为三位有效数字！）；Q12(2) <mark class='err'>空白未填</mark>（试卷草稿其实已算出各段差 1.8、2.28、2.78、3.29！）；Q12(3) 填“大” ✓。</p>
                       <hr class="panel-divider"/>
                       <p><strong>错因剖析：</strong>第 12 题非常可惜！你在试卷顶部已经耐心算出了相邻各段的差值，只差最后一步“逐差法打包公式”就白丢 2 分；第(1)问把 <span class='eq'>4.08 cm / 0.2 s = 20.4 cm/s = 0.204 m/s</span> 算成了 <span class='eq'>2.04 m/s</span>（小数点错一位，放大 10 倍，且没按要求保留两位有效数字）。</p>
+                      <div class="back-calc-note"><strong>🧪 反推验算依据：</strong>4.08 cm ÷ 0.2 s = 20.4 cm/s = 0.204 m/s；学生竖式直接算 4.08÷0.2 得 204（未换 cm→m），誊写为 2.04（既非 20.4 也非 0.204，差 10 倍），故小数点移位原因属推测。</div>
                     </div>
                   </div>
                   <div class="panel-solution">
@@ -1755,6 +1806,7 @@
                   <span class="badge badge-p1">P1</span>
                   <span class="badge badge-subj">物理</span>
                   <span class="problem-qno">第15题（AB两车追及相遇与刹车临界压轴）</span>
+                  <span class="badge badge-conf-verified">✓ 错因已反推验证</span>
                   <span class="badge badge-tag">追及相遇问题</span><span class="badge badge-tag">刹车陷阱</span><span class="badge badge-tag">v-t图像面积法</span><span class="badge badge-tag">临界不相撞</span>
                 </div>
                 <span class="problem-score">得分 3/19（失 16 分）</span>
@@ -1768,6 +1820,7 @@
                       <p><strong>作答还原：</strong>(1) 直接写了 <mark class='err'>AB 两车最大距离为 36 m</mark>；(2) 正确算出 B 停车时间 <span class='eq'>t<sub>B</sub> = 10 s</span>、刹车位移 <span class='eq'>x<sub>B</sub> = 100 m</span> ✓，但随后直接列 <mark class='err'>x<sub>A</sub> = x<sub>B</sub> = 100 m ⇒ t = 12.5 s</mark>（忘了 B 原本在 A 前面 36 m！）；(3) <mark class='err'>空白</mark>。</p>
                       <hr class="panel-divider"/>
                       <p><strong>错因剖析：</strong>这道 19 分大题其实<strong>每一步都藏着极清晰的物理画面</strong>：① 你第(1)问误以为“B 一刹车距离就开始缩小”，没意识到前 6 秒内 <span class='eq'>v<sub>B</sub> &gt; v<sub>A</sub></span>（B 虽在减速但依然比 A 跑得快！），所以两车越拉越远，直到<strong>共速</strong>才最远；② 第(2)问你很有意识地先算了 B 停车时间（拿了步骤分），却把最关键的追及位移关系 <span class='eq'>x<sub>A</sub> = x<sub>0</sub> + x<sub>B</sub></span> 漏掉了 <span class='eq'>x<sub>0</sub> = 36 m</span>！</p>
+                      <div class="back-calc-note"><strong>🧪 反推验算依据：</strong>学生写 x_A = x_B = 100 m ⇒ t = 100/8 = 12.5 s；验算确为漏加初始间距 x₀ = 36 m（正确应为 (100+36)/8 = 17 s）。</div>
                     </div>
                   </div>
                   <div class="panel-solution">
@@ -1849,6 +1902,7 @@
                   <span class="badge badge-p1">P1</span>
                   <span class="badge badge-subj">物理</span>
                   <span class="problem-qno">第14题 + 第6/7题（匀减速逆向思维与中间时刻推论）</span>
+                  <span class="badge badge-conf-verified">✓ 错因已反推验证</span>
                   <span class="badge badge-tag">逆向思维法</span><span class="badge badge-tag">中间时刻速度推论</span><span class="badge badge-tag">匀减速多过程</span>
                 </div>
                 <span class="problem-score">得分 0/19（失 19 分）</span>
@@ -1861,7 +1915,8 @@
                     <div class="panel-content">
                       <p><strong>作答还原：</strong>Q14 答题卡仅写 <mark class='err'>解：(1)</mark> 后整题空白(-11分)；Q7 草稿算出 <span class='eq'>v̄<sub>1</sub>=6, v̄<sub>2</sub>=4</span> 很棒，但求加速度时误用间隔得 <mark class='err'>a = −4 m/s<sup>2</sup></mark> 错选 A；Q6 选了正确陈述 <mark class='err'>D</mark>（题干问“错误的是”）。</p>
                       <hr class="panel-divider"/>
-                      <p><strong>错因剖析：</strong>这三题其实是<strong>同一把黄金钥匙</strong>——<strong>末速度为 0 的匀减速运动“倒放看”</strong>！Q14 看起来像难题，但倒着看成初速 0 的匀加速，前一半速度与后一半速度时间相等（都是 20 s），位移比直接是 3:1，30 秒就能口算全对！Q7 你已经用出了高级技巧“平均速度=中间时刻瞬时速度”，只错在没画时间轴：第一段中点在 <span class='eq'>t=1 s</span>，第二段中点在 <span class='eq'>t=2+1.5=3.5 s</span>，间隔是 <strong>2.5 s</strong> 而非 1 s！</p>
+                      <p><strong>错因剖析：</strong>这三题其实是<strong>同一把黄金钥匙</strong>——<strong>末速度为 0 的匀减速运动“倒放看”</strong>！Q14 看起来像难题，但倒着看成初速 0 的匀加速，前一半速度与后一半速度时间相等（都是 20 s），位移比直接是 3:1，30 秒就能口算全对！Q7 你已经用出了高级技巧“平均速度=中间时刻瞬时速度”，只错在没画时间轴：第一段中点在 <span class='eq'>t=1 s</span>，第二段中点在 <span class='eq'>t=2+1.5=3.5 s</span>，间隔是 <strong>2.5 s</strong>；你草稿算出 <span class='eq'>a=−4 m/s²、v₀=10 m/s</span>，经反推恰好对应将 BC 中点误当 <span class='eq'>t=1.5 s</span>（忘加 AB 段 2 s，导致 <span class='eq'>Δt=0.5 s</span>）！</p>
+                      <div class="back-calc-note"><strong>🧪 反推验算依据：</strong>Q7 反推验算：假设把 BC 中点时刻错当 3/2 = 1.5 s（忘加 AB 段 2 s），则 Δt = 1.5−1.0 = 0.5 s，a = (4−6)/0.5 = −4 m/s²，v₀ = 6 − (−4)×1 = 10 m/s，与试卷草稿完全一致！Q14 空白与 Q6 选 D 属直接观测。</div>
                     </div>
                   </div>
                   <div class="panel-solution">
@@ -1927,6 +1982,7 @@
                   <span class="badge badge-p1">P1</span>
                   <span class="badge badge-subj">物理</span>
                   <span class="problem-qno">第10题（x-t 图像直线与抛物线相切多选）</span>
+                  <span class="badge badge-conf-inferred">⚠ 错因属推测（待确认）</span>
                   <span class="badge badge-tag">x-t图像斜率</span><span class="badge badge-tag">相切=相遇且共速</span><span class="badge badge-tag">抛物线运动方程</span>
                 </div>
                 <span class="problem-score">得分 0/6（失 6 分）</span>
@@ -1940,6 +1996,7 @@
                       <p><strong>作答还原：</strong>答题卡涂了 <mark class='err'>CD</mark>（漏选核心概念项 B，错选计算项 C，多选选错得 0 分）。</p>
                       <hr class="panel-divider"/>
                       <p><strong>错因剖析：</strong>在 x-t 图像中，<strong>纵坐标是位置，切线斜率是瞬时速度</strong>！两条图线相交 = 位置相同（相遇）；相切 = 位置相同且切线斜率相同（相遇且共速）！你没抓住“相切 ⇒ v<sub>b</sub>(2) = v<sub>a</sub> = 2 m/s”这个核心条件，导致算错了 b 的加速度。</p>
+                      <div class="back-calc-note"><strong>🧪 反推验算依据：</strong>仅答题卡涂 CD 无计算草稿；【推测】漏选 B 且错选 C 源于未利用“相切 ⇒ v_b(2) = v_a = 2 m/s”条件。</div>
                     </div>
                   </div>
                   <div class="panel-solution">
@@ -1961,6 +2018,7 @@
                   <span class="badge badge-p1">P1</span>
                   <span class="badge badge-subj">数学</span>
                   <span class="problem-qno">第18题（含参一元二次不等式分类讨论与区间恒成立）</span>
+                  <span class="badge badge-conf-inferred">⚠ 错因属推测（待确认）</span>
                   <span class="badge badge-tag">含参二次不等式</span><span class="badge badge-tag">十字相乘因式分解</span><span class="badge badge-tag">五分支分类讨论</span><span class="badge badge-tag">参变分离法</span>
                 </div>
                 <span class="problem-score">得分 3/17（失 14 分）</span>
@@ -1974,6 +2032,7 @@
                       <p><strong>作答还原：</strong>(1) 仅写了“设 <span class='eq'>x<sub>1</sub>=x<sub>2</sub>=1</span> 得 <span class='eq'>m=2</span>”，只写出 1 种情况的解集 <span class='eq'>(−∞,1)∪(1,+∞)</span>，<mark class='err'>漏掉 m=0、m&lt;0、0&lt;m&lt;2、m&gt;2 全部 4 种情况</mark>！<br/>(2) 误写“<mark class='err'>当 f(x)&gt;0 时 x∈[2,3]，∴ m&lt;0</mark>”，把“区间恒成立”混成了“解集为[2,3]”；接着算 <span class='eq'>f(2)=2m−2&gt;0</span> 错算成 <mark class='err'>m&gt;4</mark>，算 <span class='eq'>f(3)=6m−4&gt;0</span> 得 <span class='eq'>m&gt;2/3</span>，还取并集写 <mark class='err'>m&gt;2/3</mark>。</p>
                       <hr class="panel-divider"/>
                       <p><strong>错因剖析：</strong>这是全卷<strong>数学提分性价比最高的一道大题（17分里丢了14分）</strong>！你会解定参二次不等式（Q16 满分），却没掌握含参题的两大“标准化武器”：① 一看系数 <span class='eq'>m, −(m+2), 2</span> 就应条件反射十字相乘分解为 <strong>(mx − 2)(x − 1) &gt; 0</strong>；② 第(2)问看到 m 只是一次项，直接<strong>参变分离</strong>把二次函数降维成最简单的反比例函数 <span class='eq'>m &gt; 2/x</span>，零分类讨论 3 行拿满分！</p>
+                      <div class="back-calc-note"><strong>🧪 反推验算依据：</strong>Q18(1) 仅写 m=2 属直接漏分类；Q18(2) 写出 f(2) 推得 m&gt;4，按 2m−2&gt;0 应得 m&gt;1 而非 m&gt;4，具体计算跳跃路径属【推测】。</div>
                     </div>
                   </div>
                   <div class="panel-solution">
@@ -2058,6 +2117,7 @@
                   <span class="badge badge-p1">P1</span>
                   <span class="badge badge-subj">数学</span>
                   <span class="problem-qno">第10题 + 第14题（基本不等式取等陷阱 &amp; 含参充要条件）</span>
+                  <span class="badge badge-conf-inferred">⚠ 错因属推测（待确认）</span>
                   <span class="badge badge-tag">基本不等式1的代换</span><span class="badge badge-tag">消元二次最值</span><span class="badge badge-tag">分式不等式</span><span class="badge badge-tag">充分必要与真子集</span>
                 </div>
                 <span class="problem-score">得分 0/11（失 11 分）</span>
@@ -2071,6 +2131,7 @@
                       <p><strong>作答还原：</strong>Q10 涂了 <mark class='err'>AC</mark>（被 C 中“当且仅当 a=b”的偷换细节坑了，且漏选 B、D）；Q14 填了 <mark class='err'>a &gt; 2 或 a &lt; −6</mark>（偏离正解）。</p>
                       <hr class="panel-divider"/>
                       <p><strong>错因剖析：</strong>这两道中档客观题分别藏着高一数学最经典的两个“隐蔽刀片”：① Q10 的 C 项数值 1/2 是对的，但把取等条件 <span class='eq'>a = 2b</span> 偷偷改成了 <span class='eq'>a = b</span>，专门抓不验“一正二定三相等”的同学；② Q14 的核心是把“p 是 q 的必要不充分条件”精准翻译成集合关系 <strong>Q ⊊ P</strong>（小推大），而不是瞎猜范围。</p>
+                      <div class="back-calc-note"><strong>🧪 反推验算依据：</strong>Q10 错选 AC、Q14 填空无完整推导过程；【推测】Q10 漏检取等条件 a=2b，Q14 未准确完成真子集 Q⊊P 转化。</div>
                     </div>
                   </div>
                   <div class="panel-solution">
@@ -2092,6 +2153,7 @@
                   <span class="badge badge-p2">P2</span>
                   <span class="badge badge-subj">数学</span>
                   <span class="problem-qno">第19题(2)(3)（动态区间交集长度 &amp; 恰含 3 个整数压轴）</span>
+                  <span class="badge badge-conf-inferred">⚠ 错因属推测（待确认）</span>
                   <span class="badge badge-tag">动态集合区间</span><span class="badge badge-tag">数轴分段讨论</span><span class="badge badge-tag">整数解窗口与孤立点</span>
                 </div>
                 <span class="problem-score">得分 8/17（失 9 分）</span>
@@ -2104,7 +2166,8 @@
                     <div class="panel-content">
                       <p><strong>作答还原：</strong>(1) 完美分类空集与非空集，得 <span class='eq'>t&lt;−4 或 −1≤t≤1/2</span> ✓满分！<br/>(2) 列出 4 种端点差，正确算出 <span class='eq'>t = −1</span>，但第③式 <span class='eq'>4 − (t − 1) = 3</span> <mark class='err'>去括号算错成 t = 1</mark>（应为 5 − t = 3 ⇒ t = 2！）；<br/>(3) <mark class='err'>空白</mark>。</p>
                       <hr class="panel-divider"/>
-                      <p><strong>错因剖析：</strong>你的第(1)问和第(2)问思路其实已经非常接近高分学霸水平！第(2)问只因一道初一水平的去括号计算 <span class='eq'>4 − (t − 1) = 3</span> 心算出错丢了 3 分（养成<strong>算出 t 立刻代回 B 验证区间长度</strong>的习惯就能 100% 抓出这个错：t=1 时 B=[0,5]，A∩B=[0,4] 长为 4≠3！）。第(3)问是一道极具区分度的压轴题，核心是把“C 恰有 3 个整数”等价转化为“B 恰好盖住 A 中 7 个整数里的 4 个连续整数”！</p>
+                      <p><strong>错因剖析：</strong>你的第(1)问和第(2)问思路其实已经非常接近高分学霸水平！第(2)问在求解 <span class='eq'>4 − (t − 1) = 3</span> 时得 t = 1（反推检验：单纯去括号忘变号得 <code>4−t−1=3 ⇒ t=0</code>，【推测】更可能是展开/心算漏掉常数项 −1 误按 <code>4−t=3</code> 得 1）丢了 3 分（养成<strong>算出 t 立刻代回 B 验证区间长度</strong>的习惯就能 100% 抓出这个错：t=1 时 B=[0,5]，A∩B=[0,4] 长为 4≠3！）。第(3)问是一道极具区分度的压轴题，核心是把“C 恰有 3 个整数”等价转化为“B 恰好盖住 A 中 7 个整数里的 4 个连续整数”！</p>
+                      <div class="back-calc-note"><strong>🧪 反推验算依据：</strong>Q19(2) 反推：若仅去括号忘变号 4−t−1=3 得 t=0 ≠ 1；学生写 t=1 对应【推测】心算漏减常数项 −1（误算 4−t=3 ⇒ t=1）或计算 5−t=3 时口算出错；Q19(3) 空白属直接观测。</div>
                     </div>
                   </div>
                   <div class="panel-solution">

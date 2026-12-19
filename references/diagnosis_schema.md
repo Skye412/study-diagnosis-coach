@@ -1,128 +1,142 @@
 # 诊断数据结构规范 (`diagnosis_schema.md`)
 
-`scripts/render_report.py` 接收一份标准 JSON 文件（UTF-8 编码），即可自动生成高颜值、离线可用、打印友好的交互式 HTML 学习指导报告。
+`scripts/render_report.py` 接收一份标准 UTF-8 JSON 文件，渲染前默认调用 `scripts/validate_diagnosis.py` 进行一致性校验，确保无加总矛盾、无假掌握率、无非法枚举值后，输出完全离线可用的单文件交互式 HTML 报告。
+
+> [!IMPORTANT]
+> 本文件仅使用**纯抽象占位符**说明字段格式。生成报告时必须严格依据当前输入的真实材料填值，严禁照抄任何示例占位符、旧报告数据或虚构成绩。
 
 ## 富文本公式约定（离线零乱码）
 
-JSON 中支持在题干、解析、公式中使用安全、轻量的 HTML 标签以保证离线/打印 100% 精准渲染：
-- 上下标：`x<sup>2</sup>`、`Fe(OH)<sub>3</sub>`、`SO<sub>4</sub><sup>2−</sup>`、`v<sub>0</sub>`
-- 常用数学/化学符号：直接用 Unicode（`≥`、`≤`、`≠`、`∈`、`∉`、`⊆`、`⊊`、`∪`、`∩`、`∅`、`√`、`π`、`Δ`、`∞`、`→`、`↑`、`↓`、`×`、`·`、`±`）
-- 行内代码/化学条件式：`<span class="eq">...</span>`、分式 `<span class="frac"><span>分子</span><span>分母</span></span>`、反应条件 `<span class="rxn-arrow"><span>△</span><span>═</span></span>`
-- 重点高亮：`<mark class="err">...</mark>`（标红学生错点）、`<mark class="ok">...</mark>`（标绿关键得分点）
+JSON 中的题干、解析、公式字段支持安全、轻量的 HTML 片段：
+- 上下标：`x<sup>2</sup>`、`H<sub>2</sub>O`、`SO<sub>4</sub><sup>2−</sup>`、`v<sub>0</sub>`
+- 常用数学/逻辑/化学符号：直接使用 Unicode（`≥`、`≤`、`≠`、`∈`、`∉`、`⊆`、`⊊`、`∪`、`∩`、`∅`、`√`、`π`、`Δ`、`∞`、`→`、`↑`、`↓`、`×`、`·`、`±`）
+- 行内表达式：`<span class="eq">...</span>`、分式 `<span class="frac"><span>分子</span><span>分母</span></span>`、反应箭头 `<span class="rxn-arrow"><span>条件</span><span>══</span></span>`
+- 重点高亮：`<mark class="err">...</mark>`（标红错点）、`<mark class="ok">...</mark>`（标绿得分点）
 
 ---
 
-## 顶层 JSON 结构
+## 顶层 JSON 结构（`exam_suite` 整卷模式）
 
 ```json
 {
   "mode": "exam_suite",
   "meta": {
-    "title": "2026-2027学年第一学期期中数理化综合学情诊断与提分指导",
-    "subtitle": "全卷逐题复盘 · 知识点热力矩阵 · 错因画像 · 学科原理图解 · 14天提分路线",
-    "student_name": "林同学",
-    "grade_class": "高一（1）班",
-    "school": "示范高级中学",
-    "exam_name": "高一年级素养训练（数理化）",
-    "date": "2026-11-26",
-    "score_note": "化学为精确批改分；物理与数学客观题及已批大题为精确分，未批主观题按高考采分点精细估分。"
+    "title": "<报告主标题>",
+    "subtitle": "<报告副标题>",
+    "student_name": "<学生代称或姓名，未知填 匿名>",
+    "grade_class": "<年级班级，未知填 —>",
+    "school": "<学校名称，可选，未知填 —>",
+    "exam_name": "<考试或资料名称>",
+    "date": "<YYYY-MM-DD>",
+    "score_note": "<说明哪些为精确批改分、哪些为采分估分及验算说明>",
+    "kp_overlap_allowed": false,
+    "multi_cause_overlap": false
   },
+  "unreadable_items": [
+    {
+      "location": "<页码/题号>",
+      "type": "blurred_handwriting",
+      "snippet": "<看不清的具体现象描述>",
+      "impact": "<当前处理方式，例如：暂按未作答或待人工复核处理，不硬猜>",
+      "crop_ref": "<可选：局部放大图文件名或路径>"
+    }
+  ],
   "executive_summary": {
-    "headline": "数学基础扎实但卡在动参压轴，化学规范表达失血严重，物理急需打通运动学建模与考场节奏",
-    "overall_comment": "2-4句高密度专家总评（可含 HTML 强调）",
+    "headline": "<一句话核心诊断结论>",
+    "overall_comment": "<2-4句总评，可含 HTML 强调标签>",
     "highlights": [
-      { "type": "strength", "title": "优势基石", "detail": "..." },
-      { "type": "quick_win", "title": "最快提分点", "detail": "..." },
-      { "type": "risk", "title": "核心短板预警", "detail": "..." }
+      { "type": "strength", "title": "<优势亮点标题>", "detail": "<具体证据说明>" },
+      { "type": "quick_win", "title": "<最快提分点标题>", "detail": "<可回收分值与依据>" },
+      { "type": "risk", "title": "<核心风险标题>", "detail": "<薄弱点与影响>" }
     ],
-    "estimated_quick_gain": "+38 ~ +52 分（2周内可稳定收回）"
+    "estimated_quick_gain": "<可选：短期可回收分值区间>"
   },
   "subjects": [
     {
-      "id": "math",
-      "name": "数学",
+      "id": "<英文小写唯一标识，如 math>",
+      "name": "<学科名，如 数学/语文/物理>",
       "color": "#2563eb",
-      "score": 116,
-      "full_score": 150,
-      "score_type": "估分（客观精确+主观采分）",
-      "objective_score": 52,
-      "objective_full": 58,
-      "subjective_score": 64,
-      "subjective_full": 92,
-      "mistake_count": 5,
-      "total_questions": 19,
-      "summary": "一句精炼学科定位",
-      "strengths": ["单选题40/40满分", "基础集合与二次函数解答题全对"],
-      "weaknesses": ["含参二次不等式分类讨论断层", "动态区间端点计算与整数解计数"],
+      "score": 0,
+      "full_score": 100,
+      "score_type": "<精确批改分 或 估分>",
+      "objective_score": 0,
+      "objective_full": 40,
+      "subjective_score": 0,
+      "subjective_full": 60,
+      "mistake_count": 0,
+      "total_questions": 0,
+      "summary": "<一句学科定位>",
+      "strengths": ["<优势条目1>"],
+      "weaknesses": ["<短板条目1>"],
       "knowledge_points": [
         {
-          "module": "集合与常用逻辑用语",
-          "topic": "集合概念与基本运算",
-          "earned": 29,
-          "total": 29,
-          "questions": ["1", "2", "9", "11", "12", "15"],
+          "module": "<一级模块>",
+          "topic": "<二级考点>",
+          "earned": 0,
+          "total": 0,
+          "questions": ["1", "2"],
           "status": "mastered",
-          "note": "基础极稳，对称差等新定义题亦能全对"
+          "note": "<考点表现简评>"
         }
       ],
-      "dependency_graph_svg": "<svg ...>...</svg>"
+      "dependency_graph_svg": "<可选：合法内联 SVG 字符串，须含 viewBox>"
     }
   ],
   "error_taxonomy": [
     {
-      "code": "concept",
-      "name": "概念混淆/边界不清",
-      "lost_points": 22,
-      "count": 8,
-      "color": "#ef4444",
-      "typical_examples": ["化学Q8胶体电中性", "物理Q13位移当弧长"],
-      "remedy": "建立正误对照卡片，每次做题前默念定义关键词"
+      "code": "<error_taxonomy.md 中定义的编码>",
+      "name": "<错因名称>",
+      "lost_points": 0,
+      "count": 0,
+      "color": "#dc2626",
+      "typical_examples": ["<典型错例简要描述>"],
+      "remedy": "<可执行的干预训练法>"
     }
   ],
   "walkthroughs": [
     {
-      "id": "phys-15",
-      "subject_id": "physics",
-      "subject_name": "物理",
-      "question_no": "第15题",
+      "id": "<唯一ID>",
+      "subject_id": "<须匹配 subjects[*].id>",
+      "subject_name": "<学科名>",
+      "question_no": "<题号或题组>",
       "priority": "P0",
-      "score_earned": 3,
-      "score_full": 19,
-      "knowledge_tags": ["追及相遇问题", "刹车陷阱", "v-t图像面积法"],
-      "error_type": "模型缺失与动态过程漏判",
-      "problem_html": "原题完整表述（支持 HTML 富文本）",
-      "student_answer_html": "学生答题卡原答还原，用 <mark class='err'> 标出错点",
-      "diagnosis_html": "精准诊脉：指出哪一步思维拐歪 + 失分原因",
-      "solution_html": "规范满分步骤（带采分点标注）",
+      "score_earned": 0,
+      "score_full": 0,
+      "knowledge_tags": ["<标签1>", "<标签2>"],
+      "error_type": "<主错因名称>",
+      "diagnosis_confidence": "verified",
+      "back_calc_note": "<可选：错因反推验算式，说明如何复现学生错误答案>",
+      "problem_html": "<原题完整还原，看不清处标 [无法辨认]>",
+      "student_answer_html": "<学生作答还原，错点用 <mark class='err'> 标出>",
+      "diagnosis_html": "<精准剖析；若 diagnosis_confidence 为 inferred 须显式注明【推测】>",
+      "solution_html": "<规范满分步骤与采分点>",
       "model_card": {
-        "title": "追及相遇与刹车问题·三步通法",
-        "steps": ["第一步：先算刹车停下时间 t停 = v0/a", "第二步：画 v-t 图找共速临界点", "第三步：比面积差与初始间距 x0"],
-        "mnemonic": "追及先找共速点，刹车先算停下时；v-t 面积定距离，临界相撞看端点。"
+        "title": "<解题模型名称>",
+        "steps": ["<步骤1>", "<步骤2>"],
+        "mnemonic": "<可选：记忆口诀>"
       },
-      "diagram_caption": "图解：AB两车 v-t 图像面积差直观展示最大距离与追上过程",
-      "diagram_svg": "<svg viewBox='0 0 560 230' ...>...</svg>"
+      "diagram_caption": "<可选：图解说明>",
+      "diagram_svg": "<可选：合法内联 SVG，须含 viewBox>"
     }
   ],
   "cheatsheets": [
     {
-      "subject_id": "chemistry",
-      "subject_name": "化学",
-      "title": "高一期中核心易错避坑速查卡",
-      "subtitle": "考前5分钟必背 · 直接挽回18+分",
+      "subject_id": "<学科id>",
+      "subject_name": "<学科名>",
+      "title": "<速查卡标题>",
+      "subtitle": "<副标题>",
       "cards": [
         {
-          "heading": "一字之差·高频概念正误对照表",
+          "heading": "<卡片小标题>",
           "type": "compare_table",
-          "headers": ["易混说法（学生常误）", "正误", "科学正解与记忆锚点"],
-          "rows": [
-            ["碘化银胶体带正电荷", "✗ 错", "胶体粒子(胶粒)带正电，整个胶体分散系呈电中性"]
-          ]
+          "headers": ["<列1>", "<列2>", "<列3>"],
+          "rows": [["<内容1>", "<内容2>", "<内容3>"]]
         },
         {
-          "heading": "必考方程式规范书写清单",
+          "heading": "<公式或规范清单标题>",
           "type": "formula_list",
           "items": [
-            { "label": "熔融 NaHSO4 电离", "formula": "NaHSO<sub>4</sub>(熔融) = Na<sup>+</sup> + HSO<sub>4</sub><sup>−</sup>", "tip": "必须注明“(熔融)”，不可拆出 H+" }
+            { "label": "<条目名>", "formula": "<核心公式或规范句式>", "tip": "<避坑提示>" }
           ]
         }
       ]
@@ -130,27 +144,27 @@ JSON 中支持在题干、解析、公式中使用安全、轻量的 HTML 标签
   ],
   "practice_set": [
     {
-      "id": "prac-1",
-      "subject_id": "physics",
-      "subject_name": "物理",
-      "target_weakness": "对应物理第13题：圆周运动位移矢量 vs 路程弧长",
-      "difficulty": "基础巩固",
-      "question_html": "变式题题干...",
-      "hint": "提示：先在纸上标出起点和终点，连接有向线段求弦长！",
-      "answer_html": "详细参考答案与解析..."
+      "id": "<唯一ID>",
+      "subject_id": "<学科id>",
+      "subject_name": "<学科名>",
+      "target_weakness": "<靶向对应原题与知识点>",
+      "difficulty": "<基础巩固 / 核心突破 / 拔高拓展>",
+      "question_html": "<变式题题干>",
+      "hint": "<破题提示>",
+      "answer_html": "<经核验的参考答案与解析>"
     }
   ],
   "study_plan": {
-    "duration": "14天精准提分冲刺计划",
+    "duration": "<计划周期标题>",
     "exam_strategy": [
-      { "title": "物理考场节奏重塑", "detail": "选择+实验控制在30分钟内，大题先保基础式步骤分，绝不留大题空白..." }
+      { "title": "<策略标题>", "detail": "<具体做法>" }
     ],
     "phases": [
       {
-        "phase": "第 1-4 天｜止血抢分期（预计 +20分）",
-        "goal": "扫清化学规范硬伤与物理/数学低级失误",
+        "phase": "<阶段标题>",
+        "goal": "<阶段目标>",
         "tasks": [
-          { "day": "Day 1-2", "subject": "化学", "action": "默写本报告化学速查卡全部方程式与离子方程式2遍...", "metric": "零漏条件、零未约简" }
+          { "day": "<时间>", "subject": "<学科>", "action": "<可执行动作>", "metric": "<验收标准>" }
         ]
       }
     ]
@@ -158,8 +172,27 @@ JSON 中支持在题干、解析、公式中使用安全、轻量的 HTML 标签
 }
 ```
 
+## 字段枚举与校验约束
+
+1. **`mode`**：`"exam_suite"` 或 `"mistake_collection"`。
+2. **`unreadable_items[*].type`**（可选）：`"blurred_handwriting"`（字迹模糊）、`"faded_omr"`（涂卡难辨）、`"cropped_text"`（题干/选项截断）、`"missing_page"`（缺页/遮挡）。存在无法辨认内容时**必须填写**，无存疑项时可省略或设为空数组 `[]`。
+3. **`walkthroughs[*].priority`**：`"P0"` | `"P1"` | `"P2"`。
+4. **`walkthroughs[*].diagnosis_confidence`**：
+   - `"verified"`：已通过 Python 反推重算（或逐步比对），精确复现学生的错误答案/错误表达式；
+   - `"direct_observation"`：客观直接可见的事实（如空白、漏写条件、方程式未配平、概念直选错误、题面已写出错式）；
+   - `"inferred"`：缺少草稿支撑或无法唯一复现的推测性判断，报告将渲染琥珀色警示徽章，文案须写明“【推测】”。
+5. **`subjects[*].knowledge_points[*].status`**（仅在有 `total > 0` 时强校验）：
+   - `earned / total >= 0.85` → `"mastered"`
+   - `0.60 <= earned / total < 0.85` → `"consolidate"`
+   - `earned / total < 0.60` → `"critical"`
+6. **加总一致性**：
+   - `exam_suite` 模式下：`objective_score + subjective_score == score`、`objective_full + subjective_full == full_score`；
+   - 默认要求每科 `sum(kp.total) == full_score` 且 `sum(kp.earned) == score`（若确有跨考点计分题，显式设 `meta.kp_overlap_allowed: true` 将其降级为 warning）；
+   - 默认要求 `error_taxonomy` 的 `sum(lost_points) == sum(full_score - score)`（若允许一题多因叠加统计，显式设 `meta.multi_cause_overlap: true`）。
+
 ## 散装错题模式 (`mode: "mistake_collection"`) 适配说明
 
-当输入只是零散错题（无整卷总分）时：
-- `subjects[*].score` 与 `full_score` 可设为 `null`；
-- 填写 `subjects[*].mistake_count`（该科错题数）与 `knowledge_points[*].error_count`（各考点错题频次），`render_report.py` 会自动把总分仪表盘切换为**错题频次分布与薄弱考点权重图表**，其余模块（错因归因、逐题精讲、SVG 教学图解、速查卡、变式训练、复习计划）完全通用。
+当输入只是零散错题照片/文档（无整卷总分概念）时：
+- `subjects[*].score`、`full_score`、`objective_*`、`subjective_*` 设为 `null` 或省略，填写 `subjects[*].mistake_count`；
+- `subjects[*].knowledge_points[*]` 填写 `error_count`（该考点错题频次），**不要填假 `total`/`earned`**，`render_report.py` 会自动切换为「高频薄弱考点错题分布水平条形图」，不会生成假 50% 雷达图，也不会把无分值考点一律标红；
+- `error_taxonomy[*]` 仅需填写 `count`（不填 `lost_points` 或设为 `null`），渲染引擎自动切换为「错因出现频次」展示，不显示 `-0 分`。
