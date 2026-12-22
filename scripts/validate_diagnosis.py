@@ -10,6 +10,7 @@
 
 import argparse
 import json
+import re
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -34,6 +35,8 @@ PLACEHOLDER_HINTS = [
     "<唯一ID>",
 ]
 TOL = 1e-6
+# “2 周收回 38 分”“直接提分 20+ 分”这类没有数据依据的提分承诺
+GAIN_PROMISE = re.compile(r"(收回|抢回|挽回|多拿|提分)[^，。；！\d]{0,8}\d+[^，。；！]{0,8}分|\d+\s*分[^，。；！]{0,6}可收回")
 
 
 def expected_status_from_rate(rate: float) -> str:
@@ -46,6 +49,17 @@ def expected_status_from_rate(rate: float) -> str:
 
 def _is_num(v: Any) -> bool:
     return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def _iter_strings(node: Any, path: str = ""):
+    if isinstance(node, dict):
+        for k, v in node.items():
+            yield from _iter_strings(v, f"{path}.{k}" if path else str(k))
+    elif isinstance(node, list):
+        for i, v in enumerate(node):
+            yield from _iter_strings(v, f"{path}[{i}]")
+    elif isinstance(node, str):
+        yield path, re.sub(r"<[^>]*>", "", node)
 
 
 def _check_svg(svg_text: Any, label: str, warnings: List[str]) -> None:
@@ -112,6 +126,12 @@ def validate(data: Dict[str, Any]) -> Tuple[List[str], List[str]]:
 
         score = subj.get("score")
         full_score = subj.get("full_score")
+
+        estimated = subj.get("score_estimated")
+        if estimated is not None and not isinstance(estimated, bool):
+            errors.append(f"{sname}: score_estimated 必须是 true/false，当前值: {estimated!r}")
+        if re.search("估|推算", str(subj.get("score_type") or "")) and estimated is not True:
+            warnings.append(f"{sname}: score_type 表明含估分，但未设 score_estimated: true，封面会把它显示成确定分数")
 
         if mode == "exam_suite":
             if not _is_num(score) or not _is_num(full_score) or full_score <= 0:
@@ -266,6 +286,14 @@ def validate(data: Dict[str, Any]) -> Tuple[List[str], List[str]]:
                         f"unreadable_items[{uidx}].type={utype!r} 非标准枚举，建议为 {sorted(VALID_UNREADABLE_TYPES)}"
                     )
             warnings.append(f"报告包含 {len(unreadable)} 处 [无法辨认/存疑] 项，交付时请提醒人工复核。")
+
+    # 检查没有依据的提分承诺
+    if (data.get("executive_summary") or {}).get("estimated_quick_gain"):
+        warnings.append("executive_summary.estimated_quick_gain 已停用，封面改为自动汇总 P0 题组失分，请删除该字段")
+    for spath, text in _iter_strings(data):
+        hit = GAIN_PROMISE.search(text)
+        if hit and not spath.endswith("estimated_quick_gain"):
+            warnings.append(f"{spath}: 疑似没有依据的提分承诺 {hit.group(0)!r}，请改为陈述已失分数或删除")
 
     # 检查模板占位符残留
     raw_text = json.dumps(data, ensure_ascii=False)

@@ -74,7 +74,7 @@ description: >-
 2. 编写临时 Python 验算脚本，对所有可计算题进行两轮校验：
    - **正向验算**：验证标准答案、边界开闭、有效数字与多选选项；
    - **错因反推**：按假设错误路径重算，核实是否精确得出学生的错误答案，据此填 `diagnosis_confidence`（`"verified"` / `"direct_observation"` / `"inferred"`）与 `back_calc_note`。
-3. 核对批改分值：若已有红笔扣分，核验一致性；若主观题未批改，按采分标准严谨估分，并在 `meta.score_note` 中透明区分精确分与估分。
+3. 核对批改分值：若已有红笔扣分，核验一致性；若主观题未批改，按采分标准严谨估分，并在 `meta.score_note` 中写明分数来源。只有学校公布或老师批出总分才算确定分数，其余一律设 `score_estimated: true`；红笔痕迹可能是学生自己订正，不得直接当作老师批改分。全文不写没有依据的提分承诺。
 
 ### 第 4 步：多维学情建模与错因归因
 
@@ -92,7 +92,7 @@ description: >-
 
 ### 第 6 步：组装 JSON、数据校验并渲染 HTML + PDF 报告
 
-1. 严格按照数据结构规范 [diagnosis_schema.md](./references/diagnosis_schema.md) 写出 `<work_dir>/diagnosis.json`（注意：严禁把任何旧报告中的姓名、学校、成绩或题目抄入新报告）。
+1. 严格按照数据结构规范 [diagnosis_schema.md](./references/diagnosis_schema.md) 写出 `<work_dir>/diagnosis.json`（注意：严禁把任何旧报告中的姓名、学校、成绩或题目抄入新报告）。修改某题错因后，须同步错因汇总、短板、考点备注、标签、速查卡和 SVG 文字，推测性错因在汇总处也标“【推测】”。
 2. **强制执行渲染前数据校验**：运行 [validate_diagnosis.py](./scripts/validate_diagnosis.py)：
    ```bash
    python <skill_dir>/scripts/validate_diagnosis.py "<work_dir>/diagnosis.json"
@@ -118,10 +118,10 @@ description: >-
 ## 适用范围与实测状态
 
 - **已端到端实测通过**：
-  - 高一数理化合订扫描卷（双栏试卷 + **自动识别三栏答题卡**，`exam_suite` 整卷模式，含 23 页 PDF 导出与反推验算）；
+  - 高一数理化合订扫描卷（双栏试卷 + **自动识别三栏答题卡**，`exam_suite` 整卷模式，含 22 页 PDF 导出与反推验算）；
   - 高一/高二多学科横竖混合扫描 PDF（7 份跨年级物理/化学/数学样本，`--columns auto` 自动 1/2 栏识别全准确）；
   - 跨年级散装错题照片集（高二化学 + 高二物理 + 高一密集手写数学，`mistake_collection` 模式、照片 `--crop` 放大、`unreadable_items` 人工复核清单、零假 50%、零 `-0 分`）；
-  - 合成自动化单元测试（`tests/test_skill.py` 11 项全通过，覆盖校验器拦截、渲染模式切换、1/2/3 栏识别、照片/歧义 `--crop` 与 OMML Word 公式解析）。
+  - 合成自动化单元测试（`tests/test_skill.py` 14 项全通过，覆盖校验器拦截、渲染模式切换、1/2/3 栏识别、照片/歧义 `--crop` 与 OMML Word 公式解析）。
 - **尚未实测 / 已知边界**：
   - **文科（语文、英语、政治、历史、地理）**：已在 `references/` 中补充通用错因与 SVG 图解范式，但尚待真实文科手写试卷端到端实测校准；
   - **无旋转元数据的横置扫描件**：部分手机扫描 App 生成的页面物理图像呈 90° 横置且未写入 PDF `/Rotate` 字段，当前脚本不会自动 OCR 判定方向，遇此类页需先旋转矫正后再切片；

@@ -28,7 +28,7 @@ JSON 中的题干、解析、公式字段支持安全、轻量的 HTML 片段：
     "school": "<学校名称，可选，未知填 —>",
     "exam_name": "<考试或资料名称>",
     "date": "<YYYY-MM-DD>",
-    "score_note": "<说明哪些为精确批改分、哪些为采分估分及验算说明>",
+    "score_note": "<说明分数来源：学校公布分、卷面批改推算、答案核对或估分>",
     "kp_overlap_allowed": false,
     "multi_cause_overlap": false
   },
@@ -46,10 +46,9 @@ JSON 中的题干、解析、公式字段支持安全、轻量的 HTML 片段：
     "overall_comment": "<2-4句总评，可含 HTML 强调标签>",
     "highlights": [
       { "type": "strength", "title": "<优势亮点标题>", "detail": "<具体证据说明>" },
-      { "type": "quick_win", "title": "<最快提分点标题>", "detail": "<可回收分值与依据>" },
+      { "type": "quick_win", "title": "<最快提分点标题>", "detail": "<已失分数与依据，不承诺能提多少分>" },
       { "type": "risk", "title": "<核心风险标题>", "detail": "<薄弱点与影响>" }
-    ],
-    "estimated_quick_gain": "<可选：短期可回收分值区间>"
+    ]
   },
   "subjects": [
     {
@@ -58,7 +57,8 @@ JSON 中的题干、解析、公式字段支持安全、轻量的 HTML 片段：
       "color": "#2563eb",
       "score": 0,
       "full_score": 100,
-      "score_type": "<精确批改分 或 估分>",
+      "score_type": "<学校公布分 / 按卷面批改推算 / 估分>",
+      "score_estimated": true,
       "objective_score": 0,
       "objective_full": 40,
       "subjective_score": 0,
@@ -189,6 +189,11 @@ JSON 中的题干、解析、公式字段支持安全、轻量的 HTML 片段：
    - `exam_suite` 模式下：`objective_score + subjective_score == score`、`objective_full + subjective_full == full_score`；
    - 默认要求每科 `sum(kp.total) == full_score` 且 `sum(kp.earned) == score`（若确有跨考点计分题，显式设 `meta.kp_overlap_allowed: true` 将其降级为 warning）；
    - 默认要求 `error_taxonomy` 的 `sum(lost_points) == sum(full_score - score)`（若允许一题多因叠加统计，显式设 `meta.multi_cause_overlap: true`）。
+
+7. **分数口径**：
+   - `subjects[*].score_estimated`：只有学校公布或老师批出总分时才填 `false`；由卷面扣分推算、含任何估分时填 `true`，封面显示为“约 N 分”。
+   - 不写提分承诺（如“2 周收回 30 分”）。封面的“P0 题组合计失分”由脚本按 `walkthroughs` 自动汇总，无需填写。
+8. **错因口径一致**：同一道题的错因在 `walkthroughs`、`error_taxonomy.typical_examples`、`weaknesses`、`knowledge_points.note`、`knowledge_tags`、速查卡和 SVG 文字中必须一致；详解为 `inferred` 的，汇总处同样写明“【推测】”。校验脚本查不出这类文字矛盾，须人工逐处核对。
 
 ## 散装错题模式 (`mode: "mistake_collection"`) 适配说明
 

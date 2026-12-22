@@ -257,6 +257,14 @@ class TestValidateDiagnosis(unittest.TestCase):
         self.assertTrue(any("无法辨认/存疑" in w for w in warnings))
 
 
+    def test_warns_overconfident_scores(self):
+        d = _make_valid_exam_suite()
+        d["subjects"][0]["score_type"] = "估分"
+        d["executive_summary"]["overall_comment"] = "两周即可抢回 <strong>18–22 分</strong>"
+        errors, warnings = vd.validate(d)
+        self.assertEqual(errors, [])
+        self.assertTrue(any("score_estimated" in w for w in warnings))
+        self.assertTrue(any("提分承诺" in w for w in warnings))
 
 
 class TestExportPdf(unittest.TestCase):
@@ -285,6 +293,14 @@ class TestExportPdf(unittest.TestCase):
 
 
 class TestRenderReport(unittest.TestCase):
+    def test_estimated_total_marked_and_p0_loss_computed(self):
+        d = _make_valid_exam_suite()
+        self.assertNotIn("约 ", rr.build_hero(d))
+        d["subjects"][0]["score_estimated"] = True
+        hero = rr.build_hero(d)
+        self.assertEqual(hero.count("约 80 "), 2)
+        self.assertIn("P0 题组合计失分", hero)
+        self.assertIn("20 <small>分", hero)
 
     def test_mistake_collection_no_fake_50_no_neg_zero(self):
         d = _make_mistake_collection()

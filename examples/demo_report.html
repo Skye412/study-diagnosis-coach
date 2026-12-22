@@ -835,9 +835,23 @@
       }
       .hero { padding: 14px 18px; margin-bottom: 12px; }
       .hero h1 { font-size: 19px; }
-      .kpi-grid { margin-top: 12px; gap: 8px; }
-      .kpi-card { padding: 10px 12px; }
-      .kpi-value { font-size: 19px; }
+      .hero-top { gap: 8px; }
+      .student-meta { width: 100%; grid-template-columns: repeat(4, auto auto); gap: 4px 5px; padding: 7px 10px; font-size: 11px; }
+      .kpi-grid { grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); margin-top: 10px; gap: 7px; }
+      .kpi-card { padding: 8px 6px 8px 11px; }
+      .kpi-label, .kpi-sub { font-size: 10.5px; }
+      .kpi-value { font-size: 17px; }
+      .kpi-value small { font-size: 11px; }
+      .score-note { margin-top: 8px; padding: 6px 10px; font-size: 11px; }
+      .chart-card { padding: 8px 12px; }
+      .chart-card .chart-sub { margin-bottom: 4px; }
+      .chart-card svg { max-height: 178px; }
+      .headline-banner { padding: 12px 16px; margin-bottom: 10px; }
+      .headline-banner h3 { font-size: 15px; }
+      .headline-banner p { font-size: 12.5px; }
+      .highlight-box { padding: 9px 11px; }
+      .highlight-box h4 { font-size: 13px; }
+      .highlight-box p { font-size: 12px; }
       .section { margin-bottom: 14px; }
       .section-header { margin-bottom: 10px; padding-bottom: 5px; break-after: avoid; }
       .cheat-card-title, .cheat-head, .kp-subject-title { break-after: avoid; }
@@ -850,7 +864,7 @@
       .panel-student, .panel-solution { padding: 10px 12px; }
       .diagram-box { padding: 8px 10px; margin-bottom: 10px; break-inside: avoid; }
       .model-box { padding: 9px 12px; break-inside: avoid; }
-      .highlight-box, .strategy-item, .practice-card, .phase-card, .kp-cell, .subj-summary-card, .dep-graph-box, .formula-item, tr {
+      .chart-card, .highlight-box, .strategy-item, .practice-card, .phase-card, .kp-cell, .subj-summary-card, .dep-graph-box, .formula-item, tr {
         break-inside: avoid;
       }
       .grid-2 { grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -898,26 +912,26 @@
       </div>
       <div class="kpi-grid"><div class="kpi-card" style="--accent:#1d4ed8;">
               <div class="kpi-label">综合总分 / 得分率</div>
-              <div class="kpi-value">229 <small>/ 350 分</small></div>
+              <div class="kpi-value">约 229 <small>/ 350 分</small></div>
               <div class="kpi-sub">整体得分率 <strong>65.4%</strong> · 共 3 科</div>
             </div><div class="kpi-card" style="--accent:#0d9488;">
-                  <div class="kpi-label">化学 · 精确批改分</div>
-                  <div class="kpi-value">65 <small>/ 100 分</small></div>
+                  <div class="kpi-label">化学 · 按卷面红笔扣分推算</div>
+                  <div class="kpi-value">约 65 <small>/ 100 分</small></div>
                   <div class="kpi-sub">得分率 <strong>65.0%</strong> · 失分题 7 道</div>
                 </div><div class="kpi-card" style="--accent:#7c3aed;">
-                  <div class="kpi-label">物理 · 估分（客观精确32+主观采分16）</div>
-                  <div class="kpi-value">48 <small>/ 100 分</small></div>
+                  <div class="kpi-label">物理 · 估分（客观核对+主观估分）</div>
+                  <div class="kpi-value">约 48 <small>/ 100 分</small></div>
                   <div class="kpi-sub">得分率 <strong>48.0%</strong> · 失分题 8 道</div>
                 </div><div class="kpi-card" style="--accent:#2563eb;">
-                  <div class="kpi-label">数学 · 估分（客观/Q17精确+余题采分）</div>
-                  <div class="kpi-value">116 <small>/ 150 分</small></div>
+                  <div class="kpi-label">数学 · 估分（客观核对+主观估分）</div>
+                  <div class="kpi-value">约 116 <small>/ 150 分</small></div>
                   <div class="kpi-sub">得分率 <strong>77.3%</strong> · 失分题 5 道</div>
                 </div><div class="kpi-card" style="--accent:#059669;">
-              <div class="kpi-label">短期可回收提分空间</div>
-              <div class="kpi-value" style="color:#059669;font-size:21px;padding-top:4px;">+38 ~ +52 分（2周可收回）</div>
-              <div class="kpi-sub">优先攻克 P0 规范与高频模型</div>
+              <div class="kpi-label">P0 题组合计失分</div>
+              <div class="kpi-value" style="color:#059669;">43 <small>分</small></div>
+              <div class="kpi-sub">共 5 组，优先攻克</div>
             </div></div>
-      <div class="score-note">📌 <strong>评分与验算说明：</strong>所有诊断严格以答题卡考场原始作答为基准（同时参考试卷草稿与批改痕迹）。化学 65/100 为试卷红笔精确分；物理客观题 32/46 与数学客观题/已批大题为精确分，未批主观题按高考采分标准精细估分（物理 48/100，数学 116/150）。全部标准答案均经 Python 符号与数值验算确认。</div>
+      <div class="score-note">📌 <strong>评分与验算说明：</strong>所有诊断严格以答题卡考场原始作答为基准（同时参考试卷草稿与批改痕迹）。化学 65/100 由试卷红笔扣分推算，答题卡未见批改；物理、数学客观题按答案核对，数学 Q17 有批改分，其余主观题为估分。三科成绩均以学校公布为准。全部标准答案均经 Python 符号与数值验算确认。</div>
     </header>
     
     
@@ -935,7 +949,7 @@
               <p>数学集合与基本运算模块 <strong>40/40 满分</strong>，甚至第 19(1) 题能主动优先讨论 <strong>B = ∅</strong> 的空集情形；化学迷宫推理 Q18 逻辑全通，说明你具备冲击高分段的理科思维底子。</p>
             </div><div class="highlight-box quick_win">
               <h4>⚡ 最快提分点：化学规范止血 + 物理实验/概念</h4>
-              <p>化学仅方程式未配平、漏条件(熔融)、离子未约简/未删旁观离子、漏写“胶头”及胶体/正盐概念纠偏，1 周内即可稳稳抢回 <strong>18–22 分</strong>；物理纠正单位换算、位移定义与逐差法可再立抢 <strong>12–16 分</strong>。</p>
+              <p>化学仅方程式未配平、漏条件(熔融)、离子未约简/未删旁观离子、漏写“胶头”及胶体/正盐概念纠偏，属于见效较快的规范类失分；物理优先纠正位移定义、数量级检查与逐差法。</p>
             </div><div class="highlight-box risk">
               <h4>🔴 核心短板预警：物理大题断层与考场节奏失衡</h4>
               <p>物理主观题得分率仅 <strong>29.6% (16/54)</strong>，第 14 题整题空白、15(3) 空白，反映出对 <strong>v-t 图像法、逆向思维法</strong>尚未形成条件反射，且考场前紧后松导致大量步骤分白白流失。</p>
@@ -1034,24 +1048,24 @@
       <div class="grid-3"><div class="subj-summary-card" style="--subj-color:#0d9488;">
               <div class="subj-summary-head">
                 <h4>化学</h4>
-                <span class="subj-score-pill" style="color:#0d9488;">65/100 分</span>
+                <span class="subj-score-pill" style="color:#0d9488;">约 65/100 分</span>
               </div>
               <div style="font-size:13px;color:#334155;">客观题基础较好（78.6%），但主观题得分率骤降至 55.2%——“胶体专题”与“化学用语规范”是两大失血口。</div>
               <ul class="mini-list"><li><strong>优势：</strong>物质交叉分类、电解质常规判断及迷宫反应推理逻辑清晰</li><li><strong>优势：</strong>试卷已有课后红笔订正意识，纠错态度积极</li><li><strong>短板：</strong>胶体专题全面告急（掌握率 35%）：混淆胶粒带电与胶体电中性、过滤与渗析</li><li><strong>短板：</strong>化学用语规范失血 10 分：未配平、漏条件(熔融)、离子方程式未约简/未删旁观离子</li></ul>
             </div><div class="subj-summary-card" style="--subj-color:#7c3aed;">
               <div class="subj-summary-head">
                 <h4>物理</h4>
-                <span class="subj-score-pill" style="color:#7c3aed;">48/100 分</span>
+                <span class="subj-score-pill" style="color:#7c3aed;">约 48/100 分</span>
               </div>
               <div style="font-size:13px;color:#334155;">单选前 5 题及简单多选稳健（Q4 甚至避开了刹车 4s 陷阱），但一进入多过程推理、实验处理与追及压轴即大面积失分。</div>
-              <ul class="mini-list"><li><strong>优势：</strong>Q1–Q5、Q8–Q9 基础概念与单过程计算全部满分，Q4 具备刹车先算停下时间意识</li><li><strong>优势：</strong>Q11(1) 仪器常识及 Q12(3) 频率误差定性分析完全正确</li><li><strong>短板：</strong>物理大题模型断层严重：Q13 矢量位移当弧长、Q14 空白、Q15 追及漏共速最远点与初始间距</li><li><strong>短板：</strong>实验计算规范不足：Q12(1) cm 忘换 m 且未留两位有效数字，Q12(2) 逐差法空白</li></ul>
+              <ul class="mini-list"><li><strong>优势：</strong>Q1–Q5、Q8–Q9 基础概念与单过程计算全部满分，Q4 具备刹车先算停下时间意识</li><li><strong>优势：</strong>Q11(1) 仪器常识及 Q12(3) 频率误差定性分析完全正确</li><li><strong>短板：</strong>物理大题模型断层严重：Q13 矢量位移当弧长、Q14 空白、Q15 追及漏共速最远点与初始间距</li><li><strong>短板：</strong>实验计算规范不足：Q12(1) 结果差 10 倍且未留两位有效数字，Q12(2) 逐差法空白</li></ul>
             </div><div class="subj-summary-card" style="--subj-color:#2563eb;">
               <div class="subj-summary-head">
                 <h4>数学</h4>
-                <span class="subj-score-pill" style="color:#2563eb;">116/150 分</span>
+                <span class="subj-score-pill" style="color:#2563eb;">约 116/150 分</span>
               </div>
               <div style="font-size:13px;color:#334155;">优势学科！静态基础与常规解答近乎完美（前 14 题仅丢 2 题，前 3 大题全满分），失分 100% 集中在“含参动态问题”。</div>
-              <ul class="mini-list"><li><strong>优势：</strong>单选题 40/40 满分、集合基本运算 40/40 满分、解答题 Q15–Q17 全部满分（43/43）</li><li><strong>优势：</strong>Q19(1) 具备严谨的“空集优先分类”意识，冲刺 135+ 极具潜力</li><li><strong>短板：</strong>含参一元二次不等式(Q18)大崩(3/17)：漏 4 种分类讨论，恒成立问题误用端点并集</li><li><strong>短板：</strong>动态集合压轴(Q19)与充要含参(Q14)：移项低级算错、整数解临界窗口分析空白</li></ul>
+              <ul class="mini-list"><li><strong>优势：</strong>单选题 40/40 满分、集合基本运算 40/40 满分、解答题 Q15–Q17 全部满分（43/43）</li><li><strong>优势：</strong>Q19(1) 具备严谨的“空集优先分类”意识，含参题有继续提升的基础</li><li><strong>短板：</strong>含参一元二次不等式(Q18)大崩(3/17)：漏 4 种分类讨论，恒成立问题误用端点并集</li><li><strong>短板：</strong>动态集合压轴(Q19)与充要含参(Q14)：移项低级算错、整数解临界窗口分析空白</li></ul>
             </div></div>
     </section>
     
@@ -1212,7 +1226,7 @@
                     <span class="kp-rate">40% (4/10分)</span>
                   </div>
                   <div class="kp-bar-track"><div class="kp-bar-fill" style="width:40.0%"></div></div>
-                  <div class="kp-meta"><strong>涉及题号：</strong>Q3、Q10<br/>基础 v-t 面积(Q3)正确，但 x-t 抛物线切线斜率意义(Q10)未掌握，多选错选丢 6 分</div>
+                  <div class="kp-meta"><strong>涉及题号：</strong>Q3、Q10<br/>基础 v-t 面积(Q3)正确，但 Q10 多选错选丢 6 分，【推测】x-t 切线斜率意义未掌握</div>
                 </div><div class="kp-cell consolidate">
                   <div class="kp-top">
                     <div>
@@ -1222,7 +1236,7 @@
                     <span class="kp-rate">64% (9/14分)</span>
                   </div>
                   <div class="kp-bar-track"><div class="kp-bar-fill" style="width:64.3%"></div></div>
-                  <div class="kp-meta"><strong>涉及题号：</strong>Q11、Q12<br/>Q11 作图连成折线扣规范分；Q12 漏 cm→m 换算、漏有效数字且未用逐差法求 a</div>
+                  <div class="kp-meta"><strong>涉及题号：</strong>Q11、Q12<br/>Q11 作图连成折线扣规范分；Q12 速度结果差 10 倍、有效数字不符，加速度未作答</div>
                 </div><div class="kp-cell critical">
                   <div class="kp-top">
                     <div>
@@ -1268,7 +1282,7 @@
 
   <rect x="288" y="34" width="220" height="38" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
   <text x="398" y="51" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">纸带逐差法与单位/有效数字</text>
-  <text x="398" y="65" text-anchor="middle" font-size="10.5" fill="#b45309">掌握率 64%（Q12漏换算/空a）</text>
+  <text x="398" y="65" text-anchor="middle" font-size="10.5" fill="#b45309">掌握率 64%（Q12差10倍/空a）</text>
 
   <rect x="288" y="85" width="220" height="38" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
   <text x="398" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">逆向思维与中间时刻推论</text>
@@ -1325,7 +1339,7 @@
                     <span class="kp-rate">81% (25/31分)</span>
                   </div>
                   <div class="kp-bar-track"><div class="kp-bar-fill" style="width:80.6%"></div></div>
-                  <div class="kp-meta"><strong>涉及题号：</strong>Q5、Q6、Q10、Q17<br/>Q17 应用题满分(15/15)很亮眼！Q10 多选因未验算取等条件 a=2b 错选 C 失 6 分</div>
+                  <div class="kp-meta"><strong>涉及题号：</strong>Q5、Q6、Q10、Q17<br/>Q17 应用题满分(15/15)很亮眼！Q10 多选错选 C 失 6 分，【推测】漏验取等条件 a=2b</div>
                 </div><div class="kp-cell consolidate">
                   <div class="kp-top">
                     <div>
@@ -1399,7 +1413,7 @@
   <text x="729" y="116" text-anchor="middle" font-size="10.5" fill="#b91c1c">Q18 估分 3/17（最大冲高点！）</text>
 
   <rect x="612" y="130" width="234" height="36" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
-  <text x="729" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">目标：稳定突破 135+ 分</text>
+  <text x="729" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">下一步：突破含参压轴</text>
   <text x="729" y="160" text-anchor="middle" font-size="10.5" fill="#b45309">打通“动参分类树+参变分离”即可</text>
 </svg></div>
             </div>
@@ -1477,7 +1491,7 @@
           <tbody><tr>
               <td><span class="dot" style="background:#dc2626;"></span><strong>核心模型缺失</strong></td>
               <td style="font-weight:700;color:#dc2626;">-32 分（5 处）</td>
-              <td>物理Q15(1)(3)追及共速与临界刹车(-12)；数学Q18(2)区间恒成立误判(-8)；物理Q10 x-t切线斜率(-6)；物理Q6逆向比(-4)；物理Q12(2)逐差法(-2)</td>
+              <td>物理Q15(1)(3)追及共速与临界刹车(-12)；数学Q18(2)区间恒成立误判(-8)；物理Q10【推测】未用x-t切线斜率(-6)；物理Q6逆向比(-4)；物理Q12(2)逐差法(-2)</td>
               <td>把高频难题沉淀为“3步固定套路卡”（v-t面积法、逐差法、参变分离），每套路连练3道同源变式</td>
             </tr><tr>
               <td><span class="dot" style="background:#ea580c;"></span><strong>概念混淆/边界不清</strong></td>
@@ -1487,12 +1501,12 @@
             </tr><tr>
               <td><span class="dot" style="background:#7c3aed;"></span><strong>分类讨论不全/漏边界</strong></td>
               <td style="font-weight:700;color:#dc2626;">-23 分（4 处）</td>
-              <td>数学Q18(1)仅写m=2漏4类(-6)；数学Q19(3)动态区间整数解空白(-6)；数学Q10基本不等式取等与消元(-6)；数学Q14真子集端点a=2(-5)</td>
+              <td>数学Q18(1)仅写m=2漏4类(-6)；数学Q19(3)动态区间整数解空白(-6)；数学Q10【推测】漏验取等条件(-6)；数学Q14【推测】真子集转化不完整(-5)</td>
               <td>建立含参问题“分类树清单”：先判系数0/正/负，再比两根大小，最后单独代入检验开闭端点</td>
             </tr><tr>
               <td><span class="dot" style="background:#d97706;"></span><strong>计算/单位换算失误</strong></td>
               <td style="font-weight:700;color:#dc2626;">-13 分（4 处）</td>
-              <td>物理Q7中间时刻Δt错用1s(-4)；物理Q15(2)漏加初始间距36m(-4)；数学Q19(2)算4−(t−1)=3得t=1(-3)；物理Q12(1)cm未换m写2.04(-2)</td>
+              <td>物理Q7 BC段中点时刻漏加前段2s，Δt错用0.5s(-4)；物理Q15(2)漏加初始间距36m(-4)；数学Q19(2)算4−(t−1)=3得t=1(-3)；物理Q12(1)结果差10倍写成2.04，【推测】小数点移位(-2)</td>
               <td>物理计算第一步强制统一国际单位制(m、s)；解含括号方程严禁心算跳步，写完立即回代检验</td>
             </tr><tr>
               <td><span class="dot" style="background:#0d9488;"></span><strong>用语与书写规范硬伤</strong></td>
@@ -1771,7 +1785,7 @@
                   <span class="badge badge-subj">物理</span>
                   <span class="problem-qno">第11题 + 第12题（打点计时器实验与逐差法）</span>
                   <span class="badge badge-conf-inferred">⚠ 错因属推测（待确认）</span>
-                  <span class="badge badge-tag">逐差法求加速度</span><span class="badge badge-tag">cm→m单位换算</span><span class="badge badge-tag">有效数字</span><span class="badge badge-tag">v-t拟合直线</span>
+                  <span class="badge badge-tag">逐差法求加速度</span><span class="badge badge-tag">数量级检查</span><span class="badge badge-tag">有效数字</span><span class="badge badge-tag">v-t拟合直线</span>
                 </div>
                 <span class="problem-score">得分 9/14（失 5 分）</span>
               </div>
@@ -1779,12 +1793,12 @@
                 <div class="problem-stem"><strong class="label">【原题还原】</strong>① Q11(2)：根据 4 组速度数据在坐标纸上画 v-t 图像并求加速度；<br/>② Q12(6分)：相邻计数点间有 4 个点未画出（打点周期 0.02 s），纸带从 A 起累计刻度（单位：cm）：B=1.30, C=3.10, D=5.38, E=8.16, F=11.45, G=15.26。求：(1) v<sub>C</sub>（保留两位有效数字）；(2) 加速度 a（保留两位有效数字）；(3) 若电源频率为 49 Hz 未发觉，测得速度偏大还是偏小？</div>
                 <div class="diag-grid">
                   <div class="panel-student">
-                    <div class="panel-title">🔍 学生作答还原与错因诊脉（单位换算漏步 + 核心方法缺失 + 作图规范）</div>
+                    <div class="panel-title">🔍 学生作答还原与错因诊脉（计算数量级错误 + 核心方法缺失 + 作图规范）</div>
                     <div class="panel-content">
-                      <p><strong>作答还原：</strong>Q11(2) 描点准确且算出 0.43 m/s<sup>2</sup> 正确，但画图用<mark class='err'>折线段逐点相连</mark>；Q12(1) 填 <mark class='err'>2.04 m/s</mark>（忘把 cm 换成 m 且为三位有效数字！）；Q12(2) <mark class='err'>空白未填</mark>（试卷草稿其实已算出各段差 1.8、2.28、2.78、3.29！）；Q12(3) 填“大” ✓。</p>
+                      <p><strong>作答还原：</strong>Q11(2) 描点准确且算出 0.43 m/s<sup>2</sup> 正确，但画图用<mark class='err'>折线段逐点相连</mark>；Q12(1) 填 <mark class='err'>2.04 m/s</mark>（与正确值差 10 倍，且为三位有效数字！）；Q12(2) <mark class='err'>空白未填</mark>（试卷草稿其实已算出各段差 1.8、2.28、2.78、3.29！）；Q12(3) 填“大” ✓。</p>
                       <hr class="panel-divider"/>
                       <p><strong>错因剖析：</strong>第 12 题非常可惜！你在试卷顶部已经耐心算出了相邻各段的差值，只差最后一步“逐差法打包公式”就白丢 2 分；第(1)问把 <span class='eq'>4.08 cm / 0.2 s = 20.4 cm/s = 0.204 m/s</span> 算成了 <span class='eq'>2.04 m/s</span>（小数点错一位，放大 10 倍，且没按要求保留两位有效数字）。</p>
-                      <div class="back-calc-note"><strong>🧪 反推验算依据：</strong>4.08 cm ÷ 0.2 s = 20.4 cm/s = 0.204 m/s；学生竖式直接算 4.08÷0.2 得 204（未换 cm→m），誊写为 2.04（既非 20.4 也非 0.204，差 10 倍），故小数点移位原因属推测。</div>
+                      <div class="back-calc-note"><strong>🧪 反推验算依据：</strong>4.08 cm ÷ 0.2 s = 20.4 cm/s = 0.204 m/s；学生写 2.04，既不是只漏换单位的 20.4，也不是正确的 0.204，无法唯一复现，小数点移位属【推测】。</div>
                     </div>
                   </div>
                   <div class="panel-solution">
@@ -2230,7 +2244,7 @@
       <div class="cheat-subject">
               <div class="cheat-head">
                 <h3>📑 化学 · 高一期中核心易错避坑速查卡</h3>
-                <span>考前 5 分钟必背 · 直接挽回 18+ 分</span>
+                <span>考前 5 分钟必背</span>
               </div>
               <div class="cheat-card-title">▸ 一字之差 · 高频概念正误对照表（针对本次 Q3/8/13/15/16/18）</div><table class="compare-table"><thead><tr><th>易混错误说法（陷阱）</th><th>正误</th><th>科学正解与记忆锚点</th></tr></thead><tbody><tr><td>碘化银/氢氧化铁胶体带正电荷</td><td><mark class='err'>✗ 错</mark></td><td><strong>胶体粒子（胶粒）</strong>带正电，但整个<strong>胶体分散系呈电中性</strong></td></tr><tr><td>淀粉胶体混有 NaCl 溶液，用过滤分离</td><td><mark class='err'>✗ 错</mark></td><td>胶粒和离子都能透过滤纸，必须用<strong>半透膜【渗析】</strong>分离</td></tr><tr><td>Na<sub>2</sub>O 固体不导电，所以是非电解质</td><td><mark class='err'>✗ 错</mark></td><td>金属氧化物熔融态能自身电离，属于<strong>电解质</strong>（导电≠电解质）</td></tr><tr><td>K<sub>2</sub>HPO<sub>3</sub> 含 H 原子，所以是酸式盐</td><td><mark class='err'>✗ 错</mark></td><td>亚磷酸 H<sub>3</sub>PO<sub>3</sub> 是二元酸，与足量 KOH 生成的 K<sub>2</sub>HPO<sub>3</sub> 是<strong>正盐</strong></td></tr><tr><td>纯碱 (Na<sub>2</sub>CO<sub>3</sub>) 和烧碱都属于碱</td><td><mark class='err'>✗ 错</mark></td><td>纯碱是<strong>碳酸钠（盐）</strong>！与盐酸反应<strong>不是</strong>酸碱中和反应</td></tr><tr><td>阿伏加德罗提出了原子学说</td><td><mark class='err'>✗ 错</mark></td><td><strong>道尔顿</strong>提原子学说；<strong>阿伏加德罗</strong>提分子学说；门捷列夫提周期律</td></tr></tbody></table><div class="cheat-card-title">▸ 必考化学与离子方程式规范清单（每空 2 分，一字不差！）</div><div class="formula-grid"><div class="formula-item">
                           <div class="formula-item-label">制备 Fe(OH)₃ 胶体</div>
@@ -2252,7 +2266,7 @@
             </div><div class="cheat-subject">
               <div class="cheat-head">
                 <h3>📑 物理 · 运动学建模与实验数据处理速查卡</h3>
-                <span>打通中档到压轴 · 直接提分 20+ 分</span>
+                <span>打通中档到压轴</span>
               </div>
               <div class="cheat-card-title">▸ 五大必杀公式与适用场景决策卡</div><div class="formula-grid"><div class="formula-item">
                           <div class="formula-item-label">追及相遇位置铁律</div>
@@ -2269,11 +2283,11 @@
                         </div><div class="formula-item">
                           <div class="formula-item-label">中间时刻速度与逆向比</div>
                           <div class="formula-item-eq">v<sub>t/2</sub> = v̄ = <span class='frac'><span>x</span><span>t</span></span> ；逆向等时位移比 1 : 3 : 5</div>
-                          <div class="formula-item-tip">⚠️ 两段中点时刻差 Δt = (T₁+T₂)/2，千万别当成 1s！</div>
+                          <div class="formula-item-tip">⚠️ 两段中点时刻差 Δt = (T₁+T₂)/2，第二段中点别忘加前一段用时 T₁！</div>
                         </div></div>
             </div><div class="cheat-subject">
               <div class="cheat-head">
-                <h3>📑 数学 · 高一含参问题与不等式冲高卡（116 → 135+）</h3>
+                <h3>📑 数学 · 高一含参问题与不等式冲高卡</h3>
                 <span>专攻动参压轴 · 一招防漏分类</span>
               </div>
               <div class="cheat-card-title">▸ 高一压轴四大高频防错红线</div><table class="compare-table"><thead><tr><th>题型场景</th><th>标准动作（固定反射）</th><th>最高频扣分坑</th></tr></thead><tbody><tr><td>含参一元二次不等式</td><td>先试因式分解 → 分 <strong>m=0 / m&lt;0 / m&gt;0</strong> → 比较两根大小</td><td>忘记讨论二次项系数 m=0；漏写两根相等的重根情况</td></tr><tr><td>区间恒成立 f(x)&gt;0</td><td>参数为一次时首选<strong>参变分离</strong>：m &gt; g(x)<sub>max</sub></td><td>混淆“解集为[a,b]”与“在[a,b]恒大于0”；除变号因式忘判正负</td></tr><tr><td>必要不充分条件求参</td><td>先化简两集合 P、Q → 小推大转化为<strong>真子集 Q ⊊ P</strong></td><td>分式不等式直接去分母；忘记单独代入检验端点等号</td></tr><tr><td>基本不等式多选求最值</td><td>“1的代换”配凑定值；遇二次非对称直接<strong>代入消元</strong></td><td>只算数值不验<strong>等号成立条件</strong>（如 a=2b ≠ a=b）</td></tr></tbody></table>
@@ -2365,7 +2379,7 @@
     
     <section class="section" id="sec-plan">
       <div class="section-header">
-        <h2 class="section-title"><span class="section-num">07</span>14 天精准提分冲刺行动计划（目标：总分 229 → 275+）与考场策略</h2>
+        <h2 class="section-title"><span class="section-num">07</span>14 天精准提分冲刺行动计划与考场策略</h2>
         <span class="section-desc">可执行、可验收的闭环提分路径</span>
       </div>
       <div class="strategy-grid"><div class="strategy-item">
@@ -2373,14 +2387,14 @@
               <p>选择 1–10 题严控 22 分钟（多选不确定的选项宁缺毋滥，保 3 分不贪 6 分！）；实验 11–12 题 10 分钟；留足 <strong>40 分钟给三大计算题</strong>，即使卡壳也先写原始运动学公式和受力/位移方程，绝不出现 Q14 整题空白！</p>
             </div><div class="strategy-item">
               <h4>🧭 化学“最后 3 分钟规范复查”机制</h4>
-              <p>答完化学卷后，专门用 3 分钟只扫主观题所有化学式与方程式，逐条过一遍<strong>“平(配平)、条(熔融/△)、态(胶体/↑/↓)、删(旁观离子)、约(最简整数比)”</strong>，单靠这一习惯就能保底多拿 8–12 分！</p>
+              <p>答完化学卷后，专门用 3 分钟只扫主观题所有化学式与方程式，逐条过一遍<strong>“平(配平)、条(熔融/△)、态(胶体/↑/↓)、删(旁观离子)、约(最简整数比)”</strong>，减少规范类失分。</p>
             </div><div class="strategy-item">
-              <h4>🧭 数学“保稳 120 + 抢攻动参 135+”策略</h4>
+              <h4>🧭 数学“先稳基础 + 再攻含参”策略</h4>
               <p>你的前 17 题极稳，考场只需把每道含参题的<strong>分类提纲</strong>先列在草稿纸左侧（0 / 负 / 正），解出参数后强制花 5 秒<strong>回代验证</strong>，彻底消灭 Q19(2) 这类 3 分移项冤枉扣分！</p>
             </div></div>
       <div class="phase-card">
               <div class="phase-head">
-                <h4>第一阶段（Day 1–4）｜快速止血抢分期（预计稳定收回 +20 分）</h4>
+                <h4>第一阶段（Day 1–4）｜快速止血抢分期</h4>
                 <span>阶段目标：彻底清零化学概念/规范硬伤与物理实验/矢量基础丢分</span>
               </div>
               <table class="plan-table">
@@ -2406,7 +2420,7 @@
               </table>
             </div><div class="phase-card">
               <div class="phase-head">
-                <h4>第二阶段（Day 5–10）｜核心模型突破期（预计稳定提分 +22 分）</h4>
+                <h4>第二阶段（Day 5–10）｜核心模型突破期</h4>
                 <span>阶段目标：打通物理运动学两大核武器（逆向法 + v-t 追及）与数学含参双核</span>
               </div>
               <table class="plan-table">
@@ -2432,7 +2446,7 @@
               </table>
             </div><div class="phase-card">
               <div class="phase-head">
-                <h4>第三阶段（Day 11–14）｜限时复测与压轴冲刺期（固化 275+ 水平）</h4>
+                <h4>第三阶段（Day 11–14）｜限时复测与压轴冲刺期</h4>
                 <span>阶段目标：冲刺数学 Q19 压轴思想，完成全三科错题限时复测闭环</span>
               </div>
               <table class="plan-table">

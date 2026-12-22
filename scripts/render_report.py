@@ -360,7 +360,6 @@ def render_error_donut_and_pareto_svg(taxonomy: List[Dict]) -> Tuple[str, bool]:
 def build_hero(data: Dict) -> str:
     meta = data.get("meta", {})
     subjects = data.get("subjects", [])
-    summary = data.get("executive_summary", {})
     mode = data.get("mode", "exam_suite")
 
     kpi_cards = []
@@ -368,10 +367,11 @@ def build_hero(data: Dict) -> str:
         tot_score = sum((s.get("score") or 0) for s in subjects)
         tot_full = sum((s.get("full_score") or 0) for s in subjects) or 1
         tot_pct = tot_score / tot_full * 100
+        approx = "约 " if any(s.get("score_estimated") for s in subjects) else ""
         kpi_cards.append(
             f'''<div class="kpi-card" style="--accent:#1d4ed8;">
               <div class="kpi-label">综合总分 / 得分率</div>
-              <div class="kpi-value">{tot_score:g} <small>/ {tot_full:g} 分</small></div>
+              <div class="kpi-value">{approx}{tot_score:g} <small>/ {tot_full:g} 分</small></div>
               <div class="kpi-sub">整体得分率 <strong>{tot_pct:.1f}%</strong> · 共 {len(subjects)} 科</div>
             </div>'''
         )
@@ -379,10 +379,11 @@ def build_hero(data: Dict) -> str:
             sc = s.get("score") or 0
             fl = s.get("full_score") or 0
             pct = (sc / fl * 100) if fl > 0 else 0
+            s_approx = "约 " if s.get("score_estimated") else ""
             kpi_cards.append(
                 f'''<div class="kpi-card" style="--accent:{esc(s.get('color', '#2563eb'))};">
                   <div class="kpi-label">{esc(s['name'])} · {esc(s.get('score_type', '得分'))}</div>
-                  <div class="kpi-value">{sc:g} <small>/ {fl:g} 分</small></div>
+                  <div class="kpi-value">{s_approx}{sc:g} <small>/ {fl:g} 分</small></div>
                   <div class="kpi-sub">得分率 <strong>{pct:.1f}%</strong> · 失分题 {s.get('mistake_count', 0)} 道</div>
                 </div>'''
             )
@@ -414,13 +415,18 @@ def build_hero(data: Dict) -> str:
             </div>'''
         )
 
-    quick_gain = summary.get("estimated_quick_gain")
-    if quick_gain:
+    # 只陈述 P0 题组已发生的失分，由数据直接汇总，不展示手填的提分承诺
+    p0_items = [
+        w for w in data.get("walkthroughs") or []
+        if w.get("priority") == "P0" and w.get("score_full")
+    ]
+    p0_lost = sum(w["score_full"] - (w.get("score_earned") or 0) for w in p0_items)
+    if p0_lost > 0:
         kpi_cards.append(
             f'''<div class="kpi-card" style="--accent:#059669;">
-              <div class="kpi-label">短期可回收提分空间</div>
-              <div class="kpi-value" style="color:#059669;font-size:21px;padding-top:4px;">{esc(quick_gain)}</div>
-              <div class="kpi-sub">优先攻克 P0 规范与高频模型</div>
+              <div class="kpi-label">P0 题组合计失分</div>
+              <div class="kpi-value" style="color:#059669;">{p0_lost:g} <small>分</small></div>
+              <div class="kpi-sub">共 {len(p0_items)} 组，优先攻克</div>
             </div>'''
         )
 
@@ -536,7 +542,7 @@ def build_overview_section(data: Dict) -> str:
 
     subj_cards = []
     for s in subjects:
-        sc_text = f"{s.get('score')}/{s.get('full_score')} 分" if (s.get("full_score") or 0) > 0 else f"{s.get('mistake_count', 0)} 道错题"
+        sc_text = f"{'约 ' if s.get('score_estimated') else ''}{s.get('score')}/{s.get('full_score')} 分" if (s.get("full_score") or 0) > 0 else f"{s.get('mistake_count', 0)} 道错题"
         str_items = "".join(f"<li><strong>优势：</strong>{x}</li>" for x in s.get("strengths", []))
         wk_items = "".join(f"<li><strong>短板：</strong>{x}</li>" for x in s.get("weaknesses", []))
         subj_cards.append(
