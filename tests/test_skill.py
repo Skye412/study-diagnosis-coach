@@ -9,9 +9,11 @@ import json
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
 import zipfile
 from pathlib import Path
+from unittest import mock
 
 from PIL import Image, ImageDraw
 
@@ -20,6 +22,7 @@ SCRIPTS = REPO_ROOT / "scripts"
 if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
+import export_pdf as ep  # noqa: E402
 import preprocess_materials as pm  # noqa: E402
 import render_report as rr  # noqa: E402
 import validate_diagnosis as vd  # noqa: E402
@@ -254,7 +257,35 @@ class TestValidateDiagnosis(unittest.TestCase):
         self.assertTrue(any("无法辨认/存疑" in w for w in warnings))
 
 
+
+
+class TestExportPdf(unittest.TestCase):
+    def test_waits_for_late_pdf_and_replaces_stale_file(self):
+        """浏览器先返回、稍后才写文件时，应等到新 PDF 而不是报错或沿用旧文件。"""
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "r.pdf"
+            out.write_bytes(b"OLD %%EOF")
+            timers = []
+
+            def fake_run(cmd, **_):
+                target = next(a.split("=", 1)[1] for a in cmd if a.startswith("--print-to-pdf="))
+                t = threading.Timer(0.5, lambda: Path(target).write_bytes(b"NEW %%EOF"))
+                t.start()
+                timers.append(t)
+                return subprocess.CompletedProcess(cmd, 0, "", "")
+
+            with mock.patch.object(ep, "find_browser", return_value="browser"), mock.patch.object(
+                ep.subprocess, "run", side_effect=fake_run
+            ):
+                ep.export_pdf(Path(tmp) / "r.html", out)
+            for t in timers:
+                t.join()
+            self.assertEqual(out.read_bytes(), b"NEW %%EOF")
+            self.assertEqual(len(timers), 1)
+
+
 class TestRenderReport(unittest.TestCase):
+
     def test_mistake_collection_no_fake_50_no_neg_zero(self):
         d = _make_mistake_collection()
         with tempfile.TemporaryDirectory() as tmp:

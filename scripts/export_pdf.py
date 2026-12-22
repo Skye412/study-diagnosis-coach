@@ -10,6 +10,7 @@ import os
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 from typing import Optional
 
@@ -33,6 +34,20 @@ def find_browser() -> Optional[str]:
     return None
 
 
+def _wait_for_pdf(path: Path, timeout: float = 30.0) -> bool:
+    """Windows 上 Edge 会先返回、几秒后才写完 PDF，必须等到文件结尾标记出现。"""
+    deadline = time.monotonic() + timeout
+    while True:
+        try:
+            if b"%%EOF" in path.read_bytes()[-1024:]:
+                return True
+        except OSError:
+            pass
+        if time.monotonic() >= deadline:
+            return False
+        time.sleep(0.2)
+
+
 def export_pdf(html_path: Path, pdf_path: Path, preview_dir: Optional[Path] = None, dpi: int = 135):
     browser = find_browser()
     if not browser:
@@ -42,6 +57,9 @@ def export_pdf(html_path: Path, pdf_path: Path, preview_dir: Optional[Path] = No
     html_uri = html_path.resolve().as_uri()
     pdf_path.parent.mkdir(parents=True, exist_ok=True)
 
+    # 先导出到临时文件，成功后再替换，避免把上次的旧 PDF 误当成本次结果
+    tmp_pdf = pdf_path.resolve().with_name(f"{pdf_path.stem}.{os.getpid()}.tmp.pdf")
+
     cmd = [
         browser,
         "--headless=new",
@@ -50,18 +68,20 @@ def export_pdf(html_path: Path, pdf_path: Path, preview_dir: Optional[Path] = No
         "--run-all-compositor-stages-before-draw",
         "--virtual-time-budget=3000",
         "--no-pdf-header-footer",
-        f"--print-to-pdf={pdf_path.resolve()}",
+        f"--print-to-pdf={tmp_pdf}",
         html_uri,
     ]
     proc = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
-    if proc.returncode != 0 or not pdf_path.exists():
+    if proc.returncode != 0 or not _wait_for_pdf(tmp_pdf):
         # 回退旧版 --headless
         cmd[1] = "--headless"
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
-        if proc.returncode != 0 or not pdf_path.exists():
+        if proc.returncode != 0 or not _wait_for_pdf(tmp_pdf):
+            tmp_pdf.unlink(missing_ok=True)
             print(f"[ERROR] PDF 导出失败:\n{proc.stderr}", file=sys.stderr)
             sys.exit(1)
 
+    os.replace(tmp_pdf, pdf_path)
     print(f"[OK] Exported PDF -> {pdf_path} ({pdf_path.stat().st_size:,} bytes)")
 
     if preview_dir:
