@@ -11,7 +11,22 @@ JSON 中的题干、解析、公式字段支持安全、轻量的 HTML 片段：
 - 上下标：`x<sup>2</sup>`、`H<sub>2</sub>O`、`SO<sub>4</sub><sup>2−</sup>`、`v<sub>0</sub>`
 - 常用数学/逻辑/化学符号：直接使用 Unicode（`≥`、`≤`、`≠`、`∈`、`∉`、`⊆`、`⊊`、`∪`、`∩`、`∅`、`√`、`π`、`Δ`、`∞`、`→`、`↑`、`↓`、`×`、`·`、`±`）
 - 行内表达式：`<span class="eq">...</span>`、分式 `<span class="frac"><span>分子</span><span>分母</span></span>`、反应箭头 `<span class="rxn-arrow"><span>条件</span><span>══</span></span>`
-- 重点高亮：`<mark class="err">...</mark>`（标红错点）、`<mark class="ok">...</mark>`（标绿得分点）
+- 学生错处：`<mark class="err">...</mark>`（红字）。其余内容不加粗、不加色
+
+---
+
+## 写法要求
+
+读者是刚考完的学生和家长，报告要让他们看得下去：
+
+- 总览各科放一起，回答三件事：考得怎么样、哪些会、哪些不会。后面每科单独一页，互不混在一起。
+- 每组错题按固定顺序写：为什么错 → 详解（画图更清楚就画图）→ 这类题怎么想 → 常见变式 → 1～2 道巩固题。巩固题答案统一放在报告最后。
+- `key_point` 是每组错题的精华：只留一句，学生不看别的也能带走。失分最多的三组会自动列在总览。
+- 同一件事只写一遍。
+- 用短句和平常的说法，不用“失血”“告急”“秒杀”这类词，不用表情符号，少用感叹号。
+- 不写提分承诺（如“2 周收回 30 分”）。
+- 配色、得分图和卡片样式由模板统一处理，数据里只写内容，不写样式。
+- 字数和条数以校验脚本的提示为上限，超出就删减。
 
 ---
 
@@ -21,40 +36,35 @@ JSON 中的题干、解析、公式字段支持安全、轻量的 HTML 片段：
 {
   "mode": "exam_suite",
   "meta": {
-    "title": "<报告主标题>",
-    "subtitle": "<报告副标题>",
+    "title": "<报告标题>",
     "student_name": "<学生代称或姓名，未知填 匿名>",
     "grade_class": "<年级班级，未知填 —>",
-    "school": "<学校名称，可选，未知填 —>",
+    "school": "<可选：学校名称>",
     "exam_name": "<考试或资料名称>",
     "date": "<YYYY-MM-DD>",
-    "score_note": "<说明分数来源：学校公布分、卷面批改推算、答案核对或估分>",
-    "kp_overlap_allowed": false,
-    "multi_cause_overlap": false
+    "score_note": "<一句话说明分数来源>",
+    "kp_overlap_allowed": false
   },
   "unreadable_items": [
     {
       "location": "<页码/题号>",
       "type": "blurred_handwriting",
-      "snippet": "<看不清的具体现象描述>",
-      "impact": "<当前处理方式，例如：暂按未作答或待人工复核处理，不硬猜>",
-      "crop_ref": "<可选：局部放大图文件名或路径>"
+      "snippet": "<看不清的地方>",
+      "impact": "<目前的处理，不硬猜>",
+      "crop_ref": "<可选：局部放大图路径，供核对，不显示在报告里>"
     }
   ],
   "executive_summary": {
-    "headline": "<一句话核心诊断结论>",
-    "overall_comment": "<2-4句总评，可含 HTML 强调标签>",
-    "highlights": [
-      { "type": "strength", "title": "<优势亮点标题>", "detail": "<具体证据说明>" },
-      { "type": "quick_win", "title": "<最快提分点标题>", "detail": "<已失分数与依据，不承诺能提多少分>" },
-      { "type": "risk", "title": "<核心风险标题>", "detail": "<薄弱点与影响>" }
-    ]
+    "headline": "<一句话结论，40 字内>",
+    "overall_comment": "<做得好的地方，要有卷面依据，80 字内>"
   },
+  "loss_causes": [
+    { "name": "<丢分原因，用学生听得懂的说法>", "lost_points": 0 }
+  ],
   "subjects": [
     {
       "id": "<英文小写唯一标识，如 math>",
-      "name": "<学科名，如 数学/语文/物理>",
-      "color": "#2563eb",
+      "name": "<学科名>",
       "score": 0,
       "full_score": 100,
       "score_type": "<学校公布分 / 按卷面批改推算 / 估分>",
@@ -63,141 +73,63 @@ JSON 中的题干、解析、公式字段支持安全、轻量的 HTML 片段：
       "objective_full": 40,
       "subjective_score": 0,
       "subjective_full": 60,
-      "mistake_count": 0,
-      "total_questions": 0,
-      "summary": "<一句学科定位>",
-      "strengths": ["<优势条目1>"],
-      "weaknesses": ["<短板条目1>"],
-      "knowledge_points": [
-        {
-          "module": "<一级模块>",
-          "topic": "<二级考点>",
-          "earned": 0,
-          "total": 0,
-          "questions": ["1", "2"],
-          "status": "mastered",
-          "note": "<考点表现简评>"
-        }
+      "questions": [
+        { "no": "<大题号，每道题都要列>", "status": "right" }
       ],
-      "dependency_graph_svg": "<可选：合法内联 SVG 字符串，须含 viewBox>"
-    }
-  ],
-  "error_taxonomy": [
-    {
-      "code": "<error_taxonomy.md 中定义的编码>",
-      "name": "<错因名称>",
-      "lost_points": 0,
-      "count": 0,
-      "color": "#dc2626",
-      "typical_examples": ["<典型错例简要描述>"],
-      "remedy": "<可执行的干预训练法>"
+      "knowledge_points": [
+        { "topic": "<考点，用学生听得懂的叫法>", "earned": 0, "total": 0, "questions": ["1", "2"] }
+      ]
     }
   ],
   "walkthroughs": [
     {
       "id": "<唯一ID>",
       "subject_id": "<须匹配 subjects[*].id>",
-      "subject_name": "<学科名>",
-      "question_no": "<题号或题组>",
-      "priority": "P0",
+      "question_no": "<题号；错因相同的题合成一组>",
+      "key_point": "<这组题最该记住的一句话，30 字内，能直接拿去做题>",
+      "questions": ["<涉及的大题号，与 subjects[*].questions 对应>"],
+      "topic": "<考点>",
       "score_earned": 0,
       "score_full": 0,
-      "knowledge_tags": ["<标签1>", "<标签2>"],
-      "error_type": "<主错因名称>",
+      "error_type": "<主错因，供分析，不显示在报告里>",
       "diagnosis_confidence": "verified",
-      "back_calc_note": "<可选：错因反推验算式，说明如何复现学生错误答案>",
-      "problem_html": "<原题完整还原，看不清处标 [无法辨认]>",
-      "student_answer_html": "<学生作答还原，错点用 <mark class='err'> 标出>",
-      "diagnosis_html": "<精准剖析；若 diagnosis_confidence 为 inferred 须显式注明【推测】>",
-      "solution_html": "<规范满分步骤与采分点>",
-      "model_card": {
-        "title": "<解题模型名称>",
-        "steps": ["<步骤1>", "<步骤2>"],
-        "mnemonic": "<可选：记忆口诀>"
-      },
-      "diagram_caption": "<可选：图解说明>",
-      "diagram_svg": "<可选：合法内联 SVG，须含 viewBox>"
+      "back_calc_note": "<错因反推算式，供核对，不显示在报告里>",
+      "answers": [
+        { "q": "<题号或小问>", "yours": "<学生答案；空白填空字符串>", "correct": "<正确答案>" }
+      ],
+      "diagnosis_html": "<错在哪，180 字内；属于推测时写明“推测”>",
+      "solution_html": "<详解，600 字内，每一步说明理由>",
+      "approach": ["<这类题的思路，按步骤写，最多 4 条>"],
+      "variants": ["<常见变式，最多 3 条>"],
+      "examples": [
+        { "type": "<选择题 / 填空题 / 解答题>", "question_html": "<巩固题，选项用 <ul class='options'><li>>", "answer_html": "<经代码验算的答案和关键步骤>" }
+      ],
+      "problem_html": "<题目。多道题时每题一段，以 <b>第 N 题：</b> 开头；选项用 <ul class='options'><li>；不写题号缩写、分值和评语>",
+      "diagram_svg": "<可选：只在画图比文字更清楚时提供，须含 viewBox>"
     }
-  ],
-  "cheatsheets": [
-    {
-      "subject_id": "<学科id>",
-      "subject_name": "<学科名>",
-      "title": "<速查卡标题>",
-      "subtitle": "<副标题>",
-      "cards": [
-        {
-          "heading": "<卡片小标题>",
-          "type": "compare_table",
-          "headers": ["<列1>", "<列2>", "<列3>"],
-          "rows": [["<内容1>", "<内容2>", "<内容3>"]]
-        },
-        {
-          "heading": "<公式或规范清单标题>",
-          "type": "formula_list",
-          "items": [
-            { "label": "<条目名>", "formula": "<核心公式或规范句式>", "tip": "<避坑提示>" }
-          ]
-        }
-      ]
-    }
-  ],
-  "practice_set": [
-    {
-      "id": "<唯一ID>",
-      "subject_id": "<学科id>",
-      "subject_name": "<学科名>",
-      "target_weakness": "<靶向对应原题与知识点>",
-      "difficulty": "<基础巩固 / 核心突破 / 拔高拓展>",
-      "question_html": "<变式题题干>",
-      "hint": "<破题提示>",
-      "answer_html": "<经核验的参考答案与解析>"
-    }
-  ],
-  "study_plan": {
-    "duration": "<计划周期标题>",
-    "exam_strategy": [
-      { "title": "<策略标题>", "detail": "<具体做法>" }
-    ],
-    "phases": [
-      {
-        "phase": "<阶段标题>",
-        "goal": "<阶段目标>",
-        "tasks": [
-          { "day": "<时间>", "subject": "<学科>", "action": "<可执行动作>", "metric": "<验收标准>" }
-        ]
-      }
-    ]
-  }
+  ]
 }
 ```
 
 ## 字段枚举与校验约束
 
 1. **`mode`**：`"exam_suite"` 或 `"mistake_collection"`。
-2. **`unreadable_items[*].type`**（可选）：`"blurred_handwriting"`（字迹模糊）、`"faded_omr"`（涂卡难辨）、`"cropped_text"`（题干/选项截断）、`"missing_page"`（缺页/遮挡）。存在无法辨认内容时**必须填写**，无存疑项时可省略或设为空数组 `[]`。
-3. **`walkthroughs[*].priority`**：`"P0"` | `"P1"` | `"P2"`。
+2. **`unreadable_items[*].type`**（可选）：`"blurred_handwriting"`（字迹模糊）、`"faded_omr"`（涂卡难辨）、`"cropped_text"`（题干/选项截断）、`"missing_page"`（缺页/遮挡）。有无法辨认的内容时必须填写。
+3. **`subjects[*].questions`**：`exam_suite` 模式必填，每道大题一条，`status` 为 `"right"`（满分）、`"partial"`（部分得分）、`"wrong"`（没得分）。没拿满分的题必须有对应的错题讲解，否则校验不通过。
 4. **`walkthroughs[*].diagnosis_confidence`**：
-   - `"verified"`：已通过 Python 反推重算（或逐步比对），精确复现学生的错误答案/错误表达式；
-   - `"direct_observation"`：客观直接可见的事实（如空白、漏写条件、方程式未配平、概念直选错误、题面已写出错式）；
-   - `"inferred"`：缺少草稿支撑或无法唯一复现的推测性判断，报告将渲染琥珀色警示徽章，文案须写明“【推测】”。
-5. **`subjects[*].knowledge_points[*].status`**（仅在有 `total > 0` 时强校验）：
-   - `earned / total >= 0.85` → `"mastered"`
-   - `0.60 <= earned / total < 0.85` → `"consolidate"`
-   - `earned / total < 0.60` → `"critical"`
-6. **加总一致性**：
-   - `exam_suite` 模式下：`objective_score + subjective_score == score`、`objective_full + subjective_full == full_score`；
-   - 默认要求每科 `sum(kp.total) == full_score` 且 `sum(kp.earned) == score`（若确有跨考点计分题，显式设 `meta.kp_overlap_allowed: true` 将其降级为 warning）；
-   - 默认要求 `error_taxonomy` 的 `sum(lost_points) == sum(full_score - score)`（若允许一题多因叠加统计，显式设 `meta.multi_cause_overlap: true`）。
+   - `"verified"`：已重算，能得到学生的错误答案；
+   - `"direct_observation"`：卷面直接可见，如空白、漏写、未配平；
+   - `"inferred"`：推测，`diagnosis_html` 必须写明“推测”，否则校验不通过。
+5. **加总一致性**：
+   - `objective_score + subjective_score == score`、`objective_full + subjective_full == full_score`；
+   - 每科 `sum(kp.total) == full_score` 且 `sum(kp.earned) == score`（确有跨考点计分题时设 `meta.kp_overlap_allowed: true`）。
+   - `loss_causes` 的 `lost_points` 合计等于各科总失分。
+6. **`score_estimated`**：只有学校公布或老师批出总分时才填 `false`；由卷面扣分推算、含任何估分时填 `true`，报告显示为“约 N”。
+7. **错因口径一致**：同一道题的错因在 `loss_causes`、`walkthroughs` 和 SVG 文字中必须一致。校验脚本查不出文字矛盾，须人工核对。
 
-7. **分数口径**：
-   - `subjects[*].score_estimated`：只有学校公布或老师批出总分时才填 `false`；由卷面扣分推算、含任何估分时填 `true`，封面显示为“约 N 分”。
-   - 不写提分承诺（如“2 周收回 30 分”）。封面的“P0 题组合计失分”由脚本按 `walkthroughs` 自动汇总，无需填写。
-8. **错因口径一致**：同一道题的错因在 `walkthroughs`、`error_taxonomy.typical_examples`、`weaknesses`、`knowledge_points.note`、`knowledge_tags`、速查卡和 SVG 文字中必须一致；详解为 `inferred` 的，汇总处同样写明“【推测】”。校验脚本查不出这类文字矛盾，须人工逐处核对。
+## 散装错题模式 (`mode: "mistake_collection"`)
 
-## 散装错题模式 (`mode: "mistake_collection"`) 适配说明
-
-当输入只是零散错题照片/文档（无整卷总分概念）时：
-- `subjects[*].score`、`full_score`、`objective_*`、`subjective_*` 设为 `null` 或省略，填写 `subjects[*].mistake_count`；
-- `subjects[*].knowledge_points[*]` 填写 `error_count`（该考点错题频次），**不要填假 `total`/`earned`**，`render_report.py` 会自动切换为「高频薄弱考点错题分布水平条形图」，不会生成假 50% 雷达图，也不会把无分值考点一律标红；
-- `error_taxonomy[*]` 仅需填写 `count`（不填 `lost_points` 或设为 `null`），渲染引擎自动切换为「错因出现频次」展示，不显示 `-0 分`。
+输入只是零散错题、没有整卷总分时：
+- 不填 `score`、`full_score`、`objective_*`、`subjective_*`，改填 `subjects[*].mistake_count`；
+- `knowledge_points[*]` 填 `error_count`，不填 `total`/`earned`，不编造掌握率；
+- `loss_causes[*]` 填 `count`，不填 `lost_points`。

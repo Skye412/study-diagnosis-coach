@@ -44,11 +44,6 @@ def _make_valid_exam_suite():
         "executive_summary": {
             "headline": "合成测试结论",
             "overall_comment": "验证校验器与渲染器。",
-            "highlights": [
-                {"type": "strength", "title": "优势", "detail": "A"},
-                {"type": "quick_win", "title": "快赢", "detail": "B"},
-                {"type": "risk", "title": "风险", "detail": "C"},
-            ],
         },
         "subjects": [
             {
@@ -62,15 +57,12 @@ def _make_valid_exam_suite():
                 "subjective_score": 50,
                 "subjective_full": 60,
                 "mistake_count": 2,
+                "questions": [{"no": "1", "status": "right"}, {"no": "2", "status": "wrong"}],
                 "knowledge_points": [
-                    {"module": "代数", "topic": "集合", "earned": 45, "total": 50, "questions": ["1"], "status": "mastered"},
-                    {"module": "代数", "topic": "不等式", "earned": 35, "total": 50, "questions": ["2"], "status": "consolidate"},
+                    {"module": "代数", "topic": "集合", "earned": 45, "total": 50, "questions": ["1"]},
+                    {"module": "代数", "topic": "不等式", "earned": 35, "total": 50, "questions": ["2"]},
                 ],
-                "dependency_graph_svg": '<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg"><text x="10" y="20">OK</text></svg>',
             }
-        ],
-        "error_taxonomy": [
-            {"code": "concept", "name": "概念混淆", "lost_points": 20, "count": 2, "color": "#dc2626", "typical_examples": ["Q2"], "remedy": "巩固"}
         ],
         "walkthroughs": [
             {
@@ -78,7 +70,13 @@ def _make_valid_exam_suite():
                 "subject_id": "math",
                 "subject_name": "数学",
                 "question_no": "第2题",
-                "priority": "P0",
+                "topic": "不等式",
+                "key_point": "移项要变号",
+                "questions": ["2"],
+                "approach": ["先移项"],
+                "variants": ["换成小于号"],
+                "examples": [{"type": "填空题", "question_html": "解 x &gt; 3", "answer_html": "(3, +∞)"}],
+                "answers": [{"q": "2", "yours": "", "correct": "x &gt; 2"}],
                 "score_earned": 0,
                 "score_full": 20,
                 "knowledge_tags": ["不等式"],
@@ -86,7 +84,6 @@ def _make_valid_exam_suite():
                 "diagnosis_confidence": "verified",
                 "back_calc_note": "按 x<2 代入得 2x=4，与学生答案一致",
                 "problem_html": "测试题干",
-                "student_answer_html": "学生错答",
                 "diagnosis_html": "反推已确认",
                 "solution_html": "标准解答",
                 "diagram_svg": '<svg viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="50" height="30"/></svg>',
@@ -115,7 +112,6 @@ def _make_mistake_collection():
         "executive_summary": {
             "headline": "三科零散错题聚类",
             "overall_comment": "验证零散错题模式渲染效果。",
-            "highlights": [],
         },
         "subjects": [
             {
@@ -146,21 +142,21 @@ def _make_mistake_collection():
                 ],
             },
         ],
-        "error_taxonomy": [
-            {"code": "model", "name": "核心模型缺失", "count": 4, "color": "#dc2626", "typical_examples": ["Q1"], "remedy": "建模板"},
-            {"code": "concept", "name": "概念混淆", "count": 2, "color": "#d97706", "typical_examples": ["Q6"], "remedy": "对照卡"},
-        ],
         "walkthroughs": [
             {
                 "id": "c-6",
                 "subject_id": "chinese",
                 "subject_name": "语文",
                 "question_no": "第6题",
-                "priority": "P1",
+                "topic": "段落作用",
+                "key_point": "内容和结构都要答",
+                "questions": ["6"],
+                "approach": ["先内容后结构"],
+                "examples": [{"type": "解答题", "question_html": "概括第 2 段作用", "answer_html": "承上启下"}],
+                "answers": [{"q": "6", "yours": "只写内容", "correct": "内容和结构都写"}],
                 "error_type": "概念混淆",
                 "diagnosis_confidence": "inferred",
                 "problem_html": "概括段落作用",
-                "student_answer_html": "只写内容未写结构作用",
                 "diagnosis_html": "【推测】可能忽略答题框架",
                 "solution_html": "内容+结构双重作答",
             }
@@ -230,19 +226,36 @@ class TestValidateDiagnosis(unittest.TestCase):
         errors, _ = vd.validate(d)
         self.assertTrue(any("objective_score" in e for e in errors))
 
-    def test_catches_kp_total_and_status_mismatch(self):
+    def test_catches_kp_total_mismatch(self):
         d = _make_valid_exam_suite()
         d["subjects"][0]["knowledge_points"][0]["total"] = 40
-        d["subjects"][0]["knowledge_points"][1]["status"] = "mastered"  # 35/50=70% != mastered
         errors, _ = vd.validate(d)
         self.assertTrue(any("知识点满分合计" in e for e in errors))
-        self.assertTrue(any("status='mastered'" in e for e in errors))
 
-    def test_catches_error_taxonomy_sum_mismatch(self):
+    def test_catches_unmarked_guess(self):
         d = _make_valid_exam_suite()
-        d["error_taxonomy"][0]["lost_points"] = 12
+        d["walkthroughs"][0]["diagnosis_confidence"] = "inferred"
         errors, _ = vd.validate(d)
-        self.assertTrue(any("error_taxonomy 失分合计" in e for e in errors))
+        self.assertTrue(any("必须写明“推测”" in e for e in errors))
+
+    def test_catches_unexplained_question_and_missing_answer(self):
+        d = _make_valid_exam_suite()
+        d["subjects"][0]["questions"][0]["status"] = "partial"
+        d["walkthroughs"][0]["examples"][0]["answer_html"] = ""
+        d["loss_causes"] = [{"name": "概念混淆", "lost_points": 12}]
+        errors, _ = vd.validate(d)
+        self.assertTrue(any("第 1 题没拿满分，但没有错题讲解" in e for e in errors))
+        self.assertTrue(any("缺少题目或答案" in e for e in errors))
+        self.assertTrue(any("loss_causes 失分合计" in e for e in errors))
+
+    def test_warns_when_too_long(self):
+        d = _make_valid_exam_suite()
+        d["walkthroughs"][0]["diagnosis_html"] = "长" * 181
+        d["walkthroughs"][0]["variants"] = ["a"] * 4
+        errors, warnings = vd.validate(d)
+        self.assertEqual(errors, [])
+        self.assertTrue(any("diagnosis_html 有 181 字" in w for w in warnings))
+        self.assertTrue(any("variants 有 4 条" in w for w in warnings))
 
     def test_warns_bad_svg_xml(self):
         d = _make_valid_exam_suite()
@@ -293,14 +306,31 @@ class TestExportPdf(unittest.TestCase):
 
 
 class TestRenderReport(unittest.TestCase):
-    def test_estimated_total_marked_and_p0_loss_computed(self):
+    def test_overview_then_subjects_then_answers(self):
         d = _make_valid_exam_suite()
-        self.assertNotIn("约 ", rr.build_hero(d))
+        self.assertNotIn("约", rr.build_overview(d))
         d["subjects"][0]["score_estimated"] = True
-        hero = rr.build_hero(d)
-        self.assertEqual(hero.count("约 80 "), 2)
-        self.assertIn("P0 题组合计失分", hero)
-        self.assertIn("20 <small>分", hero)
+        overview = rr.build_overview(d)
+        self.assertIn("约 <strong>80</strong> / 100", overview)
+        self.assertIn('<a class="cell wrong" href="#m-2"', overview)
+        self.assertIn("移项要变号", overview)
+        self.assertIn("导出 PDF", rr.build_nav(d))
+        subjects = rr.build_subjects(d)
+        self.assertIn("未作答", subjects)
+        self.assertNotIn("<details", subjects + rr.build_answers(d))
+        self.assertNotIn("(3, +∞)", subjects)
+        self.assertIn('href="#a-math-1"', subjects)
+        self.assertIn('id="a-math-1"', rr.build_answers(d))
+
+    def test_each_report_uses_a_different_style(self):
+        template = (REPO_ROOT / "assets" / "report_template.html").read_text(encoding="utf-8")
+        for name in rr.STYLES:
+            self.assertIn(f'[data-style="{name}"]', template)
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td)
+            for name in rr.STYLES:
+                (out / "a.html").write_text(f'<html data-style="{name}">', encoding="utf-8")
+                self.assertNotIn(name, {rr.pick_style(out) for _ in range(30)})
 
     def test_mistake_collection_no_fake_50_no_neg_zero(self):
         d = _make_mistake_collection()
@@ -311,15 +341,13 @@ class TestRenderReport(unittest.TestCase):
             rr.render(jp, REPO_ROOT / "assets" / "report_template.html", hp)
             html_txt = hp.read_text(encoding="utf-8")
 
-            self.assertNotIn("80% 优良目标线", html_txt)
-            self.assertNotIn(">50%</text>", html_txt)
-            self.assertNotIn("-0 分", html_txt)
-            self.assertNotIn("-0分", html_txt)
-            self.assertIn("高频薄弱考点分布", html_txt)
-            self.assertIn("待人工复核清单", html_txt)
-            self.assertIn("错因属推测（待确认）", html_txt)
-            self.assertIn("kp-cell freq-neutral", html_txt)
-            self.assertNotIn('class="kp-cell critical"><div><div class="kp-name">主旨概括', html_txt.replace("\n", "").replace(" ", ""))
+            self.assertNotIn("{{", html_txt)
+            self.assertNotIn("失 0 分", html_txt)
+            self.assertNotIn("总分", html_txt)
+            self.assertIn("导数单调性　错 3 题", html_txt)
+            self.assertIn('id="s-chinese"', html_txt)
+            self.assertNotIn('id="s-math"', html_txt)
+            self.assertIn("请对照原卷核对", html_txt)
 
     def test_render_blocks_invalid_data(self):
         d = _make_valid_exam_suite()

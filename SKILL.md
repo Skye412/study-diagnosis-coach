@@ -2,20 +2,19 @@
 name: study-diagnosis-coach
 description: >-
   Analyze student exam papers, answer sheets, homework files, or mistake collections
-  (PDF, scanned images, DOCX, or text) and produce a visually rich, verification-backed
-  study diagnosis and tutoring guide complete with knowledge-point heatmaps (or mistake
-  frequency views), error-cause charts, subject-specific pedagogical diagrams (SVG),
-  step-by-step error walkthroughs with back-calculation confidence badges, unreadable-item
-  review alerts, high-yield cheatsheets, targeted practice problems, and an actionable
-  study plan in interactive HTML and printable PDF formats. Use this skill whenever the
-  user uploads or references test papers, completed exercises, answer cards, or error sets
-  and asks for grading, mistake analysis, knowledge summaries, visual study guides, or
-  tutoring advice.
+  (PDF, scanned images, DOCX, or text) and produce a short, plain-language, verified
+  study report for students: one overview of all subjects (scores, every question right
+  or wrong, knowledge mastery, where points were lost), then a separate page per subject
+  with the cause, full solution, diagram, general approach, variants and new practice
+  problems for each mistake, answers at the end, as offline HTML and printable PDF. Use this skill
+  whenever the user uploads or references test papers, completed exercises, answer cards,
+  or error sets and asks for grading, mistake analysis, knowledge summaries, study guides,
+  or tutoring advice.
 ---
 
 # Study Diagnosis Coach (学情诊断与可视化提分指导 Skill)
 
-本 Skill 用于将学生做题资料（扫描试卷 + 答题卡 PDF、拍照作业、错题图片集、Word/文本错题本等），转化为一份**经过代码验算、诚实标注存疑项、图文并茂、可打印复用**的个性化学习指导报告（同时交付离线可用交互式 HTML 与打印级 A4 PDF）。
+本 Skill 用于将学生做题资料（扫描试卷 + 答题卡 PDF、拍照作业、错题图片集、Word/文本错题本等），转化为一份**经过代码验算、学生和家长都读得下去**的学情报告（离线 HTML 与 A4 PDF）。
 
 ## 前置环境与依赖
 
@@ -36,9 +35,9 @@ description: >-
 1. **视觉先切后读（High-Res Slicing First）**：凡扫描版/拍照版 PDF 或宽幅双栏/三栏试卷，**严禁直接看整页低清缩略图**！必须先运行预处理脚本去白边、分栏高清切片，并对客观题涂卡区、公式上下标、实验刻度、手写关键步做局部放大核对。
 2. **标准答案代码验算（Answer Verification-First）**：凡涉及数学推导、方程/不等式求解、集合区间与整数解计数、物理计算/逐差法、化学计量计算，**必须编写并运行 Python 脚本独立验算**标准答案与临界端点，杜绝心算失误或“教错学生”。
 3. **错因反推闭环（Error-Hypothesis Back-Calculation）**：不仅要验算标准答案，还必须对每道有作答结果的错题执行**错因反推验证**——按推测的错误路径用代码重算一遍，**只有重算结果与学生所写错误答案完全一致**，才能标注 `diagnosis_confidence: "verified"`；若无法复现（或无草稿/仅涂卡无法确定心算路径），严禁把猜测写成定论，必须标注 `diagnosis_confidence: "inferred"` 并在剖析文案中显式注明“【推测】”；若属直观事实（如空白、未配平、漏写条件、明确选错概念项或错式本身已直接写出），标注 `diagnosis_confidence: "direct_observation"`。
-4. **存疑不硬猜（Uncertainty Escalation）**：遇到字迹潦草模糊、反光遮挡、涂卡深浅难辨、题干被裁断或试卷缺页时，先尝试 `--crop` 二次放大确认；若仍无法确信，**严禁硬猜编造**，必须在 JSON 顶层 `unreadable_items` 中登记详情与局部截图路径，对应作答栏标注 `[无法辨认]`，并在报告顶部集中呈现待人工复核清单。
+4. **存疑不硬猜（Uncertainty Escalation）**：遇到字迹潦草模糊、反光遮挡、涂卡深浅难辨、题干被裁断或试卷缺页时，先尝试 `--crop` 二次放大确认；若仍无法确信，**严禁硬猜编造**，必须在 JSON 顶层 `unreadable_items` 中登记详情与局部截图路径，对应作答栏标注 `[无法辨认]`，并在总览里列出，请家长或老师对照原卷核对。
 5. **区分“考场原答”与“考后订正”**：若资料同时包含试卷与答题卡（或试卷上有红笔订正），默认以**答题卡/考场原始作答**作为诊断与失分分析基准，同时可注明学生考后已自主订正的部分。
-6. **图表服务于理解 + 离线自包含交付**：报告应为高频失分核心题配备**学科专用教学图解 SVG**（见 [visual_guide_patterns.md](./references/visual_guide_patterns.md)），生成的 HTML 报告完全离线可用，不依赖外网 CDN。
+6. **按学生的需要写**：先总览（各科一起：得分、每题对错、知识点掌握、丢分原因），再分学科讲错题：为什么错、详解、这类题怎么想、常见变式、1～2 道巩固题，答案放最后。文字精简，图表只用来看清自己的水平或讲明白题目。写法和字数上限见 [diagnosis_schema.md](./references/diagnosis_schema.md)。生成的 HTML 完全离线可用。
 
 ---
 
@@ -82,26 +81,31 @@ description: >-
 1. **细粒度知识点映射**：
    - `exam_suite` 模式：为所有题（含做对题与错题）标注模块与二级考点，确保分值加总与学科总分一致（若存在跨考点重叠题，显式声明 `meta.kp_overlap_allowed: true`）。
    - `mistake_collection` 模式：按错题出现频次填 `error_count`，不填 `total`/`earned`。
-2. **8 维通用错因归因**：覆盖理科与文科，为每道失分题标注主错因（可辅以次错因），拒绝笼统归因“粗心”。若跨科/多因重复计入失分，显式声明 `meta.multi_cause_overlap: true`。
-3. **提分优先级排序（ROI 视角）**：`P0`（紧急抢分）/ `P1`（核心突破）/ `P2`（拔高冲刺）。
+2. **8 维通用错因归因**：覆盖理科与文科，为每道失分题标注主错因（可辅以次错因），拒绝笼统归因“粗心”。
+3. **逐题登记对错**：每道大题写进 `subjects[*].questions`；没拿满分的题都要有错题讲解。
 4. **提炼跨题/跨科深层画像**：找出贯穿多道题的共性思维习惯与考场节奏特征。
 
-### 第 5 步：设计学科专属教学图解（SVG）与知识速查体系
+### 第 5 步：写讲解、图解和巩固题
 
-查阅图解规范参考 [visual_guide_patterns.md](./references/visual_guide_patterns.md)，为高价值错题与核心薄弱模块设计**干净、精确、带中文标注的内联 SVG 教学图解**（涵盖数理化、语英、史政地通用范式）。同步准备速查卡（`cheatsheets`）、靶向变式巩固题（`practice_set`，同样须验证答案）与分阶段提分计划（`study_plan`）。
+- **一句话要点**：每组错题提炼一句最该记住的话（`key_point`），失分最多的三组会列在总览。
+- **讲解**：说明为什么错，再写每一步都有理由的详解。
+- **图解**：画图更好理解的题就画（如 v-t 图、数轴、受力图），画法见 [visual_guide_patterns.md](./references/visual_guide_patterns.md)。
+- **思路和变式**：思路按步骤写，能用到同类题上；变式写清会怎么变。
+- **巩固题**：每组错题出 1～2 道，选择、填空、解答都可以，不能照抄原题。答案必须用代码验算；无法计算的逐项核对。
 
 ### 第 6 步：组装 JSON、数据校验并渲染 HTML + PDF 报告
 
-1. 严格按照数据结构规范 [diagnosis_schema.md](./references/diagnosis_schema.md) 写出 `<work_dir>/diagnosis.json`（注意：严禁把任何旧报告中的姓名、学校、成绩或题目抄入新报告）。修改某题错因后，须同步错因汇总、短板、考点备注、标签、速查卡和 SVG 文字，推测性错因在汇总处也标“【推测】”。
+1. 严格按照数据结构规范 [diagnosis_schema.md](./references/diagnosis_schema.md) 写出 `<work_dir>/diagnosis.json`（注意：严禁把任何旧报告中的姓名、学校、成绩或题目抄入新报告）。修改某题错因后，须同步 `loss_causes` 和 SVG 文字。校验提示字数或条数超限时，删减内容，不要忽略。
 2. **强制执行渲染前数据校验**：运行 [validate_diagnosis.py](./scripts/validate_diagnosis.py)：
    ```bash
    python <skill_dir>/scripts/validate_diagnosis.py "<work_dir>/diagnosis.json"
    ```
-   若存在任何 `ERROR`（总分加不平、考点得分矛盾、`status` 与得分率冲突、非法字段值、缺必填项），**必须先修复数据再渲染**。
+   若存在任何 `ERROR`（总分加不平、考点得分矛盾、非法字段值、缺必填项），**必须先修复数据再渲染**。
 3. 运行报告渲染脚本 [render_report.py](./scripts/render_report.py)（默认自动先调用 `validate_diagnosis`）：
    ```bash
    python <skill_dir>/scripts/render_report.py "<work_dir>/diagnosis.json" -o "<output_dir>/<报告名>.html"
    ```
+   模板有四套风格，每次自动换一套，并避开输出目录里最近一份用过的。同一份报告修改后重新生成时，用 `--style` 指定原来的风格（`sky` / `sun` / `grass` / `blossom`，见命令输出），再重新导出 PDF。
 4. 运行 PDF 导出脚本 [export_pdf.py](./scripts/export_pdf.py) 导出 A4 PDF 并生成预览图：
    ```bash
    python <skill_dir>/scripts/export_pdf.py "<output_dir>/<报告名>.html" -o "<output_dir>/<报告名>.pdf" --preview-dir "<work_dir>/pdf_check"
@@ -109,7 +113,7 @@ description: >-
 
 ### 第 7 步：出版级视觉验收与交付
 
-1. 查看 `pdf_check` 中的关键页截图，核查：统计图与教学 SVG 是否无文字重叠或越界裁切；公式、上下标、表格列宽是否整齐；分页是否自然无孤悬标题；顶部人工复核清单（如有）是否醒目完整。
+1. 查看 `pdf_check` 中的关键页截图，核查：图解是否有文字重叠或裁切；公式、上下标、表格列宽是否整齐；分页是否自然无孤悬标题；总览是否能看出哪些会、哪些不会；网页上切换学科、点题号跳转是否正常。
 2. 修正瑕疵后重新渲染导出。
 3. 向用户交付 HTML 与 PDF 文件链接，提炼核心提分结论、待人工确认存疑项与行动抓手。
 
@@ -118,10 +122,10 @@ description: >-
 ## 适用范围与实测状态
 
 - **已端到端实测通过**：
-  - 高一数理化合订扫描卷（双栏试卷 + **自动识别三栏答题卡**，`exam_suite` 整卷模式，含 22 页 PDF 导出与反推验算）；
+  - 高一数理化合订扫描卷（双栏试卷 + **自动识别三栏答题卡**，`exam_suite` 整卷模式，含 PDF 导出与反推验算）；
   - 高一/高二多学科横竖混合扫描 PDF（7 份跨年级物理/化学/数学样本，`--columns auto` 自动 1/2 栏识别全准确）；
   - 跨年级散装错题照片集（高二化学 + 高二物理 + 高一密集手写数学，`mistake_collection` 模式、照片 `--crop` 放大、`unreadable_items` 人工复核清单、零假 50%、零 `-0 分`）；
-  - 合成自动化单元测试（`tests/test_skill.py` 14 项全通过，覆盖校验器拦截、渲染模式切换、1/2/3 栏识别、照片/歧义 `--crop` 与 OMML Word 公式解析）。
+  - 合成自动化单元测试（`tests/test_skill.py` 17 项全通过，覆盖校验器拦截、渲染模式切换、1/2/3 栏识别、照片/歧义 `--crop` 与 OMML Word 公式解析）。
 - **尚未实测 / 已知边界**：
   - **文科（语文、英语、政治、历史、地理）**：已在 `references/` 中补充通用错因与 SVG 图解范式，但尚待真实文科手写试卷端到端实测校准；
   - **无旋转元数据的横置扫描件**：部分手机扫描 App 生成的页面物理图像呈 90° 横置且未写入 PDF `/Rotate` 字段，当前脚本不会自动 OCR 判定方向，遇此类页需先旋转矫正后再切片；
